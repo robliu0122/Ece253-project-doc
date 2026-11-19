@@ -1,11 +1,18 @@
-"""Ian's defocus baselines. Pass a grayscale float32 image in [0, 1].
+"""Ian's defocus deblurring module (B). Pass a grayscale float32 image in [0, 1].
 
-apply(image, {"method": "wiener", "radius": 3, "regularization": 0.001})
-apply(image, {"method": "richardson_lucy", "radius": 3, "iterations": 15})
+Baselines (periodic FFT boundaries by default):
+    apply(image, {"method": "wiener", "radius": 3, "regularization": 0.001})
+    apply(image, {"method": "richardson_lucy", "radius": 3, "iterations": 15})
 
-Radius is measured in input pixels. Both baselines use a uniform disk PSF and
-periodic boundaries. Defaults are pilot settings. On failure the input is
-returned unchanged with an error message and failure=True.
+Boundary adaptations (tie pad_width to 3*radius and taper_width to 2*radius by default):
+    apply(image, {"method": "wiener", "radius": 10, "regularization": 0.01,
+                  "boundary": "reflect"})
+    apply(image, {"method": "wiener", "radius": 10, "regularization": 0.01,
+                  "boundary": "reflect_taper", "pad_width": 30, "taper_width": 20})
+
+Radius, pad_width, and taper_width are measured in input pixels. Both methods use a
+normalized uniform disk PSF. On failure, the input is returned unchanged with an
+error message in params and failure=True.
 """
 
 import numpy as np
@@ -20,6 +27,21 @@ def _disk_spectrum(shape, radius):
     size = 2 * radius + 1
     kernel[:size, :size] = disk
     return np.fft.rfft2(np.roll(kernel, (-radius, -radius), axis=(0, 1)))
+
+
+def _half_cosine_ramp(length, width):
+    """Smooth 0 -> 1 half-cosine ramp across the outer `width` pixels of an axis."""
+    distance = np.minimum(np.arange(length), np.arange(length)[::-1]).astype(np.float32)
+    return 0.5 - 0.5 * np.cos(np.pi * np.clip(distance / width, 0, 1))
+
+
+def _taper_padded(padded, spectrum, taper_width):
+    """Blend outer padded border into its periodic disk-blurred counterpart."""
+    blurred = np.fft.irfft2(np.fft.rfft2(padded) * spectrum, s=padded.shape, axes=(0, 1))
+    wy = _half_cosine_ramp(padded.shape[0], taper_width)[:, None]
+    wx = _half_cosine_ramp(padded.shape[1], taper_width)[None, :]
+    weight = wy * wx
+    return (weight * padded + (1 - weight) * blurred).astype(np.float32)
 
 
 def _wiener(image, spectrum, regularization):
@@ -62,6 +84,7 @@ def apply(image: np.ndarray, params: dict | None = None) -> tuple[np.ndarray, di
         if 2 * radius + 1 > min(image.shape):
             raise ValueError("disk diameter exceeds the image dimensions")
         settings.update(method=method, radius=radius)
+
         if method == "wiener":
             k = options.pop("regularization", 0.001)
             if isinstance(k, bool) or not isinstance(k, (int, float, np.integer, np.floating)) or not np.isfinite(k) or k <= 0:
@@ -71,14 +94,44 @@ def apply(image: np.ndarray, params: dict | None = None) -> tuple[np.ndarray, di
             settings["iterations"] = _positive_integer(options.pop("iterations", 15), "iterations")
         else:
             raise ValueError("method must be wiener or richardson_lucy")
+
+        has_boundary = "boundary" in options
+        boundary = options.pop("boundary", "periodic")
+        if boundary not in ("periodic", "reflect", "reflect_taper"):
+            raise ValueError("boundary must be periodic, reflect, or reflect_taper")
+        if has_boundary or boundary != "periodic":
+            settings["boundary"] = boundary
+
+        if boundary in ("reflect", "reflect_taper"):
+            pad_width = _positive_integer(options.pop("pad_width", 3 * radius), "pad_width")
+            settings["pad_width"] = pad_width
+            if boundary == "reflect_taper":
+                taper_width = _positive_integer(options.pop("taper_width", 2 * radius), "taper_width")
+                if taper_width > pad_width:
+                    raise ValueError("taper_width cannot exceed pad_width")
+                settings["taper_width"] = taper_width
+
         if options:
             raise ValueError(f"unused parameters: {list(options)}")
 
-        spectrum = _disk_spectrum(image.shape, radius)
-        if method == "wiener":
-            restored = _wiener(image, spectrum, settings["regularization"])
+        if boundary == "periodic":
+            work = image
+            spectrum = _disk_spectrum(work.shape, radius)
         else:
-            restored = _richardson_lucy(image, spectrum, settings["iterations"])
+            work = np.pad(image, pad_width, mode="reflect")
+            spectrum = _disk_spectrum(work.shape, radius)
+            if boundary == "reflect_taper":
+                work = _taper_padded(work, spectrum, taper_width)
+
+        if method == "wiener":
+            restored = _wiener(work, spectrum, settings["regularization"])
+        else:
+            restored = _richardson_lucy(work, spectrum, settings["iterations"])
+
+        if boundary != "periodic":
+            h, w = image.shape
+            restored = restored[pad_width:pad_width + h, pad_width:pad_width + w]
+
         if not np.isfinite(restored).all():
             raise ValueError("restoration produced non-finite intensities")
         return np.clip(restored, 0, 1).astype(np.float32), settings, False
