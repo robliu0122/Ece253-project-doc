@@ -1,0 +1,23 @@
+Enigma Machine
+
+The Enigma machine is a cipher device developed and used in the early- to mid-20th century to protect commercial,
+diplomatic, and military communication. It was employed extensively by Nazi Germany during World War II, in all
+branches of the German military. The Enigma has an electromechanical rotor mechanism that scrambles the 26 letters of
+the Latin alphabet. In typical use, one person enters text on the Enigma's keyboard and another person writes down which
+of the 26 lights above the keyboard illuminated at each key press. Entering ciphertext transforms it back into readable
+plaintext.
+
+For the system to be bidirectional, the receiving station would have to know and use the exact
+settings employed by the transmitting station to decrypt a message. This consisted of a series of
+initial settings that were generally changed daily, based on secret key lists distributed in advance. To
+complicate this, operators would choose random settings of the rotors, say "GTZ", and then use the
+day settings to encode that key and send it. They would then change the rotors to those chosen
+settings and send the rest of the message, normally typing the three letters twice for a total of six
+characters.
+
+Despite the seeming difficulty in decrypting its messages, Enigma
+contained a number of design issues that left patterns in the cyphertext.
+Poland first solved the machine as early as December 1932 and was able to
+read messages prior to and into the war. Poland's sharing of their
+achievements enabled the Allies to exploit Enigma-enciphered messages as
+a major source of intelligence throughout the war.
