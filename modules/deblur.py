@@ -10,23 +10,53 @@ Boundary adaptations (tie pad_width to 3*radius and taper_width to 2*radius by d
     apply(image, {"method": "wiener", "radius": 10, "regularization": 0.01,
                   "boundary": "reflect_taper", "pad_width": 30, "taper_width": 20})
 
+Sharpness gate (skip B on sharp inputs to prevent over-sharpening):
+    gate(image, threshold=0.002, crop_fraction=0.6) -> bool
+    apply(image, {"method": "wiener", "radius": 8, "regularization": 0.01,
+                  "boundary": "reflect_taper", "gate_threshold": 0.002})
+
 Radius, pad_width, and taper_width are measured in input pixels. Both methods use a
 normalized uniform disk PSF. On failure, the input is returned unchanged with an
 error message in params and failure=True.
 """
 
+from __future__ import annotations
+
+import logging
+
 import numpy as np
+
+
+logger = logging.getLogger(__name__)
+
+# Pilot placeholder threshold on [0, 1] float32 Laplacian variance;
+# tune on dev photos with experiments/tune_gate.py before freezing.
+DEFAULT_GATE_THRESHOLD = 0.002
+DEFAULT_GATE_CROP_FRACTION = 0.6
 
 
 def _disk_spectrum(shape, radius):
     """Center the disk at the FFT origin so filtering preserves alignment."""
     y, x = np.ogrid[-radius:radius + 1, -radius:radius + 1]
-    disk = (x*x + y*y <= radius*radius).astype(np.float32)
+    disk = (x * x + y * y <= radius * radius).astype(np.float32)
     disk /= disk.sum()
     kernel = np.zeros(shape, dtype=np.float32)
     size = 2 * radius + 1
     kernel[:size, :size] = disk
     return np.fft.rfft2(np.roll(kernel, (-radius, -radius), axis=(0, 1)))
+
+
+def disk_blur(image: np.ndarray, radius: int) -> np.ndarray:
+    """Convolve a 2-D float32 image with a normalized uniform disk PSF using reflect padding."""
+    r = _positive_integer(radius, "radius")
+    if not isinstance(image, np.ndarray) or image.dtype != np.float32 or image.ndim != 2 or not image.size:
+        raise ValueError("expected a nonempty 2-D float32 image")
+    pad = 2 * r
+    padded = np.pad(image, pad, mode="reflect")
+    spectrum = _disk_spectrum(padded.shape, r)
+    blurred = np.fft.irfft2(np.fft.rfft2(padded) * spectrum, s=padded.shape, axes=(0, 1))
+    h, w = image.shape
+    return np.clip(blurred[pad:pad + h, pad:pad + w], 0.0, 1.0).astype(np.float32)
 
 
 def _half_cosine_ramp(length, width):
@@ -45,7 +75,7 @@ def _taper_padded(padded, spectrum, taper_width):
 
 
 def _wiener(image, spectrum, regularization):
-    gain = spectrum.conj() / (np.abs(spectrum)**2 + regularization)
+    gain = spectrum.conj() / (np.abs(spectrum) ** 2 + regularization)
     return np.fft.irfft2(gain * np.fft.rfft2(image), s=image.shape, axes=(0, 1))
 
 
@@ -67,6 +97,89 @@ def _positive_integer(value, name):
     return int(value)
 
 
+def _positive_float(value, name):
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, (int, float, np.integer, np.floating))
+        or not np.isfinite(value)
+        or value <= 0
+    ):
+        raise ValueError(f"{name} must be finite and positive")
+    return float(value)
+
+
+def sharpness_score(image: np.ndarray, crop_fraction: float = DEFAULT_GATE_CROP_FRACTION) -> float:
+    """Compute the variance of the 3x3 Laplacian on the central crop of a float32 grayscale image.
+
+    Using a central crop (default 60% x 60%) prevents dark page-border edges from
+    dominating the sharpness estimate on smartphone photos.
+    """
+    if not isinstance(image, np.ndarray) or image.ndim != 2 or min(image.shape) < 3:
+        raise ValueError("expected a 2-D image with height and width >= 3")
+    if (
+        isinstance(crop_fraction, bool)
+        or not isinstance(crop_fraction, (int, float, np.integer, np.floating))
+        or not np.isfinite(crop_fraction)
+        or not (0.0 < float(crop_fraction) <= 1.0)
+    ):
+        raise ValueError("crop_fraction must be in (0, 1]")
+
+    img = image.astype(np.float64, copy=False)
+    h, w = img.shape
+    if crop_fraction < 1.0:
+        ch = max(3, int(round(h * float(crop_fraction))))
+        cw = max(3, int(round(w * float(crop_fraction))))
+        y0 = (h - ch) // 2
+        x0 = (w - cw) // 2
+        img = img[y0:y0 + ch, x0:x0 + cw]
+
+    # Exact discrete 4-neighbor Laplacian kernel [[0, 1, 0], [1, -4, 1], [0, 1, 0]]
+    lap = (
+        img[:-2, 1:-1]
+        + img[2:, 1:-1]
+        + img[1:-1, :-2]
+        + img[1:-1, 2:]
+        - 4.0 * img[1:-1, 1:-1]
+    )
+    return float(np.var(lap, dtype=np.float64))
+
+
+def evaluate_gate(
+    image: np.ndarray,
+    threshold: float = DEFAULT_GATE_THRESHOLD,
+    crop_fraction: float = DEFAULT_GATE_CROP_FRACTION,
+) -> tuple[bool, float]:
+    """Evaluate sharpness gate and return (should_deblur, score).
+
+    If score > threshold, the image is considered sharp and B should be skipped
+    (should_deblur = False). Logs both the score and decision.
+    """
+    thresh = _positive_float(threshold, "gate_threshold")
+    score = sharpness_score(image, crop_fraction=crop_fraction)
+    should_deblur = score <= thresh
+    decision = "deblur" if should_deblur else "skip"
+    logger.info(
+        "deblur gate: score=%.6g threshold=%.6g crop=%.2f decision=%s",
+        score,
+        thresh,
+        float(crop_fraction),
+        decision,
+    )
+    return should_deblur, score
+
+
+def gate(
+    img: np.ndarray,
+    threshold: float = DEFAULT_GATE_THRESHOLD,
+    crop_fraction: float = DEFAULT_GATE_CROP_FRACTION,
+) -> bool:
+    """Return True if deblurring should run (defocused: score <= threshold),
+    or False if the image is sharp (score > threshold) and B should be skipped.
+    """
+    should_deblur, _ = evaluate_gate(img, threshold=threshold, crop_fraction=crop_fraction)
+    return should_deblur
+
+
 def apply(image: np.ndarray, params: dict | None = None) -> tuple[np.ndarray, dict, bool]:
     """Return (restored image, effective settings, failure flag)."""
     settings = {}
@@ -86,10 +199,9 @@ def apply(image: np.ndarray, params: dict | None = None) -> tuple[np.ndarray, di
         settings.update(method=method, radius=radius)
 
         if method == "wiener":
-            k = options.pop("regularization", 0.001)
-            if isinstance(k, bool) or not isinstance(k, (int, float, np.integer, np.floating)) or not np.isfinite(k) or k <= 0:
-                raise ValueError("regularization must be finite and positive")
-            settings["regularization"] = float(k)
+            settings["regularization"] = _positive_float(
+                options.pop("regularization", 0.001), "regularization"
+            )
         elif method == "richardson_lucy":
             settings["iterations"] = _positive_integer(options.pop("iterations", 15), "iterations")
         else:
@@ -111,8 +223,27 @@ def apply(image: np.ndarray, params: dict | None = None) -> tuple[np.ndarray, di
                     raise ValueError("taper_width cannot exceed pad_width")
                 settings["taper_width"] = taper_width
 
+        # Optional sharpness gate
+        gate_threshold = options.pop("gate_threshold", None)
+        has_crop = "gate_crop_fraction" in options
+        gate_crop_fraction = options.pop("gate_crop_fraction", DEFAULT_GATE_CROP_FRACTION)
+        if gate_threshold is not None:
+            thresh = _positive_float(gate_threshold, "gate_threshold")
+            crop = float(gate_crop_fraction)
+            should_deblur, score = evaluate_gate(image, threshold=thresh, crop_fraction=crop)
+            settings["gate_threshold"] = thresh
+            settings["gate_crop_fraction"] = crop
+            settings["gate_score"] = score
+            settings["gate_decision"] = "deblur" if should_deblur else "skip"
+            settings["gate_skipped"] = not should_deblur
+        elif has_crop:
+            raise ValueError("gate_crop_fraction requires gate_threshold")
+
         if options:
             raise ValueError(f"unused parameters: {list(options)}")
+
+        if settings.get("gate_skipped"):
+            return image.copy(), settings, False
 
         if boundary == "periodic":
             work = image
