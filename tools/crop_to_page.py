@@ -3,7 +3,8 @@
 
 Reads data/raw_full/<owner>/<photo_id>.jpg and data/raw/crop_boxes.csv (page bounds as fractions
 of the upright image, read by eye on the sharp shot; each blur shot reuses its sharp partner's
-box because the phone did not move between them). Adds a small margin so page edges stay visible
+box because the phone did not move between them). rot90_ccw turns the crop so text reads
+upright (chosen on the sharp shot by OCR; blur shots inherit it, corrected for the iOS rotation flag). Adds a small margin so page edges stay visible
 for geometry (G), applies EXIF orientation, and writes data/raw/<owner>/<photo_id>.jpg with the
 original EXIF (orientation reset to 1). Re-runnable; originals are never modified.
 """
@@ -30,7 +31,11 @@ def main():
                int(min(1, float(b["x1"]) + m) * W), int(min(1, float(b["y1"]) + m) * H))
         exif[0x0112] = 1
         dst = ROOT / "data/raw" / src.parent.name / src.name
-        up.crop(box).save(dst, quality=95, exif=exif.tobytes())
+        out = up.crop(box)
+        k = int(b.get("rot90_ccw") or 0) % 4  # quarter turns CCW so text reads upright
+        if k:
+            out = out.rotate(90 * k, expand=True)
+        out.save(dst, quality=95, exif=exif.tobytes())
         n += 1
     print(f"Cropped {n} photos into data/raw/")
 
