@@ -1,0 +1,3 @@
+SmartDoc public check: 60 frames, page height in frame ~581 px
+mean page CER (vs unverified reference): raw 0.870 | B gated 0.863 | B forced 0.863
+gate: skipped 0/60 frames

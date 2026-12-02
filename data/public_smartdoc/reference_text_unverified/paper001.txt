@@ -1,0 +1,49 @@
+Behavioural Pharmacology 2000; 11:535-553
+Differential effects of 5-HT agonists and antagonists on the
+repeated acquisition and performance of response
+sequences in monkeys
+:        P.J. Winsauer and J.M. Moerschbaecher
+|              Department of Pharmacology and Experimental Therapeutics, Louisiana State University Health Sciences Center, New
+|          Orleans, LA, USA
+i
+Correspondence to Peter J. Winsauer, Department of Pharmacology and Experimental Therapeutics, Louisiana State
+{           University Health Sciences Center, 1901 Perdido Street, New Orleans, LA 70112-1393, USA.
+i                        E-mail: pwinsa @Isuhsc.edu
+Received 6 June 2000; accepted as revised 15 August 2000
+As a means of characterizing the role of 5-HT,, and 5-HT,, receptors in learning, 5-hydroxytryptamine (5-HT) agonists
+and antagonists with selective affinities for each receptor subtype (i.e. 8-hydroxy-dipropylaminotetralin (8-OH-DPAT),                ]
+(—)-4-(dipropylamino)-1,3,4,5-tetrahydrobenz-{c,d,tindole-6-carboxamide (LY228729), (+)-1-(4-iodo-2,5-dimeth-
+oxyphenyl)-2-aminopropane hydrochloride (DOI), 4-iodo-N-[2-[4-(methoxyphenyl)-1-piperaziny!] ethyl]-N-2-pyridinyl-
+benzamide hydrochloride (p-MPPI), N-[2-[4-(2-methoxyphenyl)-1-piperaziny!] ethyl] -N-2-pyridiny!-cyclohexanecarbox-                |
+amide maleate (WAY-100635), 1-(2-methoxyphenyl)-4-[4-(2-phthalimido)buty!] piperazine hydrobromide (NAN-190) and                ;
+ritanserin) were administered to monkeys responding under a multiple schedule of repeated acquisition and perfor-               1
+mance. In addition, a selective 5-HT,, receptor agonist (8-OH-DPAT) was administered in combination with a 5-HT,,
+receptor antagonist (ritanserin) to examine any potential interactions between the two 5-HT receptor subtypes. When
+administered alone, 8-OH-DPAT (0.1-3.2 mg / kg), LY228729 (0.32-3.2 mg /kg) and DOI (0.018-3.2 mg / kg) dose-depen-
+dently decreased overall response rate in both schedule components, and generally increased the percentage of errors in
+the acquisition components at doses lower than those that increased the percentage of errors in the performance
+components. At the doses of each drug tested (i.e. 0.1 or 0.32mg/kg), both p-MPPI and WAY-100635 antagonized the
+disruptive effects of 8-OH-DPAT, by shifting the dose-effect curves for overall response rate and the percentage of errors
+to the right. In contrast, ritanserin (0.32 or 1 mg /kg) had little or no effect on the disruptions produced by 8-OH-DPAT,
+but it effectively antagonized the rate-decreasing and error-increasing effects produced by the 5-HT,, agonist DOI.
+Administration of the 5-HT,, antagonists WAY-100635 and NAN-190 alone produced dose-dependent rate-decreasing
+effects, but the effects on accuracy of responding in the acquisition components differed from those of the 5-HT,,
+agonists (8-OH-DPAT and LY228729), in that they did not produce an increase in the percentage of errors. Together,
+these results suggest that 5-HT is capable of disrupting learning in monkeys through actions at both the 5-HT,, and
+5-HT,, receptors, and that 5-HT,, receptor antagonism does not unilaterally modify the effects produced by 5-HT,,
+receptor activation. © 2000 Lippincott Williams & Wilkins.
+Keywords: serotonin, learning, repeated acquisition, 5-HT,, receptors, 5-HT,, receptors, monkey                                          a
+INTRODUCTION                                       depression, anxiety, psychoses, eating disorders,
+Recent advances establishing the existence and    obsessive-compulsive disorder and sleep disorders                i
+function of different serotonin (5-hydroxytrypta-   (Dubovsky, 1994; Glennon and Dukat, 1995). How-            i
+           mine; 5-HT) receptor subtypes have broadened our VET; there are also serotonergic drugs such as LSD               q
+|           understanding of the role of 5-HT and its receptors    (lysergic acid diethylamide) and MDMA (methyl-
+'            in both human and nonhuman organisms (e.g.  ©nedioxymethamphetamine, ‘Ecstacy’) that are read-
+|            Dubovsky, 1994; Baxter et al., 1995; Glennon and _ ily abused, hallucinogenic, and, in the case of
+!         Dukat, 1995). These advances have, in turn, led to MDMA, neurotoxic (Schlemmer and Davis, 1986;
+i           the synthesis and dévelopment of a large number of | McCann et al., 1994; Pechnick and Ungerleider,
+|         new receptor ligands with potential therapeutic ap- 1997). Moreover, the pharmacological actions of
+plication to a wide range of disorders, including these serotonergic drugs, which could provide some
+|
+               0955-8810 © 2000 Lippincott Williams & Wilkins                                 Behavioural Pharmacology 2000, Vol 11 Nos7& 8 535
+2

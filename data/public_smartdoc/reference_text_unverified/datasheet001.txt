@@ -1,0 +1,29 @@
+rr                   AZ23C2V7 THRU AZ23C51
+>                 Dual Surface Mount Zener Diode
+N                         oo Noltage Range
+.                         eee ois
+*y                             800m Watts Power Dissipation. |
+SOT-23
+Features                                                      sng
+~ Dual zeners in common anode configuration                  =e
+~ 300 mW power dissipation rating                                      __        {
+~+ — Ideally suited for automated insertion                    ee
+~  /\Vz for both diodes in one case is <5%                  i     paren 13} TORRES
+~ Common cathode style available see DZ series             CT        IE ft
+Mechanical Data                                       i  aiid
++ Case: SOT-23, Molded plastic                       ee som
+~ Terminals: Solderable per MIIL-STD-202,                  coe
+Method 208                                             eT acs) of 1.
+~ Polarity: See diagram                                   (ee
+~ Marking: Marking Code (see table on Page 2)                       cceloas   il     aaavin ty
+~ Mounting position: Any                                              Son Gee fener)
+* — Weight: 0.008 grams (approx.)                           Dimensions in inches and (millimeters)
+Maximum Ratings and Electrical Characteristics
+Rating at 25°C ambient temperature unless otherwise specified.
+Maximum Ratings
+[TypeNumber | Symbol | Value Units
+[PowerDissipation (Nowe 1) | Pa | 00m
+     -65 to + 150
+Notes: 1. Device on Fiberglass Substrate.
+2. Tested with IZT Current pulses. Pulse width = 5ms.
+- 788 -
