@@ -17,6 +17,8 @@ The course requires an existing dataset as well as our own photos. The proposal 
 - In the repo: `data/public_smartdoc/` has the frames, `selection.csv` (with corners) and the 6
   clean scans. Script: `experiments/public_smartdoc.py`.
 
+![60 frames](figures/smartdoc_60_frames.png)
+
 ## Result for B
 
 | 60 frames | Full-page CER |
@@ -26,6 +28,8 @@ The course requires an existing dataset as well as our own photos. The proposal 
 
 - In these 1080p video frames the page is only about **581 px tall**, so the text is too small for
   OCR, with or without B. **B can't bring back detail the camera never captured.**
+![close-up](figures/smartdoc_closeup.png)
+
 - The gate deblurred every frame: an enlarged low-resolution page looks blurry to it.
 - The OCR answer key here is Tesseract on the clean scan, **not checked by hand**, so these
   numbers are indicative only.
