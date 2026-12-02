@@ -19,9 +19,25 @@ Flat page, even light, out of focus. Error on the 16 pt text (lower is better):
 | | Dev pages (used for tuning) | Test pages (never seen) |
 |---|---|---|
 | Blurry photo, no fix | 74.7% | 65.3% |
-| **After B** | **17.3%** | **37.6%** |
+| B2 · Richardson–Lucy (comparison method) | 25.2% | 44.4% |
+| **B1 · Wiener + our changes (used in the pipeline)** | **17.3%** | **37.6%** |
+
+Both methods use the same Gaussian blur model, padding and taper; Wiener won, so it's the B that
+runs in the pipeline. Details: [chapter 4](guide/4_deblur_B.md).
 
 ![before and after](guide/figures/deblur_v2_samples.png)
+
+## Public data check (SmartDoc)
+
+The course also requires an existing dataset, so we test on **SmartDoc 2015** (ICDAR, phone video
+of printed pages with the 4 page corners labelled).
+
+- **60 frames**, picked by a fixed rule before any method ran (so no hand-picking): 6 documents
+  (datasheet, letter, magazine, paper, patent, tax) × 5 backgrounds × 2 frames.
+  Nothing for you to select. They're in `data/public_smartdoc/`.
+- **Result for B:** 87.0% → 86.3% full-page error. In video frames the page is only about 580 px tall, so the
+  text is too small to read with or without B: **deblurring can't recover detail the camera never captured.**
+- **Main use:** a public test for G (Tianyu), using the labelled corners. Details: [chapter 6](guide/6_public_smartdoc.md).
 
 ## Read the guide
 
