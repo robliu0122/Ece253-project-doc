@@ -40,13 +40,13 @@ configs/
   deblur_frozen.yaml       B's frozen settings (Gaussian Wiener, sigma 3.5, K 0.015) + gate threshold
 
 data/
-  docs/                    D01.pdf … D12.pdf (the printed pages), SOURCES.md (Wikipedia, CC BY-SA 4.0)
-  ground_truth/            D01.txt … D12.txt — exact text of each page, line by line
+  printed_pages/           D01.pdf … D12.pdf — the pages we printed; SOURCES.md (Wikipedia, CC BY-SA 4.0)
+  page_text/               D01.txt … D12.txt — the correct text of each page (the answer key OCR is scored against)
   capture_log.xlsx / .csv  one row per photo: page, angle, light, focus, phone, time, corners
-  raw/<owner>/             the 144 photos, cropped to the page and upright   (NOT in git)
-  raw_full/<owner>/        the original full-frame photos                     (NOT in git)
-  raw/crop_boxes.csv       page box + rotation used to make each cropped photo
-  raw/rename_plan.csv      which original IMG_xxxx.JPG became which photo name
+  photos/<owner>/          the 144 photos, cropped to the page and upright    (NOT in git)
+  photos/crop_boxes.csv    page box + rotation used to make each cropped photo
+  photos/rename_plan.csv   which original IMG_xxxx.JPG became which photo name
+  photos_original/<owner>/ the original full-frame phone photos               (NOT in git)
 
 modules/                   deblur.py (B), geometry.py (G), illumination.py (L)
 harness/
@@ -54,10 +54,10 @@ harness/
   compute_cer.py           CER for the whole page and for each text size (title, 10, 12, 16 pt)
 
 tools/                     one-off helpers
-  build_docs.py            makes the 12 PDFs and their ground-truth text
+  build_docs.py            makes the 12 PDFs and their page text
   build_capture_log.py     makes the empty 144-row capture log
   fill_log_from_exif.py    fills phone model / time into the log from the photos
-  crop_to_page.py          makes data/raw/ from data/raw_full/ using crop_boxes.csv
+  crop_to_page.py          makes data/photos/ from data/photos_original/ using crop_boxes.csv
   mark_corners.py          click the 4 page corners per photo (needed to score G)
 
 experiments/               the numbered steps below
@@ -86,7 +86,7 @@ Photo names: `D05_a20_shadow_blur.jpg` = page D05, ~20° tilt, shadow, defocused
 ## Setup
 
 Photos are not in git (too big). Get **`ECE253_photos_cropped.zip`** (343 MB) from the shared
-Drive and unzip it inside `data/` — it creates `data/raw/ian|tianyu|rob/` with all 144 cropped,
+Drive and unzip it inside `data/` — it creates `data/photos/ian|tianyu|rob/` with all 144 cropped,
 upright photos. That is all the experiments need. (The original full-frame photos are `144.zip`;
 only `tools/crop_to_page.py` uses them.)
 

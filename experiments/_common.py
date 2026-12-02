@@ -20,7 +20,7 @@ from harness.run_ocr import load_ocr_settings, run_ocr  # noqa: E402
 
 
 DEFAULT_LOG_PATH = REPO_ROOT / "data" / "capture_log.xlsx"
-DEFAULT_GT_DIR = REPO_ROOT / "data" / "ground_truth"
+DEFAULT_GT_DIR = REPO_ROOT / "data" / "page_text"
 IMAGE_EXTS = (".jpg", ".jpeg", ".JPG", ".JPEG", ".png", ".PNG", ".tif", ".tiff")
 
 

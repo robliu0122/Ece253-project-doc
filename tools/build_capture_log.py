@@ -22,7 +22,7 @@ from openpyxl.utils import get_column_letter
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = REPO_ROOT / "data"
-META_PATH = DATA_DIR / "docs" / "documents_meta.json"
+META_PATH = DATA_DIR / "printed_pages" / "documents_meta.json"
 XLSX_PATH = DATA_DIR / "capture_log.xlsx"
 PHOTOS_CSV_PATH = DATA_DIR / "capture_log.csv"
 DOCS_CSV_PATH = DATA_DIR / "capture_log_documents.csv"
@@ -61,7 +61,7 @@ DOC_COLUMNS = [
     "license",
     "font_sizes",
     "n_chars",
-    "ground_truth_file",
+    "page_text_file",
     "reference_text",
 ]
 
@@ -81,7 +81,7 @@ def build_rows() -> tuple[list[dict], list[dict]]:
     photo_rows: list[dict] = []
 
     for rec in meta:
-        gt_rel = rec["ground_truth_file"]
+        gt_rel = rec["page_text_file"]
         ref_text = (REPO_ROOT / gt_rel).read_text(encoding="utf-8").strip()
         doc_rows.append(
             {
@@ -93,7 +93,7 @@ def build_rows() -> tuple[list[dict], list[dict]]:
                 "license": rec["license"],
                 "font_sizes": rec["font_sizes"],
                 "n_chars": rec["n_chars"],
-                "ground_truth_file": gt_rel,
+                "page_text_file": gt_rel,
                 "reference_text": ref_text,
             }
         )
@@ -111,7 +111,7 @@ def build_rows() -> tuple[list[dict], list[dict]]:
                             "angle_deg": angle,
                             "light": light,
                             "focus": focus_val,
-                            "expected_filename": f"data/raw/{rec['owner']}/{photo_id}.jpg",
+                            "expected_filename": f"data/photos/{rec['owner']}/{photo_id}.jpg",
                             "captured": "",
                             "device": "",
                             "capture_time": "",
@@ -200,7 +200,7 @@ def write_workbook(photo_rows: list[dict], doc_rows: list[dict], xlsx_path: Path
             "license": 15,
             "font_sizes": 28,
             "n_chars": 10,
-            "ground_truth_file": 28,
+            "page_text_file": 28,
             "reference_text": 60,
         },
     )
@@ -229,7 +229,7 @@ def main() -> None:
 
     # Prepare raw photo subdirectories
     for owner in ("ian", "tianyu", "rob"):
-        (DATA_DIR / "raw" / owner).mkdir(parents=True, exist_ok=True)
+        (DATA_DIR / "photos" / owner).mkdir(parents=True, exist_ok=True)
 
     print(f"Wrote {XLSX_PATH.relative_to(REPO_ROOT)} (photos={len(photo_rows)}, documents={len(doc_rows)})")
     print(f"Wrote {PHOTOS_CSV_PATH.relative_to(REPO_ROOT)} and {DOCS_CSV_PATH.relative_to(REPO_ROOT)}")

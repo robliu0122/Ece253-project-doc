@@ -525,7 +525,7 @@ def main() -> None:
     if not items:
         raise SystemExit(
             "No captured TEST photos found on disk. "
-            "Place captured photos in data/raw/<owner>/ before running run_test.py."
+            "Place captured photos in data/photos/<owner>/ before running run_test.py."
         )
 
     deblur_cfg = load_optional_yaml(args.deblur_cfg)

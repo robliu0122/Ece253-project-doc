@@ -14,8 +14,8 @@
     "n_chars": 1570,
     "n_digits": 8,
     "bottom_clearance_in": 4.96,
-    "pdf_file": "data/docs/D01.pdf",
-    "ground_truth_file": "data/ground_truth/D01.txt"
+    "pdf_file": "data/printed_pages/D01.pdf",
+    "page_text_file": "data/page_text/D01.txt"
   },
   {
     "doc_id": "D02",
@@ -32,8 +32,8 @@
     "n_chars": 1651,
     "n_digits": 44,
     "bottom_clearance_in": 5.0,
-    "pdf_file": "data/docs/D02.pdf",
-    "ground_truth_file": "data/ground_truth/D02.txt"
+    "pdf_file": "data/printed_pages/D02.pdf",
+    "page_text_file": "data/page_text/D02.txt"
   },
   {
     "doc_id": "D03",
@@ -50,8 +50,8 @@
     "n_chars": 1550,
     "n_digits": 56,
     "bottom_clearance_in": 5.25,
-    "pdf_file": "data/docs/D03.pdf",
-    "ground_truth_file": "data/ground_truth/D03.txt"
+    "pdf_file": "data/printed_pages/D03.pdf",
+    "page_text_file": "data/page_text/D03.txt"
   },
   {
     "doc_id": "D04",
@@ -68,8 +68,8 @@
     "n_chars": 1810,
     "n_digits": 50,
     "bottom_clearance_in": 4.33,
-    "pdf_file": "data/docs/D04.pdf",
-    "ground_truth_file": "data/ground_truth/D04.txt"
+    "pdf_file": "data/printed_pages/D04.pdf",
+    "page_text_file": "data/page_text/D04.txt"
   },
   {
     "doc_id": "D05",
@@ -86,8 +86,8 @@
     "n_chars": 1675,
     "n_digits": 35,
     "bottom_clearance_in": 4.74,
-    "pdf_file": "data/docs/D05.pdf",
-    "ground_truth_file": "data/ground_truth/D05.txt"
+    "pdf_file": "data/printed_pages/D05.pdf",
+    "page_text_file": "data/page_text/D05.txt"
   },
   {
     "doc_id": "D06",
@@ -104,8 +104,8 @@
     "n_chars": 1558,
     "n_digits": 83,
     "bottom_clearance_in": 5.25,
-    "pdf_file": "data/docs/D06.pdf",
-    "ground_truth_file": "data/ground_truth/D06.txt"
+    "pdf_file": "data/printed_pages/D06.pdf",
+    "page_text_file": "data/page_text/D06.txt"
   },
   {
     "doc_id": "D07",
@@ -122,8 +122,8 @@
     "n_chars": 1614,
     "n_digits": 79,
     "bottom_clearance_in": 5.07,
-    "pdf_file": "data/docs/D07.pdf",
-    "ground_truth_file": "data/ground_truth/D07.txt"
+    "pdf_file": "data/printed_pages/D07.pdf",
+    "page_text_file": "data/page_text/D07.txt"
   },
   {
     "doc_id": "D08",
@@ -140,8 +140,8 @@
     "n_chars": 1621,
     "n_digits": 10,
     "bottom_clearance_in": 4.84,
-    "pdf_file": "data/docs/D08.pdf",
-    "ground_truth_file": "data/ground_truth/D08.txt"
+    "pdf_file": "data/printed_pages/D08.pdf",
+    "page_text_file": "data/page_text/D08.txt"
   },
   {
     "doc_id": "D09",
@@ -158,8 +158,8 @@
     "n_chars": 1641,
     "n_digits": 46,
     "bottom_clearance_in": 4.84,
-    "pdf_file": "data/docs/D09.pdf",
-    "ground_truth_file": "data/ground_truth/D09.txt"
+    "pdf_file": "data/printed_pages/D09.pdf",
+    "page_text_file": "data/page_text/D09.txt"
   },
   {
     "doc_id": "D10",
@@ -176,8 +176,8 @@
     "n_chars": 1538,
     "n_digits": 86,
     "bottom_clearance_in": 5.03,
-    "pdf_file": "data/docs/D10.pdf",
-    "ground_truth_file": "data/ground_truth/D10.txt"
+    "pdf_file": "data/printed_pages/D10.pdf",
+    "page_text_file": "data/page_text/D10.txt"
   },
   {
     "doc_id": "D11",
@@ -194,8 +194,8 @@
     "n_chars": 1542,
     "n_digits": 104,
     "bottom_clearance_in": 5.07,
-    "pdf_file": "data/docs/D11.pdf",
-    "ground_truth_file": "data/ground_truth/D11.txt"
+    "pdf_file": "data/printed_pages/D11.pdf",
+    "page_text_file": "data/page_text/D11.txt"
   },
   {
     "doc_id": "D12",
@@ -212,7 +212,7 @@
     "n_chars": 1488,
     "n_digits": 81,
     "bottom_clearance_in": 5.55,
-    "pdf_file": "data/docs/D12.pdf",
-    "ground_truth_file": "data/ground_truth/D12.txt"
+    "pdf_file": "data/printed_pages/D12.pdf",
+    "page_text_file": "data/page_text/D12.txt"
   }
 ]

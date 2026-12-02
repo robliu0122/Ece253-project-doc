@@ -74,7 +74,7 @@ def collect_sharp_frontal_inputs(
     for r in targets:
         doc_id = str(r["doc_id"])
         if from_pdfs:
-            pdf_path = REPO_ROOT / "data" / "docs" / f"{doc_id}.pdf"
+            pdf_path = REPO_ROOT / "data" / "printed_pages" / f"{doc_id}.pdf"
             if not pdf_path.exists():
                 continue
             img = render_pdf_gray_float32(pdf_path, long_edge_px=long_edge_px)
@@ -283,7 +283,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--rl-iters", type=int, default=15, help="Richardson-Lucy iteration count")
     parser.add_argument("--use-frozen", action="store_true", help="Load wiener_k and rl_iters from configs/deblur_frozen.yaml if present")
     parser.add_argument("--seed", type=int, default=20261201, help="Base deterministic RNG seed")
-    parser.add_argument("--from-pdfs", action="store_true", help="Render data/docs/Dxx.pdf instead of captured sharp photos (pre-capture smoke test)")
+    parser.add_argument("--from-pdfs", action="store_true", help="Render data/printed_pages/Dxx.pdf instead of captured sharp photos (pre-capture smoke test)")
     return parser.parse_args()
 
 
@@ -307,7 +307,7 @@ def main() -> None:
     if not items:
         raise SystemExit(
             "No sharp 0-deg uniform-light photos found on disk. "
-            "Place captured photos in data/raw/<owner>/ first (or pass --from-pdfs for a pre-capture dry run)."
+            "Place captured photos in data/photos/<owner>/ first (or pass --from-pdfs for a pre-capture dry run)."
         )
 
     run_synthetic_experiment(

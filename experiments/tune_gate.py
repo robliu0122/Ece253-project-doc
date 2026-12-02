@@ -156,7 +156,7 @@ def run_gate_tuning(
     if not records:
         raise SystemExit(
             "No captured DEV photos found on disk. "
-            "Save dev photos under data/raw/<owner>/ before running tune_gate.py."
+            "Save dev photos under data/photos/<owner>/ before running tune_gate.py."
         )
 
     df = pd.DataFrame(records)

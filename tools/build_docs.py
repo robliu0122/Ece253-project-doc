@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate the 12 printable ECE 253 document PDFs, line-exact ground-truth texts,
-and data/docs/SOURCES.md.
+and data/printed_pages/SOURCES.md.
 
 Layout specification (US Letter, 8.5 x 11 in):
 - Single column, plain serif font (Times-Roman; Times-Bold for the title line).
@@ -9,10 +9,10 @@ Layout specification (US Letter, 8.5 x 11 in):
 - Content: Title line (16 pt bold) followed by three body blocks at 10 pt, 12 pt,
   and 16 pt.
 - Small doc ID (8 pt) printed in the bottom-right corner and omitted from
-  data/ground_truth/Dxx.txt.
+  data/page_text/Dxx.txt.
 
 Line wrapping is computed deterministically via reportlab.pdfbase.pdfmetrics so
-the line breaks written to data/ground_truth/Dxx.txt match the printed PDF
+the line breaks written to data/page_text/Dxx.txt match the printed PDF
 character-for-character.
 """
 
@@ -30,8 +30,8 @@ from reportlab.pdfgen import canvas
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-DOCS_DIR = REPO_ROOT / "data" / "docs"
-GT_DIR = REPO_ROOT / "data" / "ground_truth"
+DOCS_DIR = REPO_ROOT / "data" / "printed_pages"
+GT_DIR = REPO_ROOT / "data" / "page_text"
 SOURCES_MD = DOCS_DIR / "SOURCES.md"
 
 PAGE_W, PAGE_H = letter  # 612 x 792 pt
@@ -626,7 +626,7 @@ def render_document(doc: DocumentSpec) -> dict:
             y -= (leading - size)
         y -= BLOCK_GAP
 
-    # Small corner doc ID (excluded from ground_truth/Dxx.txt)
+    # Small corner doc ID (excluded from page_text/Dxx.txt)
     c.setFont(BODY_FONT, 8)
     c.drawRightString(PAGE_W - 0.50 * inch, 0.45 * inch, doc.doc_id)
 
@@ -658,8 +658,8 @@ def render_document(doc: DocumentSpec) -> dict:
         "n_chars": n_chars,
         "n_digits": n_digits,
         "bottom_clearance_in": round(bottom_margin_in, 2),
-        "pdf_file": f"data/docs/{doc.doc_id}.pdf",
-        "ground_truth_file": f"data/ground_truth/{doc.doc_id}.txt",
+        "pdf_file": f"data/printed_pages/{doc.doc_id}.pdf",
+        "page_text_file": f"data/page_text/{doc.doc_id}.txt",
     }
 
 

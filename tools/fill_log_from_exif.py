@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scan data/raw/ for captured photos and update data/capture_log.xlsx (+ CSV).
+"""Scan data/photos/ for captured photos and update data/capture_log.xlsx (+ CSV).
 
 For each matched photo:
 - Sets `captured = Y`
@@ -7,7 +7,7 @@ For each matched photo:
   falling back to DateTimeDigitized / DateTime)
 - Preserves existing manual fields (corners, exposure_notes, retake, notes)
 
-Prints warnings for missing expected photos and extra/unexpected files in data/raw/.
+Prints warnings for missing expected photos and extra/unexpected files in data/photos/.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ from PIL import ExifTags, Image
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_LOG = REPO_ROOT / "data" / "capture_log.xlsx"
-DEFAULT_RAW = REPO_ROOT / "data" / "raw"
+DEFAULT_RAW = REPO_ROOT / "data" / "photos"
 
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".tif", ".tiff"}
 UNSUPPORTED_EXTS = {".heic", ".heif", ".webp"}
@@ -214,7 +214,7 @@ def fill_log(
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Fill capture_log.xlsx from EXIF data of photos in data/raw/.")
+    parser = argparse.ArgumentParser(description="Fill capture_log.xlsx from EXIF data of photos in data/photos/.")
     parser.add_argument("--log", type=Path, default=DEFAULT_LOG, help="Path to capture_log.xlsx")
     parser.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW, help="Directory containing raw photos")
     parser.add_argument("--owner", type=str, default=None, help="Optional owner filter (ian, tianyu, rob)")

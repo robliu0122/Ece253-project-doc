@@ -1,5 +1,5 @@
-doc_id,owner,split,title,source,license,font_sizes,n_chars,ground_truth_file,reference_text
-D01,ian,dev,Camera Obscura,https://en.wikipedia.org/w/index.php?title=Camera_obscura&oldid=1383785859,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1570,data/ground_truth/D01.txt,"Camera Obscura
+doc_id,owner,split,title,source,license,font_sizes,n_chars,page_text_file,reference_text
+D01,ian,dev,Camera Obscura,https://en.wikipedia.org/w/index.php?title=Camera_obscura&oldid=1383785859,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1570,data/page_text/D01.txt,"Camera Obscura
 
 A camera obscura (plural: camerae obscurae or camera obscuras; from Latin camera obscura, meaning 'dark chamber') is
 the natural phenomenon in which light passing through the small hole of a dark chamber or box will project an image of a
@@ -21,7 +21,7 @@ representation, and was especially appreciated as an easy way to achieve
 proper graphical perspective. Before the term camera obscura was first used
 in 1604, other terms were used to refer to the devices: cubiculum obscurum,
 cubiculum tenebricosum, conclave obscurum, and locus obscurus."
-D02,ian,dev,Golden Gate Bridge,https://en.wikipedia.org/w/index.php?title=Golden_Gate_Bridge&oldid=1388729231,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1651,data/ground_truth/D02.txt,"Golden Gate Bridge
+D02,ian,dev,Golden Gate Bridge,https://en.wikipedia.org/w/index.php?title=Golden_Gate_Bridge&oldid=1388729231,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1651,data/page_text/D02.txt,"Golden Gate Bridge
 
 The San Francisco Golden Gate Bridge is a suspension bridge spanning the Golden Gate, the one-mile-wide (1.6 km)
 strait connecting San Francisco Bay and the Pacific Ocean in California, United States. The structure links San Francisco
@@ -43,7 +43,7 @@ suspension bridge in the world, titles it held until it was overtaken by the
 1964 Verrazzano-Narrows Bridge and the 1998 Akashi Kaikyo Bridge,
 respectively. Its main span is 4,200 feet (1,280 m) and its total height is 746
 feet (227 m)."
-D03,ian,test,Voyager 1,https://en.wikipedia.org/w/index.php?title=Voyager_1&oldid=1388745830,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1550,data/ground_truth/D03.txt,"Voyager 1
+D03,ian,test,Voyager 1,https://en.wikipedia.org/w/index.php?title=Voyager_1&oldid=1388745830,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1550,data/page_text/D03.txt,"Voyager 1
 
 Voyager 1 is a space probe launched by NASA on September 5, 1977, as part of the Voyager program, to study the outer
 Solar System and the interstellar space beyond the Sun's heliosphere. At a distance of 173.02 AU (25.9 billion km; 16.1
@@ -64,7 +64,7 @@ the mission to be extended by two to three years. As of 2026, two
 instruments are operational and returning data: the Plasma Wave Subsystem
 and magnetometer. Its radioisotope thermoelectric generators (RTGs) may
 supply enough electric power to return engineering data until 2036."
-D04,ian,test,Hoover Dam,https://en.wikipedia.org/w/index.php?title=Hoover_Dam&oldid=1377555785,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1810,data/ground_truth/D04.txt,"Hoover Dam
+D04,ian,test,Hoover Dam,https://en.wikipedia.org/w/index.php?title=Hoover_Dam&oldid=1377555785,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1810,data/page_text/D04.txt,"Hoover Dam
 
 The Hoover Dam is a concrete arch-gravity dam in the Black Canyon of the Colorado River, on the boundary between the
 U.S. states of Nevada and Arizona. Constructed between 1931 and 1936, during the Great Depression, it was dedicated on
@@ -89,7 +89,7 @@ The dam's generators provide power for public and private utilities in
 Nevada, Arizona, and California. Hoover Dam is a major tourist attraction,
 with 7 million tourists a year. U.S. Route 93 (US 93) ran along the dam's
 crest until October 2010, when the Hoover Dam Bypass opened."
-D05,tianyu,dev,Hubble Space Telescope,https://en.wikipedia.org/w/index.php?title=Hubble_Space_Telescope&oldid=1388841781,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1675,data/ground_truth/D05.txt,"Hubble Space Telescope
+D05,tianyu,dev,Hubble Space Telescope,https://en.wikipedia.org/w/index.php?title=Hubble_Space_Telescope&oldid=1388841781,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1675,data/page_text/D05.txt,"Hubble Space Telescope
 
 The Hubble Space Telescope (HST or Hubble) is a space telescope that was launched into low Earth orbit in 1990 on
 STS-31 and remains in operation. It is regarded as one of the largest and most versatile space telescopes, renowned as a
@@ -112,7 +112,7 @@ Telescope (which covers the infrared bands). The mid-IR-to-visible band
 successors to the Hubble telescope are the James Webb Space Telescope
 (JWST), launched on December 25, 2021, and the Nancy Grace Roman
 Space Telescope, launched on August 30, 2026."
-D06,tianyu,dev,Mariana Trench,https://en.wikipedia.org/w/index.php?title=Mariana_Trench&oldid=1388849049,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1558,data/ground_truth/D06.txt,"Mariana Trench
+D06,tianyu,dev,Mariana Trench,https://en.wikipedia.org/w/index.php?title=Mariana_Trench&oldid=1388849049,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1558,data/page_text/D06.txt,"Mariana Trench
 
 The Mariana Trench is the deepest oceanic trench on Earth, located in the western Pacific Ocean, about 200 kilometers
 (124 mi) east of the Mariana Islands. It is crescent-shaped and measures about 2,550 km (1,580 mi) in length and 69 km
@@ -133,7 +133,7 @@ researchers from the Scripps Institution of Oceanography. Data has also
 suggested that microbial life forms thrive within the trench, enduring
 extreme hydrostatic pressure and near-freezing darkness far below the
 ocean's sunlit surface layer."
-D07,tianyu,test,Eiffel Tower,https://en.wikipedia.org/w/index.php?title=Eiffel_Tower&oldid=1388342093,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1614,data/ground_truth/D07.txt,"Eiffel Tower
+D07,tianyu,test,Eiffel Tower,https://en.wikipedia.org/w/index.php?title=Eiffel_Tower&oldid=1388342093,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1614,data/page_text/D07.txt,"Eiffel Tower
 
 The Eiffel Tower (French: Tour Eiffel) is a lattice tower on the Champ de Mars in Paris, France. It is named after the
 engineer Gustave Eiffel, whose company designed and built the tower from 1887 to 1889. Locally nicknamed ""La dame
@@ -155,7 +155,7 @@ ground - the highest public observation deck in the European Union.
 Tickets can be purchased to ascend by stairs or lift to the first and second
 levels. The climb from ground level to the first level is over 300 steps,
 making the entire ascent to the second level a 600-step climb."
-D08,tianyu,test,Enigma Machine,https://en.wikipedia.org/w/index.php?title=Enigma_machine&oldid=1384754943,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1621,data/ground_truth/D08.txt,"Enigma Machine
+D08,tianyu,test,Enigma Machine,https://en.wikipedia.org/w/index.php?title=Enigma_machine&oldid=1384754943,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1621,data/page_text/D08.txt,"Enigma Machine
 
 The Enigma machine is a cipher device developed and used in the early- to mid-20th century to protect commercial,
 diplomatic, and military communication. It was employed extensively by Nazi Germany during World War II, in all
@@ -178,7 +178,7 @@ Poland first solved the machine as early as December 1932 and was able to
 read messages prior to and into the war. Poland's sharing of their
 achievements enabled the Allies to exploit Enigma-enciphered messages as
 a major source of intelligence throughout the war."
-D09,rob,dev,Apollo 11,https://en.wikipedia.org/w/index.php?title=Apollo_11&oldid=1388242439,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1641,data/ground_truth/D09.txt,"Apollo 11
+D09,rob,dev,Apollo 11,https://en.wikipedia.org/w/index.php?title=Apollo_11&oldid=1388242439,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1641,data/page_text/D09.txt,"Apollo 11
 
 Apollo 11 (July 16-24, 1969) was the American spaceflight that first landed humans on the Moon, and the fifth crewed
 mission of NASA's Apollo program. The mission was crewed by Commander Neil Armstrong, Command Module Pilot
@@ -201,7 +201,7 @@ most-watched television events in history. Stepping onto the lunar surface,
 Armstrong declared: ""That's one small step for [a] man, one giant leap for
 mankind."" The command module Columbia is preserved at the National Air
 and Space Museum in Washington, D.C."
-D10,rob,dev,Mount Everest,https://en.wikipedia.org/w/index.php?title=Mount_Everest&oldid=1388034684,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1538,data/ground_truth/D10.txt,"Mount Everest
+D10,rob,dev,Mount Everest,https://en.wikipedia.org/w/index.php?title=Mount_Everest&oldid=1388034684,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1538,data/page_text/D10.txt,"Mount Everest
 
 Mount Everest (known in Nepali as Sagarmatha, in Sherpa as Chamolangma, and in Tibetan as Jomolangma) is the
 highest mountain on Earth above sea level. It lies in the Mahalangur Himal sub-range of the Himalayas and marks part of
@@ -223,7 +223,7 @@ time a human had climbed above 8,000 m (26,247 ft). Tenzing Norgay and
 Edmund Hillary made the first documented ascent of Everest in 1953, using
 the Southeast Ridge route. A Chinese team made the first reported ascent
 from the North Ridge on 25 May 1960."
-D11,rob,test,Panama Canal,https://en.wikipedia.org/w/index.php?title=Panama_Canal&oldid=1388474923,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1542,data/ground_truth/D11.txt,"Panama Canal
+D11,rob,test,Panama Canal,https://en.wikipedia.org/w/index.php?title=Panama_Canal&oldid=1388474923,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1542,data/page_text/D11.txt,"Panama Canal
 
 The Panama Canal (Spanish: Canal de Panama) is an artificial 82-kilometer (51-mile) waterway in Panama that connects
 the Caribbean Sea in the Atlantic Ocean with the Pacific Ocean. Locks at each end lift ships up to Gatun Lake, an
@@ -245,7 +245,7 @@ Annual traffic has risen from about 1,000 ships in 1914 to 14,702 vessels in
 average of 11.38 hours to pass between the canal's two outer locks. The
 American Society of Civil Engineers ranked it one of the Seven Wonders of
 the Modern World."
-D12,rob,test,Suez Canal,https://en.wikipedia.org/w/index.php?title=Suez_Canal&oldid=1388906050,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1488,data/ground_truth/D12.txt,"Suez Canal
+D12,rob,test,Suez Canal,https://en.wikipedia.org/w/index.php?title=Suez_Canal&oldid=1388906050,CC BY-SA 4.0,"16pt title; 10pt, 12pt, 16pt body",1488,data/page_text/D12.txt,"Suez Canal
 
 The Suez Canal is an artificial sea-level waterway in Egypt, connecting the Mediterranean Sea to the Red Sea through the
 Isthmus of Suez and dividing Africa and Asia. Opened in 1869, the 193.3-kilometre (120.1-mile) canal is a key trade
