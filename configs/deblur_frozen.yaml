@@ -1,4 +1,6 @@
 frozen_date: '2026-12-02'
+frozen: true
+approved_by: Ian (2026-12-02, after reviewing dev before/after samples)
 split_used: dev_only
 tuning_photos:
   angles:
