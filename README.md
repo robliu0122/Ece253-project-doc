@@ -1,133 +1,53 @@
-# ECE 253 — Smartphone Document OCR (Group 17)
+# ECE 253 · Smartphone Document OCR · Group 17
 
-Classical image processing that fixes three problems in phone photos of printed pages, then
-measures how much OCR improves. No machine learning: OpenCV, scikit-image and Tesseract only.
+Phone photos of printed pages often come out **blurry (B)**, **tilted (G)** or **shadowed (L)**.
+We fix each problem with classical image processing (no machine learning) and measure how much
+better OCR reads the page.
 
-| Module | Fixes | Owner | Code |
+![pipeline](guide/figures/pipeline.png)
+
+| | Problem | Owner | Status |
 |---|---|---|---|
-| **B** — deblur | defocus blur | Ian | `modules/deblur.py` (done, frozen) |
-| **G** — geometry | tilted / perspective page | Tianyu | `modules/geometry.py` (stub) |
-| **L** — illumination | shadows, uneven light | Rob | `modules/illumination.py` (stub) |
+| **B** | defocus blur | Ian | ✅ done, frozen, tested |
+| **G** | tilted page | Tianyu | ⏳ waiting |
+| **L** | shadows / uneven light | Rob | ⏳ waiting |
 
-Pipeline order is fixed: `photo → B → G → L → OCR`. Every module takes a grayscale `float32`
-image in `[0, 1]` and returns `(image, params, failure)`; on failure it returns the input unchanged.
+## Headline result (B)
 
----
+Flat page, even light, out of focus. Error on the 16 pt text (lower is better):
 
-## Status (Dec 2)
+| | Dev pages (used for tuning) | Test pages (never seen) |
+|---|---|---|
+| Blurry photo, no fix | 74.7% | 65.3% |
+| **After B** | **17.3%** | **37.6%** |
 
-- 12 pages printed, **144 photos** taken (12 per page: 3 angles × 2 lights × 2 focus),
-  cropped to the page and turned upright.
-- **B is frozen** and tested on the held-out test pages:
+![before and after](guide/figures/deblur_v2_samples.png)
 
-  | 0° uniform light, blurred (test) | 16 pt CER | Full-page CER |
-  |---|---|---|
-  | Raw photo | 65.3% | 79.1% |
-  | B (frozen) | **37.6%** | **58.7%** |
+## Read the guide
 
-  On the dev pages the same setting gives 74.7% → 17.3% (16 pt).
-- **Waiting on:** Tianyu's G and Rob's L (code + frozen settings), and team OK to freeze the OCR
-  settings in `configs/ocr.yaml` (currently draft, `psm 6`). After that, re-run step 8 below.
-
----
+| # | Chapter | What's inside |
+|---|---|---|
+| 1 | [Requirements](guide/1_requirements.md) | course rules, what we promised, checklist, deadlines |
+| 2 | [Pages and photos](guide/2_pages_and_photos.md) | who has which page, how photos were taken and processed, page corners |
+| 3 | [How we score](guide/3_how_we_score.md) | OCR settings, error rate (CER), why the 16 pt text |
+| 4 | [Deblurring (B)](guide/4_deblur_B.md) | Wiener vs Richardson–Lucy, sharpness gate, tuning, results |
+| 5 | [Pipeline and test run](guide/5_pipeline_and_test.md) | the 8 combinations, test pages, what's still missing |
+| 6 | [Public data (SmartDoc)](guide/6_public_smartdoc.md) | the outside dataset check |
+| 7 | [Next steps](guide/7_next_steps.md) | to-do list, message for the team, how to run things |
 
 ## What's where
 
-```text
-configs/
-  ocr.yaml                 Tesseract settings (DRAFT until the team agrees)
-  OCR_CONFIG_PROPOSAL.md   the message proposing those settings
-  deblur_frozen.yaml       B's frozen settings (Gaussian Wiener, sigma 3.5, K 0.015) + gate threshold
+![repo map](guide/figures/repo_map.png)
 
-data/
-  printed_pages/           D01.pdf … D12.pdf — the pages we printed; SOURCES.md (Wikipedia, CC BY-SA 4.0)
-  page_text/               D01.txt … D12.txt — the correct text of each page (the answer key OCR is scored against)
-  capture_log.xlsx / .csv  one row per photo: page, angle, light, focus, phone, time, corners
-  photos/<owner>/          the 144 photos, cropped to the page and upright
-  photos/crop_boxes.csv    page box + rotation used to make each cropped photo
-  photos/rename_plan.csv   which original IMG_xxxx.JPG became which photo name
-  photos_original/<owner>/ the original full-frame phone photos               (NOT in git)
+## Progress
 
-modules/                   deblur.py (B), geometry.py (G), illumination.py (L)
-harness/
-  run_ocr.py               runs Tesseract with configs/ocr.yaml
-  compute_cer.py           CER for the whole page and for each text size (title, 10, 12, 16 pt)
+![progress](guide/figures/progress.png)
 
-tools/                     one-off helpers
-  build_docs.py            makes the 12 PDFs and their page text
-  build_capture_log.py     makes the empty 144-row capture log
-  fill_log_from_exif.py    fills phone model / time into the log from the photos
-  crop_to_page.py          makes data/photos/ from data/photos_original/ using crop_boxes.csv
-  mark_corners.py          click the 4 page corners per photo (needed to score G)
-
-experiments/               the numbered steps below
-results/
-  synthetic/               step 5 — synthetic blur test (PSNR, SSIM, CER)
-  gate/                    step 6 — sharpness gate plot and threshold
-  tuning/                  step 7 — dev tuning grids
-  test/                    step 8 — per_image.csv, summary.csv, crops/ (example figures)
-
-split.csv                  which pages are dev (tuning) and which are test
-manifest.csv               every photo with its conditions, phone and time
-```
-
-### Pages and split
-
-| Member | Dev (tuning only) | Test (held out until the frozen run) |
-|---|---|---|
-| Ian | D01, D02 | D03, D04 |
-| Tianyu | D05, D06 | D07, D08 |
-| Rob | D09, D10 | D11, D12 |
-
-Photo names: `D05_a20_shadow_blur.jpg` = page D05, ~20° tilt, shadow, defocused.
-
----
-
-## Setup
-
-The 144 cropped, upright photos are in `data/photos/` in git, so a clone has everything the
-experiments need. (The original full-frame phone photos, 520 MB, are kept outside git; only
-`tools/crop_to_page.py` uses them.)
+## Quick start
 
 ```bash
-uv venv .venv --python 3.12
-uv pip install --python .venv/bin/python numpy scipy opencv-python scikit-image pillow \
-    pytesseract jiwer rapidfuzz openpyxl pyyaml reportlab pypdfium2 matplotlib pandas
-# Tesseract 5.3.x with the standard (tessdata_fast) eng model, e.g.
-#   conda install -c conda-forge tesseract=5.3.4     or     sudo apt install tesseract-ocr
+git clone https://github.com/robliu0122/Ece253-project-doc.git && cd Ece253-project-doc
+git checkout Ian/dev                      # everything, including the 144 photos
+# Python 3.12 + Tesseract 5.3.x — full setup in guide/7_next_steps.md
+.venv/bin/python experiments/run_test.py  # the final test run
 ```
-
-## Running the steps
-
-```bash
-.venv/bin/python experiments/synthetic_blur.py   # 5. blur sharp photos on purpose, test B
-.venv/bin/python experiments/tune_gate.py        # 6. pick the sharpness-gate threshold (dev only)
-.venv/bin/python experiments/tune_deblur.py      # 7. tune B on dev, writes configs/deblur_frozen.yaml
-.venv/bin/python experiments/run_test.py         # 8. the one test run: B methods + all 8 B/G/L combos
-```
-
-Step 8 picks up `configs/geometry_frozen.yaml` and `configs/illumination_frozen.yaml` if they
-exist. Until G and L are implemented it runs them as pass-through and flags them in the output.
-
----
-
-## Agreed rules
-
-- **OCR:** Tesseract 5.3.4, `eng`, `--oem 1 --psm 6 --dpi 300 -c preserve_interword_spaces=1`,
-  photo resized so its long edge is 2000 px (draft — see `configs/ocr.yaml`).
-- **CER** = (substitutions + deletions + insertions) / characters in the answer key. Whitespace is
-  collapsed; case and punctuation count.
-- **Per-size CER:** each page has a title and three blocks at 10, 12 and 16 pt. The OCR output is
-  aligned to the whole answer key once and each error is charged to the block it falls in; junk
-  outside the text (page edges) counts only in full-page CER. **16 pt CER is the headline number**
-  (the size defocus leaves recoverable); 10 pt, 12 pt and full-page CER are always reported too.
-- **Averaging:** median per page first, then the mean across pages.
-- **Dev / test:** tune only on dev pages. Freeze settings, then run the test pages once.
-
-## How B works (Ian)
-
-Wiener deconvolution with a **Gaussian** blur model (σ = 3.5 px, K = 0.015). Real phone defocus
-fits a Gaussian better than the textbook disk; the disk-model Wiener gets 51.9% on the same test
-photos. Before filtering, the image is mirror-padded by 22 px and the padding is tapered over 8 px,
-which stops ringing from the image border. A sharpness gate (Laplacian variance, threshold 0.00303)
-skips B on photos that are already sharp; on test it skipped 34 of 36 sharp photos.
