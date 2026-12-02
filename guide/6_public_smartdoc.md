@@ -28,6 +28,7 @@ The course requires an existing dataset as well as our own photos. The proposal 
 
 - In these 1080p video frames the page is only about **581 px tall**, so the text is too small for
   OCR, with or without B. **B can't bring back detail the camera never captured.**
+
 ![close-up](figures/smartdoc_closeup.png)
 
 - The gate deblurred every frame: an enlarged low-resolution page looks blurry to it.
