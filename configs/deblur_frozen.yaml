@@ -1,0 +1,64 @@
+frozen_date: '2026-12-02'
+split_used: dev_only
+tuning_photos:
+  angles:
+  - 0
+  lights:
+  - uniform
+  focus: defocus
+  n_photos: 6
+  docs:
+  - D01
+  - D02
+  - D05
+  - D06
+  - D09
+  - D10
+selection_metric: pt16 CER (median per doc, mean over docs)
+dev_raw:
+  dev_pt16_cer: 0.7468
+  dev_pt12_cer: 0.8137
+  dev_pt10_cer: 0.8028
+  dev_page_cer: 0.7923
+primary_method: wiener
+wiener:
+  method: wiener
+  psf: gaussian
+  sigma: 3.5
+  regularization: 0.015
+  boundary: reflect_taper
+  pad_width: 22
+  taper_width: 8
+  dev_pt16_cer: 0.1733
+  dev_pt12_cer: 0.5212
+  dev_pt10_cer: 0.606
+  dev_page_cer: 0.5111
+richardson_lucy:
+  method: richardson_lucy
+  psf: gaussian
+  sigma: 3.5
+  iterations: 50
+  boundary: reflect_taper
+  pad_width: 22
+  taper_width: 8
+  dev_pt16_cer: 0.2521
+  dev_pt12_cer: 0.537
+  dev_pt10_cer: 0.6215
+  dev_page_cer: 0.5435
+wiener_disk:
+  method: wiener
+  radius: 4
+  regularization: 0.1
+  boundary: reflect_taper
+  pad_width: 12
+  taper_width: 8
+  dev_pt16_cer: 0.3694
+  dev_pt12_cer: 0.6776
+  dev_pt10_cer: 0.739
+  dev_page_cer: 0.6487
+gate:
+  threshold: 0.0030283148631959416
+  crop_fraction: 0.6
+  sharp_skip_rate_dev: 1.0
+  defocus_trigger_rate_dev: 1.0
+  source: results/gate/gate_threshold.yaml

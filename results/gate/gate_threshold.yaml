@@ -1,0 +1,15 @@
+tuned_date: '2026-12-02'
+split_used: dev_only
+owner_filter: all
+crop_fraction: 0.6
+long_edge_px: 2000
+threshold: 0.0030283148631959416
+separable: true
+min_sharp: 0.0031265301066973105
+median_sharp: 0.006947706728277183
+max_defocus: 0.0029331849039319993
+median_defocus: 0.00044654286729154996
+sharp_skip_rate: 1.0
+defocus_trigger_rate: 1.0
+n_sharp: 36
+n_defocus: 36

@@ -58,6 +58,17 @@ DEFAULT_ILLUM_CFG = REPO_ROOT / "configs" / "illumination_frozen.yaml"
 DEFAULT_OUT_DIR = REPO_ROOT / "results" / "test"
 
 
+def ocr_scores(image: np.ndarray, reference: str) -> dict:
+    """Full-page CER plus CER of each printed block (title, 10/12/16 pt) from one OCR pass."""
+    from harness.compute_cer import block_cers, compute_cer
+    from harness.run_ocr import run_ocr
+
+    hyp = run_ocr(image)
+    out = {"cer": round(float(compute_cer(reference, hyp)), 6)}
+    out.update({f"cer_{k}": round(v, 6) for k, v in block_cers(reference, hyp).items()})
+    return out
+
+
 def load_optional_yaml(path: Path) -> dict:
     if not path.exists():
         return {}
@@ -78,35 +89,34 @@ def build_b_configs(deblur_cfg: dict) -> dict[str, dict]:
     rl = deblur_cfg.get("richardson_lucy", {})
     g = deblur_cfg.get("gate", {})
 
-    r = int(w.get("radius", 8))
+    # PSF from the frozen config: Gaussian sigma (adaptation) or disk radius (proposal baseline)
+    if w.get("psf") == "gaussian":
+        psf = {"psf": "gaussian", "sigma": float(w["sigma"])}
+        support = int(np.ceil(3 * float(w["sigma"])))
+    else:
+        psf = {"radius": int(w.get("radius", 8))}
+        support = psf["radius"]
     k = float(w.get("regularization", 0.01))
-    pad_w = int(w.get("pad_width", 3 * r))
-    taper_w = int(w.get("taper_width", min(2 * r, pad_w)))
-    rl_r = int(rl.get("radius", r))
+    pad_w = int(w.get("pad_width", 3 * support))
+    taper_w = int(w.get("taper_width", min(2 * support, pad_w)))
+    rl_psf = {"psf": "gaussian", "sigma": float(rl["sigma"])} if rl.get("psf") == "gaussian" else {"radius": int(rl.get("radius", support))}
     rl_iters = int(rl.get("iterations", 20))
     gate_thresh = float(g.get("threshold", deblur.DEFAULT_GATE_THRESHOLD))
     gate_crop = float(g.get("crop_fraction", deblur.DEFAULT_GATE_CROP_FRACTION))
 
     base = {
-        "B1_plain": {"method": "wiener", "radius": r, "regularization": k, "boundary": "periodic"},
-        "B1_pad": {"method": "wiener", "radius": r, "regularization": k, "boundary": "reflect", "pad_width": pad_w},
-        "B1_pad_taper": {
-            "method": "wiener",
-            "radius": r,
-            "regularization": k,
-            "boundary": "reflect_taper",
-            "pad_width": pad_w,
-            "taper_width": taper_w,
-        },
-        "B2_rl": {
-            "method": "richardson_lucy",
-            "radius": rl_r,
-            "iterations": rl_iters,
-            "boundary": "reflect_taper",
-            "pad_width": pad_w,
-            "taper_width": taper_w,
-        },
+        "B1_plain": {"method": "wiener", **psf, "regularization": k, "boundary": "periodic"},
+        "B1_pad": {"method": "wiener", **psf, "regularization": k, "boundary": "reflect", "pad_width": pad_w},
+        "B1_pad_taper": {"method": "wiener", **psf, "regularization": k, "boundary": "reflect_taper",
+                         "pad_width": pad_w, "taper_width": taper_w},
+        "B2_rl": {"method": "richardson_lucy", **rl_psf, "iterations": rl_iters, "boundary": "reflect_taper",
+                  "pad_width": pad_w, "taper_width": taper_w},
     }
+    wd = deblur_cfg.get("wiener_disk")
+    if wd:  # best disk-PSF Wiener, to show what the Gaussian PSF adds
+        base["B1disk_pad_taper"] = {"method": "wiener", "radius": int(wd["radius"]),
+                                    "regularization": float(wd["regularization"]), "boundary": "reflect_taper",
+                                    "pad_width": int(wd["pad_width"]), "taper_width": int(wd["taper_width"])}
     out: dict[str, dict] = {}
     for name, params in base.items():
         out[name] = dict(params)
@@ -160,6 +170,9 @@ def edge_crop_box(shape: tuple[int, int], size: int = 420) -> tuple[int, int, in
     return 0, ch, 0, cw
 
 
+BLOCK_COLS = ("cer_pt16", "cer_pt12", "cer_pt10", "cer_title")
+
+
 def aggregate_summary(df: pd.DataFrame) -> pd.DataFrame:
     """Aggregate per document first, then across documents, by condition."""
     groupings = [
@@ -175,6 +188,7 @@ def aggregate_summary(df: pd.DataFrame) -> pd.DataFrame:
         per_doc = df.groupby(doc_keys, as_index=False).agg(
             doc_mean_cer=("cer", "mean"),
             doc_median_cer=("cer", "median"),
+            **{f"doc_median_{c}": (c, "median") for c in BLOCK_COLS},
             doc_mean_runtime=("runtime_sec", "mean"),
             doc_failures=("failure", "sum"),
             doc_n_images=("photo_id", "count"),
@@ -185,6 +199,7 @@ def aggregate_summary(df: pd.DataFrame) -> pd.DataFrame:
             n_images=("doc_n_images", "sum"),
             mean_doc_cer=("doc_mean_cer", "mean"),
             median_doc_cer=("doc_median_cer", "mean"),
+            **{f"median_doc_{c}": (f"doc_median_{c}", "mean") for c in BLOCK_COLS},
             mean_runtime_sec=("doc_mean_runtime", "mean"),
             total_failures=("doc_failures", "sum"),
         )
@@ -201,6 +216,7 @@ def aggregate_summary(df: pd.DataFrame) -> pd.DataFrame:
                     "n_images": int(r["n_images"]),
                     "mean_doc_cer": round(float(r["mean_doc_cer"]), 6),
                     "mean_doc_median_cer": round(float(r["median_doc_cer"]), 6),
+                    **{f"mean_doc_median_{c}": round(float(r[f"median_doc_{c}"]), 6) for c in BLOCK_COLS},
                     "mean_runtime_sec": round(float(r["mean_runtime_sec"]), 4),
                     "total_failures": int(r["total_failures"]),
                 }
@@ -242,7 +258,7 @@ def run_test_evaluation(
 
         # Raw baseline (computed once, recorded in both suites)
         t0 = time.perf_counter()
-        raw_cer, _ = ocr_and_cer(img, ref_text)
+        raw_scores = ocr_scores(img, ref_text)
         raw_dt = time.perf_counter() - t0
         raw_gate_score = deblur.sharpness_score(img, crop_fraction=primary_b_params["gate_crop_fraction"])
         for suite_name in ("b_methods", "team_pipeline"):
@@ -257,7 +273,7 @@ def run_test_evaluation(
                     "focus": item["focus"],
                     "suite": suite_name,
                     "config": "raw",
-                    "cer": round(raw_cer, 6),
+                    **raw_scores,
                     "runtime_sec": round(raw_dt, 4),
                     "failure": False,
                     "b_failure": False,
@@ -279,7 +295,7 @@ def run_test_evaluation(
             t0 = time.perf_counter()
             out_img, used, b_fail = deblur.apply(img, b_params)
             deblur_dt = time.perf_counter() - t0
-            cer, _ = ocr_and_cer(out_img, ref_text)
+            scores = ocr_scores(out_img, ref_text)
             total_dt = time.perf_counter() - t0
 
             if cfg_name == "B1_pad_taper_gated":
@@ -299,7 +315,7 @@ def run_test_evaluation(
                     "focus": item["focus"],
                     "suite": "b_methods",
                     "config": cfg_name,
-                    "cer": round(cer, 6),
+                    **scores,
                     "runtime_sec": round(total_dt, 4),
                     "failure": bool(b_fail),
                     "b_failure": bool(b_fail),
@@ -347,7 +363,7 @@ def run_test_evaluation(
                 if l_status != "ok":
                     notes.append(f"L:{l_status}")
 
-            cer, _ = ocr_and_cer(cur, ref_text)
+            scores = ocr_scores(cur, ref_text)
             total_dt = (time.perf_counter() - t0) + extra_b_dt
             records.append(
                 {
@@ -360,7 +376,7 @@ def run_test_evaluation(
                     "focus": item["focus"],
                     "suite": "team_pipeline",
                     "config": combo_name,
-                    "cer": round(cer, 6),
+                    **scores,
                     "runtime_sec": round(total_dt, 4),
                     "failure": bool(b_fail or g_fail or l_fail),
                     "b_failure": bool(b_fail),

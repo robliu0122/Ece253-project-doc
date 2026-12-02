@@ -15,9 +15,14 @@ Sharpness gate (skip B on sharp inputs to prevent over-sharpening):
     apply(image, {"method": "wiener", "radius": 8, "regularization": 0.01,
                   "boundary": "reflect_taper", "gate_threshold": 0.002})
 
-Radius, pad_width, and taper_width are measured in input pixels. Both methods use a
-normalized uniform disk PSF. On failure, the input is returned unchanged with an
-error message in params and failure=True.
+PSF model: a normalized uniform disk by default (the B1/B2 baselines). Real phone
+defocus fits a Gaussian better; select it with "psf": "gaussian" and "sigma" (pixels):
+    apply(image, {"method": "wiener", "psf": "gaussian", "sigma": 3.5,
+                  "regularization": 0.02, "boundary": "reflect_taper", "taper_width": 8})
+For the Gaussian, pad/taper defaults use the PSF support ceil(3*sigma) as the radius.
+
+Radius, sigma, pad_width, and taper_width are measured in input pixels. On failure, the
+input is returned unchanged with an error message in params and failure=True.
 """
 
 from __future__ import annotations
@@ -44,6 +49,18 @@ def _disk_spectrum(shape, radius):
     size = 2 * radius + 1
     kernel[:size, :size] = disk
     return np.fft.rfft2(np.roll(kernel, (-radius, -radius), axis=(0, 1)))
+
+
+def _gaussian_spectrum(shape, sigma):
+    """Normalized Gaussian PSF (support 3*sigma) centered at the FFT origin."""
+    support = int(np.ceil(3 * sigma))
+    y, x = np.mgrid[-support:support + 1, -support:support + 1].astype(np.float32)
+    psf = np.exp(-(x * x + y * y) / (2 * sigma * sigma))
+    psf /= psf.sum()
+    kernel = np.zeros(shape, dtype=np.float32)
+    size = 2 * support + 1
+    kernel[:size, :size] = psf
+    return np.fft.rfft2(np.roll(kernel, (-support, -support), axis=(0, 1)))
 
 
 def disk_blur(image: np.ndarray, radius: int) -> np.ndarray:
@@ -193,10 +210,18 @@ def apply(image: np.ndarray, params: dict | None = None) -> tuple[np.ndarray, di
             raise ValueError("image must contain finite intensities in [0, 1]")
 
         method = options.pop("method", "wiener")
-        radius = _positive_integer(options.pop("radius", 3), "radius")
+        psf = options.pop("psf", "disk")
+        if psf == "disk":
+            radius = _positive_integer(options.pop("radius", 3), "radius")
+            settings.update(method=method, radius=radius)
+        elif psf == "gaussian":
+            sigma = _positive_float(options.pop("sigma", 1.5), "sigma")
+            radius = int(np.ceil(3 * sigma))  # PSF support; sets pad/taper defaults
+            settings.update(method=method, psf="gaussian", sigma=sigma)
+        else:
+            raise ValueError("psf must be disk or gaussian")
         if 2 * radius + 1 > min(image.shape):
-            raise ValueError("disk diameter exceeds the image dimensions")
-        settings.update(method=method, radius=radius)
+            raise ValueError("PSF support exceeds the image dimensions")
 
         if method == "wiener":
             settings["regularization"] = _positive_float(
@@ -245,12 +270,15 @@ def apply(image: np.ndarray, params: dict | None = None) -> tuple[np.ndarray, di
         if settings.get("gate_skipped"):
             return image.copy(), settings, False
 
+        def make_spectrum(shape):
+            return _gaussian_spectrum(shape, sigma) if psf == "gaussian" else _disk_spectrum(shape, radius)
+
         if boundary == "periodic":
             work = image
-            spectrum = _disk_spectrum(work.shape, radius)
+            spectrum = make_spectrum(work.shape)
         else:
             work = np.pad(image, pad_width, mode="reflect")
-            spectrum = _disk_spectrum(work.shape, radius)
+            spectrum = make_spectrum(work.shape)
             if boundary == "reflect_taper":
                 work = _taper_padded(work, spectrum, taper_width)
 
