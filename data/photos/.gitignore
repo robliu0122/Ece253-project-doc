@@ -1,13 +1,4 @@
-# Raw smartphone photos live on Google Drive, not in git.
-*.jpg
-*.jpeg
-*.JPG
-*.JPEG
-*.png
-*.PNG
+# The 144 cropped, upright photos are tracked in git (Dec 2 decision).
+# Original full-frame photos live in data/photos_original/ (not tracked, 520 MB).
 *.heic
 *.HEIC
-*.tif
-*.tiff
-*.TIF
-*.TIFF

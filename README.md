@@ -43,7 +43,7 @@ data/
   printed_pages/           D01.pdf … D12.pdf — the pages we printed; SOURCES.md (Wikipedia, CC BY-SA 4.0)
   page_text/               D01.txt … D12.txt — the correct text of each page (the answer key OCR is scored against)
   capture_log.xlsx / .csv  one row per photo: page, angle, light, focus, phone, time, corners
-  photos/<owner>/          the 144 photos, cropped to the page and upright    (NOT in git)
+  photos/<owner>/          the 144 photos, cropped to the page and upright
   photos/crop_boxes.csv    page box + rotation used to make each cropped photo
   photos/rename_plan.csv   which original IMG_xxxx.JPG became which photo name
   photos_original/<owner>/ the original full-frame phone photos               (NOT in git)
@@ -85,10 +85,9 @@ Photo names: `D05_a20_shadow_blur.jpg` = page D05, ~20° tilt, shadow, defocused
 
 ## Setup
 
-Photos are not in git (too big). Get **`ECE253_photos_cropped.zip`** (343 MB) from the shared
-Drive and unzip it inside `data/` — it creates `data/photos/ian|tianyu|rob/` with all 144 cropped,
-upright photos. That is all the experiments need. (The original full-frame photos are `144.zip`;
-only `tools/crop_to_page.py` uses them.)
+The 144 cropped, upright photos are in `data/photos/` in git, so a clone has everything the
+experiments need. (The original full-frame phone photos, 520 MB, are kept outside git; only
+`tools/crop_to_page.py` uses them.)
 
 ```bash
 uv venv .venv --python 3.12
