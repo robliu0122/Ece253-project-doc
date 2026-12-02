@@ -1,0 +1,13 @@
+# Raw smartphone photos live on Google Drive, not in git.
+*.jpg
+*.jpeg
+*.JPG
+*.JPEG
+*.png
+*.PNG
+*.heic
+*.HEIC
+*.tif
+*.tiff
+*.TIF
+*.TIFF
