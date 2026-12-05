@@ -17,6 +17,10 @@ lines:
   skip_if_straight_deg: 3.0
   target_letter_aspect: 0.83   # median letter width/height on flat (0°) dev photos
   max_width_stretch: 1.6
+  letter_height_px: 8          # font-size adaptation (Dec 5, Ian: 'make it adaptive'); median letter height on flat dev photos
+  max_rescale: 3.0
+  warp_region: text            # warp only the box around the text (+15%), wherever the page sits
+  text_margin: 0.15
   output_long_edge: 2000
 dev_selection:   # 16 pt CER after B, all 72 dev photos (B alone 63.8)
   skip_if_straight_deg: {0: 42.9, 1.5: 41.9, 3: 41.7}
@@ -25,4 +29,11 @@ dev_selection:   # 16 pt CER after B, all 72 dev photos (B alone 63.8)
   hybrid (corners first, then lines): 43.9
   hybrid + width fix: 42.8
   note: corners fired on 10/72 dev photos, all 0°; two wrong quads (8->88%, 11->99%)
+font_size_adaptation:   # added Dec 5 after the first test run; dev 16 pt 40.3 -> 41.5 (noise), SmartDoc G acts on 26/60 frames vs 6/60
+  shrunk_pages_40pct: {fixed: 3/12, adaptive: 6/12}
+text_box_warp:   # added Dec 5 with a sign fix (vanishing point inside the frame); dev 16 pt all 72
+  fixed: 40.3
+  adaptive: 41.5
+  adaptive + text box: 39.4     # <- chosen
+  tilted pages shrunk to 30%: {fixed: 1/12, adaptive: 6/12, adaptive + text box: 12/12}
 baseline_for_report: method "corners" = proposal G1 + closing (Tianyu), modules/geometry_corners.py

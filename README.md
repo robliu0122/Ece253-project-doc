@@ -36,10 +36,15 @@ one point), plus a width fix so letters get their flat shape back. Frozen on dev
 
 Test pages, 16 pt error, all 72 photos (frozen B, then G, then Tianyu's Sauvola L):
 
-| | B | + G corners (proposal) | + G text lines | + L |
+| | B | + G corners (proposal) | + G text lines (adaptive) | + L |
 |---|---|---|---|---|
-| All 72 photos | 68.6% | 69.4% | 45.1% | **22.5%** |
-| 40° even light, sharp | 71.6% | 71.6% | **2.7%** | 7.5% |
+| All 72 photos | 68.6% | 69.4% | 41.9% | **20.0%** |
+| 40° even light, sharp | 71.6% | 71.6% | **0.3%** | 3.4% |
+
+**Adaptive G** (Dec 5): it measures the median letter height and rescales its working copy so letters are 8 px,
+then warps only the area around the text. It works from about 0.3× to 2× our text size (otherwise the photo
+passes through unchanged). The order stays B → G → L: on dev, G → B was worse (46.4% vs 41.7%).
+How it works, with figures: `guide/figures/g_how_it_works.png`, `g_zoom_pixels.png`, `g_letter_height.png`, `g_adaptive.png`.
 
 - Corners first with text lines as fallback was worse on dev, so corners are kept only as the proposal baseline.
 - SmartDoc: corner G improves page angle 6.1° → 4.5°; text-line G finds too little text there (48/60 frames).

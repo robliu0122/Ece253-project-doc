@@ -37,6 +37,10 @@ DEFAULTS = {
     "max_width_stretch": 1.6,
     "skip_if_straight_deg": 3.0, # skip G when 90% of text lines are within this of horizontal
     "output_long_edge": 2000,
+    "letter_height_px": None,    # font-size adaptation: rescale detection copy so letters are this tall
+    "max_rescale": 3.0,
+    "warp_region": "frame",      # "frame": warp the whole photo; "text": only the box around the text
+    "text_margin": 0.15,         # extra box margin, as a fraction of the text box size
 }
 
 
@@ -152,8 +156,25 @@ def detect(image: np.ndarray, params: dict | None = None):
     s = min(1.0, p["work_long_edge"] / max(H, W))
     g8 = cv2.resize(np.uint8(np.rint(a * 255)), (round(W * s), round(H * s)), interpolation=cv2.INTER_AREA)
     mask = _text_mask(g8, p)
+    info = {}
+    if p.get("letter_height_px"):
+        # Font-size adaptation: measure the median letter height on this copy, then rescale the
+        # copy so letters are letter_height_px tall. All pixel settings (31x31 window, 19 px smear)
+        # were chosen for that letter height, so they now fit any font size / resolution.
+        # (Very large letters, > 4% of this copy's height, are rejected as "not letters"; then the
+        #  page also shows too few, too short text lines for G anyway, so G falls back unchanged.)
+        n, _, st, _ = cv2.connectedComponentsWithStats(mask, 8)
+        h = float(np.median(st[1:, cv2.CC_STAT_HEIGHT])) if n > 1 else 0.0
+        info["letter_height_measured"] = h
+        if h > 0:
+            f = float(np.clip(p["letter_height_px"] / h, 1 / p["max_rescale"], p["max_rescale"]))
+            if abs(np.log(f)) > np.log(1.25):
+                s = s * f
+                interp = cv2.INTER_AREA if f < 1 else cv2.INTER_CUBIC
+                g8 = cv2.resize(np.uint8(np.rint(a * 255)), (round(W * s), round(H * s)), interpolation=interp)
+                mask = _text_mask(g8, p)
     pieces = _line_pieces(mask, p)
-    info = {"n_pieces": len(pieces), "scale": s}
+    info.update({"n_pieces": len(pieces), "scale": s})
     if len(pieces) < p["min_lines"]:
         info["failure_reason"] = "too_few_text_lines"
         return None, info, pieces
@@ -171,7 +192,7 @@ def detect(image: np.ndarray, params: dict | None = None):
     return (vh, margin), info, pieces
 
 
-def _rectifier(vh, margin):
+def _rectifier(vh, margin, ref_pt=None):
     """Homography (in work coords) making text horizontal and margin vertical."""
     # vertical direction: margin line; vertical VP = point at infinity of margin unless we
     # have more evidence. Vanishing line passes through vh with the margin's direction VP.
@@ -180,7 +201,11 @@ def _rectifier(vh, margin):
     if np.linalg.norm(vline[:2]) < 1e-12 or abs(vline[2]) < 1e-12:
         P = np.eye(3)
     else:
-        vline = vline / vline[2]
+        # scale so the text side of the vanishing line maps to w = +1 at ref_pt (the text centre).
+        # (Dividing by vline[2] assumed the image origin is on the text side, which fails when the
+        #  page is small in the frame and the vanishing point lands inside the photo.)
+        ref = np.array([0.0, 0.0, 1.0]) if ref_pt is None else np.array([ref_pt[0], ref_pt[1], 1.0])
+        vline = vline / (vline @ ref)
         P = np.array([[1, 0, 0], [0, 1, 0], vline])
     # after P both vh and vv map to directions; align them with x and y axes
     dh = P @ vh; dv = P @ vv
@@ -227,17 +252,37 @@ def apply(image: np.ndarray, params: dict | None = None):
         used["skipped"] = "already_straight"
         return a.copy(), used, False
     S = np.diag([s, s, 1.0])
-    Hw = _rectifier(vh, margin)
+    cen = np.mean([[(q[0] + q[2]) / 2, (q[1] + q[3]) / 2] for q in pieces], axis=0)
+    Hw = _rectifier(vh, margin, cen)
     Hf = np.linalg.inv(S) @ Hw @ S  # full-resolution homography
+    # Keep the page the right way round: text must still run left-to-right and lines must keep
+    # their top-to-bottom order after the warp (no mirror image).
+    def _map(x, y):
+        v = Hf @ np.array([x, y, 1.0]); return v[:2] / v[2]
+    q0 = max(pieces, key=lambda q: q[4]); cx, cy = (q0[0] + q0[2]) / 2 / s, (q0[1] + q0[3]) / 2 / s
+    L = (q0[2] - q0[0]) / s / 4
+    dx = _map(cx + L, cy) - _map(cx - L, cy)
+    dy = _map(cx, cy + L) - _map(cx, cy - L)
+    Hf = np.diag([1.0 if dx[0] > 0 else -1.0, 1.0 if dy[1] > 0 else -1.0, 1.0]) @ Hf
     H, W = a.shape
-    corners = np.array([[0, 0, 1], [W - 1, 0, 1], [W - 1, H - 1, 1], [0, H - 1, 1]], float).T
+    if p["warp_region"] == "text":
+        # Warp only the area around the detected text (+ a margin), wherever it sits in the frame.
+        # The far corners of a big background can't then be thrown to infinity by the warp.
+        pts = np.array([[q[0], q[1]] for q in pieces] + [[q[2], q[3]] for q in pieces]) / s
+        (x0, y0), (x1, y1) = pts.min(0), pts.max(0)
+        mx, my = p["text_margin"] * (x1 - x0), p["text_margin"] * (y1 - y0)
+        x0, y0 = max(0.0, x0 - mx), max(0.0, y0 - my); x1, y1 = min(W - 1.0, x1 + mx), min(H - 1.0, y1 + my)
+    else:
+        x0, y0, x1, y1 = 0.0, 0.0, W - 1.0, H - 1.0
+    used["warp_box_xyxy"] = [float(x0), float(y0), float(x1), float(y1)]
+    corners = np.array([[x0, y0, 1], [x1, y0, 1], [x1, y1, 1], [x0, y1, 1]], float).T
     wc = Hf @ corners
     if np.any(wc[2] <= 0):
         used["failure_reason"] = "warp_flips_image"
         return a.copy(), used, True
     wc = wc[:2] / wc[2]
     # keep area roughly constant, then optional letter-aspect stretch
-    area0 = W * H
+    area0 = (x1 - x0) * (y1 - y0)
     area1 = cv2.contourArea(wc.T.astype(np.float32))
     k = np.sqrt(area0 / max(area1, 1.0))
     if not (1 / p["max_scale_change"] < k < p["max_scale_change"]):

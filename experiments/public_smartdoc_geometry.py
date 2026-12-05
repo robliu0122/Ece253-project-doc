@@ -19,6 +19,9 @@ A4 = 210 / 297
 cfg = yaml.safe_load(open(ROOT / "configs/geometry_lines_frozen.yaml"))
 METHODS = {"corners (proposal G1+closing)": {"method": "corners"},
            "lines (pipeline G)": {"method": "lines", "lines": cfg["lines"]}}
+if "--extra" in sys.argv:  # e.g. --extra '{"letter_height_px": 8}' adds a variant of the lines G
+    extra = json.loads(sys.argv[sys.argv.index("--extra") + 1])
+    METHODS["lines + " + ",".join(extra)] = {"method": "lines", "lines": {**cfg["lines"], **extra}}
 
 def quad_scores(q):
     ang = []
@@ -53,5 +56,5 @@ for n in names:
     lines.append(f"| {n} | {ch}/60 | {a.mean():.1f}° / {np.median(a):.1f}° | {100*sh.mean():.1f}% / {100*np.median(sh):.1f}% |")
 txt = "\n".join(lines); print(txt)
 (ROOT / "results/public").mkdir(exist_ok=True)
-(ROOT / "results/public/smartdoc_geometry_summary.md").write_text(txt + "\n")
+(ROOT / ("results/public/smartdoc_geometry_summary" + ("_extra" if "--extra" in sys.argv else "") + ".md")).write_text(txt + "\n")
 json.dump(rows, open(ROOT / "results/public/smartdoc_geometry_per_frame.json", "w"), indent=0)
