@@ -9,7 +9,7 @@ better OCR reads the page.
 | | Problem | Owner | Status |
 |---|---|---|---|
 | **B** | defocus blur | Ian | ✅ done, frozen, tested |
-| **G** | tilted page | Tianyu | ⏳ waiting |
+| **G** | tilted page | Tianyu (+ Ian) | ✅ new text-line G, frozen on dev, tested (see below) |
 | **L** | shadows / uneven light | Rob | ⏳ waiting |
 
 ## Headline result (B)
@@ -26,6 +26,25 @@ Both methods use the same Gaussian blur model, padding and taper; Wiener won, so
 runs in the pipeline. Details: [chapter 4](guide/4_deblur_B.md).
 
 ![before and after](guide/figures/deblur_v2_samples.png)
+
+## G: straighten from text lines (Dec 4)
+
+Our tilted photos never show the page's bottom corners, so the proposal's corner-based G found
+0 of 96. The new G (`modules/geometry_lines.py`) uses the text lines instead (they fan out toward
+one point), plus a width fix so letters get their flat shape back. Frozen on dev pages
+(`configs/geometry_lines_frozen.yaml`).
+
+Test pages, 16 pt error, all 72 photos (frozen B, then G, then Tianyu's Sauvola L):
+
+| | B | + G corners (proposal) | + G text lines | + L |
+|---|---|---|---|---|
+| All 72 photos | 68.6% | 69.4% | 45.1% | **22.5%** |
+| 40° even light, sharp | 71.6% | 71.6% | **2.7%** | 7.5% |
+
+- Corners first with text lines as fallback was worse on dev, so corners are kept only as the proposal baseline.
+- SmartDoc: corner G improves page angle 6.1° → 4.5°; text-line G finds too little text there (48/60 frames).
+- B v2 (blur strength per strip) was tried on dev, no real gain, **not adopted** (`results/deblur_v2/`).
+- Scripts: `experiments/eval_geometry.py`, `experiments/public_smartdoc_geometry.py`, `experiments/eval_deblur_v2.py`.
 
 ## Public data check (SmartDoc)
 

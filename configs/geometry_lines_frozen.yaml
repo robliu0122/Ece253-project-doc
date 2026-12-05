@@ -1,0 +1,28 @@
+# G (pipeline) · corner-free perspective correction from text lines + width fix
+# modules/geometry.py with method "lines" (code: modules/geometry_lines.py)
+# Chosen on dev pages only (D01 D02 D05 D06 D09 D10), 72 photos, pipeline B (gated) -> G.
+frozen: true
+approved_by: "Ian, 2026-12-04 (option 1 new G method; do all 4)"
+method: lines
+lines:
+  work_long_edge: 1000
+  sauvola_window: 31
+  sauvola_k: 0.2
+  smear_px: 9
+  min_line_len_frac: 0.08
+  min_lines: 8
+  ransac_iters: 400
+  inlier_deg: 1.0
+  max_scale_change: 2.5
+  skip_if_straight_deg: 3.0
+  target_letter_aspect: 0.83   # median letter width/height on flat (0°) dev photos
+  max_width_stretch: 1.6
+  output_long_edge: 2000
+dev_selection:   # 16 pt CER after B, all 72 dev photos (B alone 63.8)
+  skip_if_straight_deg: {0: 42.9, 1.5: 41.9, 3: 41.7}
+  lines: 41.7
+  lines + width fix: 40.3        # <- chosen
+  hybrid (corners first, then lines): 43.9
+  hybrid + width fix: 42.8
+  note: corners fired on 10/72 dev photos, all 0°; two wrong quads (8->88%, 11->99%)
+baseline_for_report: method "corners" = proposal G1 + closing (Tianyu), modules/geometry_corners.py
