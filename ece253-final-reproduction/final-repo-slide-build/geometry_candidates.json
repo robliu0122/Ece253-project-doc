@@ -1,0 +1,5 @@
+{
+  "Canny": {"method": "canny", "closing_kernel": 0},
+  "Otsu": {"method": "otsu", "closing_kernel": 0},
+  "Canny_closing": {"method": "canny", "closing_kernel": 3}
+}

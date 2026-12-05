@@ -1,0 +1,20 @@
+{
+  "repository_sha": "7730d5280db0046fe9294310a0a707872cec5d94",
+  "engine": "tesseract 5.3.4\r\n leptonica-1.83.1 (Mar 20 2025, 20:47:38) [MSC v.1943 LIB Release x64]\r\n  libjpeg 8d (libjpeg-turbo 3.0.0) : libpng 1.6.59 : libtiff 4.7.2 : zlib 1.3.1 : libwebp 1.6.0 : libopenjp2 2.5.4\r\n Found AVX2\r\n Found AVX\r\n Found FMA\r\n Found SSE4.1\r\n Found libarchive 3.7.7 zlib/1.3.1 liblzma/5.8.1 bz2lib/1.0.8 liblz4/1.10.0 libzstd/1.5.7\r\n Found libcurl/8.23.0 Schannel zlib/1.3.2 libpsl/0.23.1 libssh2/1.11.1 WinLDAP\r\n",
+  "ocr_oem": 1,
+  "ocr_psm": 6,
+  "dpi": 300,
+  "preserve_interword_spaces": 1,
+  "long_edge": 2000,
+  "language": "eng",
+  "model_family": "tessdata_fast",
+  "model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+  "model_bytes": 4113088,
+  "reference": "Repository full-page text with block_cers alignment; full page also reported.",
+  "aggregation": "median within document, then unweighted mean across documents",
+  "normalization": "Collapse whitespace/newlines; strip; preserve case and punctuation; empty hypothesis CER=1.",
+  "scope": "Fresh local integration run using the exact OCR engine version and flags requested by user. Repository files unchanged.",
+  "data": "Cropped upright real captures. No synthetic degradation used.",
+  "diagnostic_5554_excluded": true,
+  "cli_flags": "-l eng --oem 1 --psm 6 --dpi 300 -c preserve_interword_spaces=1"
+}

@@ -1,0 +1,36 @@
+# Final presentation evaluation: user-specified shared OCR configuration
+status: FROZEN_FOR_LOCAL_FINAL_EVALUATION
+frozen: true
+requested_by: Tianyu Li
+tesseract:
+  recommended_version: "5.3.4"
+  required_version: "5.3.4"
+  lang: eng
+  model_family: tessdata_fast
+  model_bytes: 4113088
+  model_sha256: 7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2
+  oem: 1
+  psm: 6
+  dpi: 300
+  preserve_interword_spaces: 1
+  cli_flags: "-l eng --oem 1 --psm 6 --dpi 300 -c preserve_interword_spaces=1"
+preprocessing:
+  color_mode: grayscale
+  long_edge_px: 2000
+  resize_policy: preserve_aspect_ratio
+  downsampling: OpenCV INTER_AREA
+  upsampling: OpenCV INTER_CUBIC on uint8
+  dtype: float32
+  intensity_range: [0.0, 1.0]
+cer_metric:
+  formula: "(S + D + I) / N"
+  distance: character_levenshtein
+  preserve_case: true
+  preserve_punctuation: true
+  whitespace_normalization: collapse runs and strip ends
+  empty_output_policy: CER_1.0
+  aggregation: median within document, then unweighted mean across documents
+  headline: "16 pt block CER from one full-page alignment"
+  also_report: full_page_CER
+# This file records the local final evaluation. No remote repository write is implied.
+

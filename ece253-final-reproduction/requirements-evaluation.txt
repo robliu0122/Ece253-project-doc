@@ -1,0 +1,10 @@
+# Versions used for the fresh Tesseract 5.3.4 evaluation; Python 3.12.
+# Tesseract 5.3.4 and tessdata_fast eng are separate, checked dependencies.
+numpy==2.5.5
+opencv-python==5.1.0.95
+scipy==1.18.1
+scikit-image==0.26.0
+Pillow==13.0.0
+PyYAML==6.0.4
+jiwer==4.0.0
+rapidfuzz==3.14.7

@@ -1,0 +1,56 @@
+{
+  "L": {
+    "photo_id": "D12_a0_shadow_sharp",
+    "gain": 0.5056497175141244,
+    "raw_cer_pt16": 0.5988700564971752,
+    "output_cer_pt16": 0.09322033898305085,
+    "rule": "upper-middle of 6 or 12 examples sorted by 16pt improvement; illustration only, all cases included in table",
+    "all_improve": 6,
+    "n": 6,
+    "worst_gain": [
+      0.31308411214953275,
+      "D03_a0_shadow_sharp"
+    ],
+    "display_crop_xyxy": [
+      224,
+      820,
+      1464,
+      1140
+    ],
+    "output_method": "Sauvola"
+  },
+  "B": {
+    "photo_id": "D12_a0_uniform_blur",
+    "gain": 0.20621468926553677,
+    "raw_cer_pt16": 1.0,
+    "output_cer_pt16": 0.7937853107344632,
+    "rule": "upper-middle of 6 or 12 examples sorted by 16pt improvement; illustration only, all cases included in table",
+    "all_improve": 6,
+    "n": 6,
+    "worst_gain": [
+      0.037209302325581395,
+      "D07_a0_uniform_blur"
+    ],
+    "display_crop_xyxy": [
+      215,
+      820,
+      1407,
+      1140
+    ],
+    "output_method": "Wiener_Gaussian_adapted"
+  },
+  "combined": {
+    "photo_id": "D07_a40_shadow_blur",
+    "gain": 0.17906976744186043,
+    "raw_cer_pt16": 0.9255813953488372,
+    "output_cer_pt16": 0.7465116279069768,
+    "rule": "upper-middle of 6 or 12 examples sorted by 16pt improvement; illustration only, all cases included in table",
+    "all_improve": 10,
+    "n": 12,
+    "worst_gain": [
+      -0.0210280373831776,
+      "D03_a40_shadow_blur"
+    ],
+    "output_method": "BL"
+  }
+}
