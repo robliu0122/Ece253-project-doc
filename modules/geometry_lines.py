@@ -433,10 +433,12 @@ def _finish(a, Hf, pieces, s, used, letter_fix=True):
 
     Hf, ow, oh = _place(Hf)
     used["width_stretch"] = 1.0
+    # fill outside the photo: white (default) or, with border_fill: paper, the photo's own paper grey (exploratory, Dec 6)
+    fill = float(np.percentile(a, 90)) if p.get("border_fill") == "paper" else 1.0
     if letter_fix and p["target_letter_aspect"]:
         r = min(1.0, 2000 / max(ow, oh))
         Hs, sw, sh = _place(np.diag([r, r, 1]) @ Hf)
-        tmp = cv2.warpPerspective(a, Hs, (sw, sh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=1.0)
+        tmp = cv2.warpPerspective(a, Hs, (sw, sh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=fill)
         asp = letter_aspect(tmp, {**p, "work_long_edge": 2000})
         if asp:
             st = float(np.clip(p["target_letter_aspect"] / asp, 1.0, p["max_width_stretch"]))
@@ -446,7 +448,7 @@ def _finish(a, Hf, pieces, s, used, letter_fix=True):
     if max(ow, oh) > lim:
         r = lim / max(ow, oh); Hf = np.diag([r, r, 1]) @ Hf; ow, oh = round(ow * r), round(oh * r)
     out = cv2.warpPerspective(a, Hf, (ow, oh), flags=cv2.INTER_LINEAR,
-                              borderMode=cv2.BORDER_CONSTANT, borderValue=1.0)
+                              borderMode=cv2.BORDER_CONSTANT, borderValue=fill)
     used.update({"homography": Hf.tolist(), "output_size_wh": [ow, oh], "failure_reason": None})
     return np.clip(out, 0, 1).astype(np.float32), used, False
 

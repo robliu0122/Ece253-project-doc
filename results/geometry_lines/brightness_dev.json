@@ -1,0 +1,6914 @@
+[
+{
+"photo": "D01_a0_shadow_blur",
+"level": 1.0,
+"current": {
+"BG": 0.279022,
+"BGL": 1.136456,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.338086,
+"BGL": 1.087576,
+"gain": 0.9756521675920217,
+"B": true,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.338086,
+"BGL": 1.087576,
+"gain": 0.9756521675920217,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D01_a0_shadow_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.531568,
+"BGL": 0.034623,
+"B": false,
+"G": false
+},
+"normalised": {
+"BG": 0.533605,
+"BGL": 0.224033,
+"gain": 0.9842105193687939,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.533605,
+"BGL": 0.224033,
+"gain": 0.9842105193687939,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D01_a0_uniform_blur",
+"level": 1.0,
+"current": {
+"BG": 0.301426,
+"BGL": 0.867617,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.364562,
+"BGL": 0.566191,
+"gain": 1.0199999903277919,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.364562,
+"BGL": 0.566191,
+"gain": 1.0199999903277919,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D01_a0_uniform_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.03666,
+"BGL": 0.00611,
+"B": false,
+"G": false
+},
+"normalised": {
+"BG": 0.057026,
+"BGL": 0.004073,
+"gain": 0.9885462482387024,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.057026,
+"BGL": 0.004073,
+"gain": 0.9885462482387024,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D01_a20_shadow_blur",
+"level": 1.0,
+"current": {
+"BG": 0.160896,
+"BGL": 0.059063,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.205703,
+"BGL": 0.063136,
+"gain": 0.9885462482387024,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.205703,
+"BGL": 0.063136,
+"gain": 0.9885462482387024,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D01_a20_shadow_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.556008,
+"BGL": 0.02444,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.556008,
+"BGL": 0.02444,
+"gain": 1.0199999903277919,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.556008,
+"BGL": 0.02444,
+"gain": 1.0199999903277919,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D01_a20_uniform_blur",
+"level": 1.0,
+"current": {
+"BG": 0.09776,
+"BGL": 0.13442,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.118126,
+"BGL": 0.118126,
+"gain": 0.9929203463880651,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.118126,
+"BGL": 0.118126,
+"gain": 0.9929203463880651,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D01_a20_uniform_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.0,
+"BGL": 0.0,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.0,
+"BGL": 0.0,
+"gain": 1.0293577877517583,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.0,
+"BGL": 0.0,
+"gain": 1.0293577877517583,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D01_a40_shadow_blur",
+"level": 1.0,
+"current": {
+"BG": 0.639511,
+"BGL": 0.450102,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.653768,
+"BGL": 0.421589,
+"gain": 0.9548936121773537,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.653768,
+"BGL": 0.421589,
+"gain": 0.9548936121773537,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D01_a40_shadow_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.647658,
+"BGL": 0.350305,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.668024,
+"BGL": 0.372709,
+"gain": 0.9548936121773537,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.668024,
+"BGL": 0.372709,
+"gain": 0.9548936121773537,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D01_a40_uniform_blur",
+"level": 1.0,
+"current": {
+"BG": 0.358452,
+"BGL": 0.584521,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.071283,
+"BGL": 0.01833,
+"gain": 1.0341013716948604,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.071283,
+"BGL": 0.01833,
+"gain": 1.0341013716948604,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D01_a40_uniform_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.0,
+"BGL": 0.02444,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.0,
+"BGL": 0.01833,
+"gain": 1.0485981188665698,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.0,
+"BGL": 0.01833,
+"gain": 1.0485981188665698,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D02_a0_shadow_blur",
+"level": 1.0,
+"current": {
+"BG": 0.45671,
+"BGL": 0.220779,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.450216,
+"BGL": 0.277056,
+"gain": 0.9929203463880651,
+"B": true,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.450216,
+"BGL": 0.277056,
+"gain": 0.9929203463880651,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D02_a0_shadow_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.508658,
+"BGL": 0.058442,
+"B": false,
+"G": false
+},
+"normalised": {
+"BG": 0.510823,
+"BGL": 0.062771,
+"gain": 0.9929203463880651,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.510823,
+"BGL": 0.062771,
+"gain": 0.9929203463880651,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D02_a0_uniform_blur",
+"level": 1.0,
+"current": {
+"BG": 0.365801,
+"BGL": 0.322511,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.359307,
+"BGL": 0.155844,
+"gain": 1.0341013716948604,
+"B": true,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.359307,
+"BGL": 0.155844,
+"gain": 1.0341013716948604,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D02_a0_uniform_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.088745,
+"BGL": 0.162338,
+"B": false,
+"G": false
+},
+"normalised": {
+"BG": 0.093074,
+"BGL": 0.155844,
+"gain": 0.9885462482387024,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.093074,
+"BGL": 0.155844,
+"gain": 0.9885462482387024,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D02_a20_shadow_blur",
+"level": 1.0,
+"current": {
+"BG": 0.277056,
+"BGL": 0.060606,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.350649,
+"BGL": 0.064935,
+"gain": 0.9885462482387024,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.350649,
+"BGL": 0.064935,
+"gain": 0.9885462482387024,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D02_a20_shadow_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.497835,
+"BGL": 0.034632,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.5,
+"BGL": 0.041126,
+"gain": 1.0199999903277919,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.5,
+"BGL": 0.041126,
+"gain": 1.0199999903277919,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D02_a20_uniform_blur",
+"level": 1.0,
+"current": {
+"BG": 0.253247,
+"BGL": 0.290043,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.24026,
+"BGL": 0.318182,
+"gain": 0.9885462482387024,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.24026,
+"BGL": 0.318182,
+"gain": 0.9885462482387024,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D02_a20_uniform_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.0,
+"BGL": 0.010823,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.0,
+"BGL": 0.010823,
+"gain": 1.0199999903277919,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.0,
+"BGL": 0.010823,
+"gain": 1.0199999903277919,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D02_a40_shadow_blur",
+"level": 1.0,
+"current": {
+"BG": 0.731602,
+"BGL": 0.692641,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.748918,
+"BGL": 0.699134,
+"gain": 0.9589743538446759,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.748918,
+"BGL": 0.699134,
+"gain": 0.9589743538446759,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D02_a40_shadow_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.839827,
+"BGL": 0.010823,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.835498,
+"BGL": 0.010823,
+"gain": 0.9630901233351837,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.835498,
+"BGL": 0.010823,
+"gain": 0.9630901233351837,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D02_a40_uniform_blur",
+"level": 1.0,
+"current": {
+"BG": 0.253247,
+"BGL": 0.378788,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.246753,
+"BGL": 0.385281,
+"gain": 1.038888877708419,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.246753,
+"BGL": 0.385281,
+"gain": 1.038888877708419,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D02_a40_uniform_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.0,
+"BGL": 0.034632,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.0,
+"BGL": 0.041126,
+"gain": 1.0437209186584904,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.0,
+"BGL": 0.041126,
+"gain": 1.0437209186584904,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D09_a0_shadow_blur",
+"level": 1.0,
+"current": {
+"BG": 0.5525,
+"BGL": 1.415,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.565,
+"BGL": 0.285,
+"gain": 0.9885462482387024,
+"B": true,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.565,
+"BGL": 0.285,
+"gain": 0.9885462482387024,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D09_a0_shadow_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.765,
+"BGL": 0.1125,
+"B": false,
+"G": false
+},
+"normalised": {
+"BG": 0.72,
+"BGL": 0.1125,
+"gain": 0.9973333254072402,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.72,
+"BGL": 0.1125,
+"gain": 0.9973333254072402,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D09_a0_uniform_blur",
+"level": 1.0,
+"current": {
+"BG": 0.0775,
+"BGL": 0.385,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.075,
+"BGL": 0.31,
+"gain": 1.015384606073594,
+"B": true,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.075,
+"BGL": 0.31,
+"gain": 1.015384606073594,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D09_a0_uniform_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.08,
+"BGL": 0.0425,
+"B": false,
+"G": false
+},
+"normalised": {
+"BG": 0.12,
+"BGL": 0.0425,
+"gain": 0.9799126571240568,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.12,
+"BGL": 0.0425,
+"gain": 0.9799126571240568,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D09_a20_shadow_blur",
+"level": 1.0,
+"current": {
+"BG": 0.255,
+"BGL": 0.105,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.52,
+"BGL": 0.0875,
+"gain": 0.9929203463880651,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.52,
+"BGL": 0.0875,
+"gain": 0.9929203463880651,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D09_a20_shadow_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.715,
+"BGL": 0.0575,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.725,
+"BGL": 0.065,
+"gain": 1.0108108018548756,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.725,
+"BGL": 0.065,
+"gain": 1.0108108018548756,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D09_a20_uniform_blur",
+"level": 1.0,
+"current": {
+"BG": 0.255,
+"BGL": 0.4025,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.2575,
+"BGL": 0.35,
+"gain": 1.0017857060221271,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.2575,
+"BGL": 0.35,
+"gain": 1.0017857060221271,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D09_a20_uniform_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.0,
+"BGL": 0.01,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.0,
+"BGL": 0.01,
+"gain": 1.0293577877517583,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.0,
+"BGL": 0.01,
+"gain": 1.0293577877517583,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D09_a40_shadow_blur",
+"level": 1.0,
+"current": {
+"BG": 0.635,
+"BGL": 0.6375,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.7025,
+"BGL": 0.63,
+"gain": 0.9548936121773537,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.7025,
+"BGL": 0.63,
+"gain": 0.9548936121773537,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D09_a40_shadow_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.905,
+"BGL": 0.285,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.89,
+"BGL": 0.1475,
+"gain": 0.9548936121773537,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.89,
+"BGL": 0.1475,
+"gain": 0.9548936121773537,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D09_a40_uniform_blur",
+"level": 1.0,
+"current": {
+"BG": 0.635,
+"BGL": 0.7475,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.8275,
+"BGL": 0.735,
+"gain": 1.0635070957859794,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.8275,
+"BGL": 0.735,
+"gain": 1.0635070957859794,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D09_a40_uniform_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.0025,
+"BGL": 0.0725,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.0025,
+"BGL": 0.07,
+"gain": 1.0535211143784997,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.0025,
+"BGL": 0.07,
+"gain": 1.0535211143784997,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D10_a0_shadow_blur",
+"level": 1.0,
+"current": {
+"BG": 0.50995,
+"BGL": 0.932836,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.507463,
+"BGL": 0.873134,
+"gain": 0.9842105193687939,
+"B": true,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.507463,
+"BGL": 0.873134,
+"gain": 0.9842105193687939,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D10_a0_shadow_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.58209,
+"BGL": 0.087065,
+"B": false,
+"G": false
+},
+"normalised": {
+"BG": 0.587065,
+"BGL": 0.084577,
+"gain": 0.9885462482387024,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.587065,
+"BGL": 0.084577,
+"gain": 0.9885462482387024,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D10_a0_uniform_blur",
+"level": 1.0,
+"current": {
+"BG": 0.099502,
+"BGL": 0.216418,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.104478,
+"BGL": 0.293532,
+"gain": 1.015384606073594,
+"B": true,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.104478,
+"BGL": 0.293532,
+"gain": 1.015384606073594,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D10_a0_uniform_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.144279,
+"BGL": 0.069652,
+"B": false,
+"G": false
+},
+"normalised": {
+"BG": 0.149254,
+"BGL": 0.069652,
+"gain": 0.9799126571240568,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.149254,
+"BGL": 0.069652,
+"gain": 0.9799126571240568,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D10_a20_shadow_blur",
+"level": 1.0,
+"current": {
+"BG": 0.609453,
+"BGL": 0.674129,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.58209,
+"BGL": 0.656716,
+"gain": 0.9885462482387024,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.58209,
+"BGL": 0.656716,
+"gain": 0.9885462482387024,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D10_a20_shadow_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.59204,
+"BGL": 0.049751,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.59204,
+"BGL": 0.052239,
+"gain": 1.015384606073594,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.59204,
+"BGL": 0.052239,
+"gain": 1.015384606073594,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D10_a20_uniform_blur",
+"level": 1.0,
+"current": {
+"BG": 0.08209,
+"BGL": 0.146766,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.094527,
+"BGL": 0.149254,
+"gain": 0.9973333254072402,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.094527,
+"BGL": 0.149254,
+"gain": 0.9973333254072402,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D10_a20_uniform_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.002488,
+"BGL": 0.00995,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.002488,
+"BGL": 0.00995,
+"gain": 1.0293577877517583,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.002488,
+"BGL": 0.00995,
+"gain": 1.0293577877517583,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D10_a40_shadow_blur",
+"level": 1.0,
+"current": {
+"BG": 0.569652,
+"BGL": 0.495025,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.629353,
+"BGL": 0.656716,
+"gain": 0.9548936121773537,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.629353,
+"BGL": 0.656716,
+"gain": 0.9548936121773537,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D10_a40_shadow_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.843284,
+"BGL": 0.261194,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.873134,
+"BGL": 0.144279,
+"gain": 0.9630901233351837,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.873134,
+"BGL": 0.144279,
+"gain": 0.9630901233351837,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D10_a40_uniform_blur",
+"level": 1.0,
+"current": {
+"BG": 0.584577,
+"BGL": 0.522388,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.564677,
+"BGL": 0.5199,
+"gain": 1.0635070957859794,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.564677,
+"BGL": 0.5199,
+"gain": 1.0635070957859794,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D10_a40_uniform_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.0,
+"BGL": 0.034826,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.0,
+"BGL": 0.039801,
+"gain": 1.0535211143784997,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.0,
+"BGL": 0.039801,
+"gain": 1.0535211143784997,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D05_a0_shadow_blur",
+"level": 1.0,
+"current": {
+"BG": 0.217391,
+"BGL": 0.130435,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.293478,
+"BGL": 0.13913,
+"gain": 0.9842105193687939,
+"B": true,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.293478,
+"BGL": 0.13913,
+"gain": 0.9842105193687939,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D05_a0_shadow_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.584783,
+"BGL": 0.084783,
+"B": false,
+"G": false
+},
+"normalised": {
+"BG": 0.586957,
+"BGL": 0.084783,
+"gain": 0.9973333254072402,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.586957,
+"BGL": 0.084783,
+"gain": 0.9973333254072402,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D05_a0_uniform_blur",
+"level": 1.0,
+"current": {
+"BG": 0.058696,
+"BGL": 0.08913,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.058696,
+"BGL": 0.369565,
+"gain": 1.0199999903277919,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.058696,
+"BGL": 0.369565,
+"gain": 1.0199999903277919,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a0_uniform_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.156522,
+"BGL": 0.034783,
+"B": false,
+"G": false
+},
+"normalised": {
+"BG": 0.108696,
+"BGL": 0.041304,
+"gain": 0.9799126571240568,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.108696,
+"BGL": 0.041304,
+"gain": 0.9799126571240568,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D05_a20_shadow_blur",
+"level": 1.0,
+"current": {
+"BG": 0.734783,
+"BGL": 0.458696,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.702174,
+"BGL": 0.43913,
+"gain": 0.9929203463880651,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.702174,
+"BGL": 0.43913,
+"gain": 0.9929203463880651,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a20_shadow_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.628261,
+"BGL": 0.073913,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.6,
+"BGL": 0.073913,
+"gain": 1.0017857060221271,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.6,
+"BGL": 0.073913,
+"gain": 1.0017857060221271,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D05_a20_uniform_blur",
+"level": 1.0,
+"current": {
+"BG": 0.236957,
+"BGL": 0.343478,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.243478,
+"BGL": 0.341304,
+"gain": 0.9929203463880651,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.243478,
+"BGL": 0.341304,
+"gain": 0.9929203463880651,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a20_uniform_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.0,
+"BGL": 0.0,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.0,
+"BGL": 0.0,
+"gain": 1.0246575242069564,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.0,
+"BGL": 0.0,
+"gain": 1.0246575242069564,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D05_a40_shadow_blur",
+"level": 1.0,
+"current": {
+"BG": 0.597826,
+"BGL": 0.573913,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.719565,
+"BGL": 0.604348,
+"gain": 0.9548936121773537,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.719565,
+"BGL": 0.604348,
+"gain": 0.9548936121773537,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a40_shadow_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.926087,
+"BGL": 0.115217,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.943478,
+"BGL": 0.193478,
+"gain": 0.9672413735948371,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.943478,
+"BGL": 0.193478,
+"gain": 0.9672413735948371,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D05_a40_uniform_blur",
+"level": 1.0,
+"current": {
+"BG": 0.304348,
+"BGL": 0.419565,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.321739,
+"BGL": 0.421739,
+"gain": 1.0535211143784997,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.321739,
+"BGL": 0.421739,
+"gain": 1.0535211143784997,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a40_uniform_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.0,
+"BGL": 0.01087,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.0,
+"BGL": 0.030435,
+"gain": 1.0485981188665698,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.0,
+"BGL": 0.030435,
+"gain": 1.0485981188665698,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D06_a0_shadow_blur",
+"level": 1.0,
+"current": {
+"BG": 0.594872,
+"BGL": 0.958974,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.576923,
+"BGL": 0.994872,
+"gain": 0.9973333254072402,
+"B": true,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.576923,
+"BGL": 0.994872,
+"gain": 0.9973333254072402,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D06_a0_shadow_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.494872,
+"BGL": 0.066667,
+"B": false,
+"G": false
+},
+"normalised": {
+"BG": 0.241026,
+"BGL": 0.864103,
+"gain": 0.9799126571240568,
+"B": true,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.241026,
+"BGL": 0.864103,
+"gain": 0.9799126571240568,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D06_a0_uniform_blur",
+"level": 1.0,
+"current": {
+"BG": 0.112821,
+"BGL": 0.202564,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.097436,
+"BGL": 0.061538,
+"gain": 1.0199999903277919,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.097436,
+"BGL": 0.061538,
+"gain": 1.0199999903277919,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D06_a0_uniform_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.164103,
+"BGL": 0.076923,
+"B": false,
+"G": false
+},
+"normalised": {
+"BG": 0.15641,
+"BGL": 0.082051,
+"gain": 0.9842105193687939,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.15641,
+"BGL": 0.082051,
+"gain": 0.9842105193687939,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D06_a20_shadow_blur",
+"level": 1.0,
+"current": {
+"BG": 0.941026,
+"BGL": 0.615385,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.887179,
+"BGL": 0.625641,
+"gain": 0.9929203463880651,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.887179,
+"BGL": 0.625641,
+"gain": 0.9929203463880651,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D06_a20_shadow_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.507692,
+"BGL": 0.076923,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.507692,
+"BGL": 0.076923,
+"gain": 1.0017857060221271,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.507692,
+"BGL": 0.076923,
+"gain": 1.0017857060221271,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D06_a20_uniform_blur",
+"level": 1.0,
+"current": {
+"BG": 0.176923,
+"BGL": 0.323077,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.225641,
+"BGL": 0.361538,
+"gain": 0.9973333254072402,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.225641,
+"BGL": 0.361538,
+"gain": 0.9973333254072402,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D06_a20_uniform_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.002564,
+"BGL": 0.010256,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.002564,
+"BGL": 0.005128,
+"gain": 1.0246575242069564,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.002564,
+"BGL": 0.005128,
+"gain": 1.0246575242069564,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D06_a40_shadow_blur",
+"level": 1.0,
+"current": {
+"BG": 0.612821,
+"BGL": 0.661538,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.687179,
+"BGL": 0.65641,
+"gain": 0.9548936121773537,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.687179,
+"BGL": 0.65641,
+"gain": 0.9548936121773537,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D06_a40_shadow_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.810256,
+"BGL": 0.223077,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.802564,
+"BGL": 0.153846,
+"gain": 0.9548936121773537,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.802564,
+"BGL": 0.153846,
+"gain": 0.9548936121773537,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D06_a40_uniform_blur",
+"level": 1.0,
+"current": {
+"BG": 0.507692,
+"BGL": 0.551282,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.541026,
+"BGL": 0.551282,
+"gain": 1.0685714149231815,
+"B": true,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.541026,
+"BGL": 0.551282,
+"gain": 1.0685714149231815,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D06_a40_uniform_sharp",
+"level": 1.0,
+"current": {
+"BG": 0.0,
+"BGL": 0.035897,
+"B": false,
+"G": true
+},
+"normalised": {
+"BG": 0.0,
+"BGL": 0.041026,
+"gain": 1.0485981188665698,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.0,
+"BGL": 0.041026,
+"gain": 1.0485981188665698,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D01_a0_shadow_blur",
+"level": 0.3,
+"current": {
+"BG": 0.423625,
+"BGL": 1.769857,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.511202,
+"BGL": 0.215886,
+"gain": 3.2521737486969178,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.352342,
+"BGL": 0.802444,
+"gain": 3.2521737486969178,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D01_a0_shadow_sharp",
+"level": 0.3,
+"current": {
+"BG": 0.474542,
+"BGL": 1.637475,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.519348,
+"BGL": 0.12831,
+"gain": 3.299999827891597,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.519348,
+"BGL": 0.12831,
+"gain": 3.299999827891597,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D01_a0_uniform_blur",
+"level": 0.3,
+"current": {
+"BG": 0.397149,
+"BGL": 1.429735,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.947047,
+"BGL": 0.794297,
+"gain": 3.3999998111616585,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.342159,
+"BGL": 1.301426,
+"gain": 3.3999998111616585,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D01_a0_uniform_sharp",
+"level": 0.3,
+"current": {
+"BG": 0.541752,
+"BGL": 0.397149,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.0611,
+"BGL": 0.020367,
+"gain": 3.299999827891597,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.0611,
+"BGL": 0.020367,
+"gain": 3.299999827891597,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D01_a20_shadow_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.083503,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.435845,
+"BGL": 0.071283,
+"gain": 3.299999827891597,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.248473,
+"BGL": 0.06721,
+"gain": 3.299999827891597,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D01_a20_shadow_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.189409,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.529532,
+"BGL": 0.026477,
+"gain": 3.3999998111616585,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.529532,
+"BGL": 0.026477,
+"gain": 3.3999998111616585,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D01_a20_uniform_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.160896,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.942974,
+"BGL": 0.258656,
+"gain": 3.299999827891597,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.075356,
+"BGL": 0.13442,
+"gain": 3.299999827891597,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D01_a20_uniform_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.07332,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.0,
+"BGL": 0.020367,
+"gain": 3.4523074944484984,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.0,
+"BGL": 0.020367,
+"gain": 3.4523074944484984,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D01_a40_shadow_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.411405,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.714868,
+"BGL": 0.446029,
+"gain": 3.20571412875945,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.698574,
+"BGL": 0.729124,
+"gain": 3.20571412875945,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D01_a40_shadow_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.692464,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.659878,
+"BGL": 0.321792,
+"gain": 3.160563230370281,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.659878,
+"BGL": 0.321792,
+"gain": 3.160563230370281,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D01_a40_uniform_blur",
+"level": 0.3,
+"current": {
+"BG": 0.741344,
+"BGL": 0.771894,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.07332,
+"BGL": 0.081466,
+"gain": 3.4523074944484984,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.07332,
+"BGL": 0.081466,
+"gain": 3.4523074944484984,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D01_a40_uniform_sharp",
+"level": 0.3,
+"current": {
+"BG": 0.745418,
+"BGL": 0.749491,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.02444,
+"BGL": 0.169043,
+"gain": 3.5062497926439513,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.02444,
+"BGL": 0.169043,
+"gain": 3.5062497926439513,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D02_a0_shadow_blur",
+"level": 0.3,
+"current": {
+"BG": 0.437229,
+"BGL": 0.898268,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.937229,
+"BGL": 0.725108,
+"gain": 3.299999827891597,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.458874,
+"BGL": 0.266234,
+"gain": 3.299999827891597,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D02_a0_shadow_sharp",
+"level": 0.3,
+"current": {
+"BG": 0.281385,
+"BGL": 0.365801,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.487013,
+"BGL": 0.142857,
+"gain": 3.299999827891597,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.487013,
+"BGL": 0.142857,
+"gain": 3.299999827891597,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D02_a0_uniform_blur",
+"level": 0.3,
+"current": {
+"BG": 0.17316,
+"BGL": 0.231602,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.75974,
+"BGL": 0.354978,
+"gain": 3.4523074944484984,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.162338,
+"BGL": 0.209957,
+"gain": 3.4523074944484984,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D02_a0_uniform_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.701299,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.186147,
+"BGL": 0.142857,
+"gain": 3.299999827891597,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.186147,
+"BGL": 0.142857,
+"gain": 3.299999827891597,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D02_a20_shadow_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.0671,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.510823,
+"BGL": 0.170996,
+"gain": 3.299999827891597,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.406926,
+"BGL": 0.056277,
+"gain": 3.299999827891597,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D02_a20_shadow_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.112554,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.569264,
+"BGL": 0.04329,
+"gain": 3.3999998111616585,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.569264,
+"BGL": 0.04329,
+"gain": 3.3999998111616585,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D02_a20_uniform_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.335498,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.9329,
+"BGL": 0.506494,
+"gain": 3.299999827891597,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.242424,
+"BGL": 0.300866,
+"gain": 3.299999827891597,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D02_a20_uniform_sharp",
+"level": 0.3,
+"current": {
+"BG": 0.127706,
+"BGL": 0.149351,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.002165,
+"BGL": 0.041126,
+"gain": 3.3999998111616585,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.002165,
+"BGL": 0.041126,
+"gain": 3.3999998111616585,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D02_a40_shadow_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.651515,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.880952,
+"BGL": 0.753247,
+"gain": 3.20571412875945,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.844156,
+"BGL": 0.681818,
+"gain": 3.20571412875945,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D02_a40_shadow_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.554113,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.813853,
+"BGL": 0.032468,
+"gain": 3.20571412875945,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.813853,
+"BGL": 0.032468,
+"gain": 3.20571412875945,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D02_a40_uniform_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.443723,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.175325,
+"BGL": 0.108225,
+"gain": 3.4523074944484984,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.331169,
+"BGL": 0.417749,
+"gain": 3.4523074944484984,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D02_a40_uniform_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.606061,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.025974,
+"BGL": 0.075758,
+"gain": 3.4523074944484984,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.025974,
+"BGL": 0.075758,
+"gain": 3.4523074944484984,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D09_a0_shadow_blur",
+"level": 0.3,
+"current": {
+"BG": 0.485,
+"BGL": 0.8775,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.9125,
+"BGL": 0.7375,
+"gain": 3.299999827891597,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.5225,
+"BGL": 1.6425,
+"gain": 3.299999827891597,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D09_a0_shadow_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 3.135,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.71,
+"BGL": 1.685,
+"gain": 3.349253551079409,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.71,
+"BGL": 1.685,
+"gain": 3.349253551079409,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D09_a0_uniform_blur",
+"level": 0.3,
+"current": {
+"BG": 0.085,
+"BGL": 0.1475,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.2225,
+"BGL": 0.18,
+"gain": 3.3999998111616585,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.2375,
+"BGL": 0.2875,
+"gain": 3.3999998111616585,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D09_a0_uniform_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.1175,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.1625,
+"BGL": 0.095,
+"gain": 3.2521737486969178,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.1625,
+"BGL": 0.095,
+"gain": 3.2521737486969178,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D09_a20_shadow_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.0825,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.8375,
+"BGL": 0.0525,
+"gain": 3.299999827891597,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.4725,
+"BGL": 0.09,
+"gain": 3.299999827891597,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D09_a20_shadow_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.4,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.7075,
+"BGL": 0.035,
+"gain": 3.349253551079409,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.7075,
+"BGL": 0.035,
+"gain": 3.349253551079409,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D09_a20_uniform_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.4625,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.9825,
+"BGL": 0.61,
+"gain": 3.349253551079409,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.3625,
+"BGL": 0.41,
+"gain": 3.349253551079409,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D09_a20_uniform_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.0925,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.0,
+"BGL": 0.0375,
+"gain": 3.4523074944484984,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.0,
+"BGL": 0.0375,
+"gain": 3.4523074944484984,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D09_a40_shadow_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.6075,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.75,
+"BGL": 0.7275,
+"gain": 3.160563230370281,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.6375,
+"BGL": 0.62,
+"gain": 3.160563230370281,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D09_a40_shadow_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.715,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.91,
+"BGL": 0.075,
+"gain": 3.160563230370281,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.91,
+"BGL": 0.075,
+"gain": 3.160563230370281,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D09_a40_uniform_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.7275,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.8525,
+"gain": 3.5062497926439513,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.9225,
+"BGL": 0.765,
+"gain": 3.5062497926439513,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D09_a40_uniform_sharp",
+"level": 0.3,
+"current": {
+"BG": 0.745,
+"BGL": 0.7775,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.07,
+"BGL": 0.3975,
+"gain": 3.5062497926439513,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.07,
+"BGL": 0.3975,
+"gain": 3.5062497926439513,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D10_a0_shadow_blur",
+"level": 0.3,
+"current": {
+"BG": 0.5,
+"BGL": 0.960199,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.962687,
+"BGL": 0.721393,
+"gain": 3.299999827891597,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.492537,
+"BGL": 0.99005,
+"gain": 3.299999827891597,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D10_a0_shadow_sharp",
+"level": 0.3,
+"current": {
+"BG": 0.482587,
+"BGL": 1.164179,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.579602,
+"BGL": 0.161692,
+"gain": 3.299999827891597,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.455224,
+"BGL": 0.435323,
+"gain": 3.299999827891597,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D10_a0_uniform_blur",
+"level": 0.3,
+"current": {
+"BG": 0.19403,
+"BGL": 0.221393,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.736318,
+"BGL": 0.208955,
+"gain": 3.3999998111616585,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.156716,
+"BGL": 0.226368,
+"gain": 3.3999998111616585,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D10_a0_uniform_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.18408,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.161692,
+"BGL": 0.136816,
+"gain": 3.2521737486969178,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.161692,
+"BGL": 0.136816,
+"gain": 3.2521737486969178,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D10_a20_shadow_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.723881,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.890547,
+"BGL": 0.925373,
+"gain": 3.299999827891597,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.681592,
+"BGL": 0.679104,
+"gain": 3.299999827891597,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D10_a20_shadow_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.318408,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.606965,
+"BGL": 0.029851,
+"gain": 3.3999998111616585,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.606965,
+"BGL": 0.029851,
+"gain": 3.3999998111616585,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D10_a20_uniform_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.161692,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.756219,
+"BGL": 0.375622,
+"gain": 3.349253551079409,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.114428,
+"BGL": 0.151741,
+"gain": 3.349253551079409,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D10_a20_uniform_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.136816,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.0,
+"BGL": 0.037313,
+"gain": 3.4523074944484984,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.0,
+"BGL": 0.037313,
+"gain": 3.4523074944484984,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D10_a40_shadow_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.442786,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.731343,
+"BGL": 0.547264,
+"gain": 3.160563230370281,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.626866,
+"BGL": 0.534826,
+"gain": 3.160563230370281,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D10_a40_shadow_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.676617,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.828358,
+"BGL": 0.218905,
+"gain": 3.20571412875945,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.828358,
+"BGL": 0.218905,
+"gain": 3.20571412875945,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D10_a40_uniform_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.552239,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.654229,
+"gain": 3.5619047593773088,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.539801,
+"BGL": 0.547264,
+"gain": 3.5619047593773088,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D10_a40_uniform_sharp",
+"level": 0.3,
+"current": {
+"BG": 0.721393,
+"BGL": 0.699005,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.004975,
+"BGL": 0.057214,
+"gain": 3.5062497926439513,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.004975,
+"BGL": 0.057214,
+"gain": 3.5062497926439513,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D05_a0_shadow_blur",
+"level": 0.3,
+"current": {
+"BG": 0.378261,
+"BGL": 0.171739,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.852174,
+"BGL": 0.73913,
+"gain": 3.2521737486969178,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.306522,
+"BGL": 0.165217,
+"gain": 3.2521737486969178,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D05_a0_shadow_sharp",
+"level": 0.3,
+"current": {
+"BG": 0.352174,
+"BGL": 0.552174,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.558696,
+"BGL": 0.173913,
+"gain": 3.299999827891597,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.558696,
+"BGL": 0.173913,
+"gain": 3.299999827891597,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D05_a0_uniform_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.086957,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.063043,
+"BGL": 0.15,
+"gain": 3.3999998111616585,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.030435,
+"BGL": 0.071739,
+"gain": 3.3999998111616585,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a0_uniform_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.567391,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.106522,
+"BGL": 0.145652,
+"gain": 3.2521737486969178,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.106522,
+"BGL": 0.145652,
+"gain": 3.2521737486969178,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D05_a20_shadow_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.495652,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.997826,
+"BGL": 0.795652,
+"gain": 3.299999827891597,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.682609,
+"BGL": 0.456522,
+"gain": 3.299999827891597,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a20_shadow_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.208696,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.663043,
+"BGL": 0.05,
+"gain": 3.349253551079409,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.663043,
+"BGL": 0.05,
+"gain": 3.349253551079409,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D05_a20_uniform_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.391304,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.547826,
+"gain": 3.299999827891597,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.367391,
+"BGL": 0.330435,
+"gain": 3.299999827891597,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a20_uniform_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.1,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.0,
+"BGL": 0.026087,
+"gain": 3.3999998111616585,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.0,
+"BGL": 0.026087,
+"gain": 3.3999998111616585,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D05_a40_shadow_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.467391,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.8,
+"BGL": 0.628261,
+"gain": 3.160563230370281,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.645652,
+"BGL": 0.495652,
+"gain": 3.160563230370281,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a40_shadow_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.682609,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.913043,
+"BGL": 0.136957,
+"gain": 3.20571412875945,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.913043,
+"BGL": 0.136957,
+"gain": 3.20571412875945,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D05_a40_uniform_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.48913,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.91087,
+"BGL": 0.515217,
+"gain": 3.5062497926439513,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.332609,
+"BGL": 0.45,
+"gain": 3.5062497926439513,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a40_uniform_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.621739,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.013043,
+"BGL": 0.071739,
+"gain": 3.5062497926439513,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.013043,
+"BGL": 0.071739,
+"gain": 3.5062497926439513,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D06_a0_shadow_blur",
+"level": 0.3,
+"current": {
+"BG": 0.584615,
+"BGL": 1.120513,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.738462,
+"gain": 3.299999827891597,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.584615,
+"BGL": 1.092308,
+"gain": 3.299999827891597,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D06_a0_shadow_sharp",
+"level": 0.3,
+"current": {
+"BG": 0.4,
+"BGL": 0.715385,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.479487,
+"BGL": 0.187179,
+"gain": 3.2521737486969178,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.271795,
+"BGL": 2.374359,
+"gain": 3.2521737486969178,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D06_a0_uniform_blur",
+"level": 0.3,
+"current": {
+"BG": 0.135897,
+"BGL": 1.015385,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.753846,
+"BGL": 0.835897,
+"gain": 3.3999998111616585,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.117949,
+"BGL": 0.164103,
+"gain": 3.3999998111616585,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D06_a0_uniform_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.107692,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.151282,
+"BGL": 0.092308,
+"gain": 3.299999827891597,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.151282,
+"BGL": 0.092308,
+"gain": 3.299999827891597,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D06_a20_shadow_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.641026,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.928205,
+"BGL": 0.94359,
+"gain": 3.299999827891597,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.9,
+"BGL": 0.630769,
+"gain": 3.299999827891597,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D06_a20_shadow_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.2,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.587179,
+"BGL": 0.053846,
+"gain": 3.349253551079409,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.587179,
+"BGL": 0.053846,
+"gain": 3.349253551079409,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D06_a20_uniform_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.392308,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.984615,
+"BGL": 0.582051,
+"gain": 3.299999827891597,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.328205,
+"BGL": 0.35641,
+"gain": 3.299999827891597,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D06_a20_uniform_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.107692,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.0,
+"BGL": 0.028205,
+"gain": 3.3999998111616585,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.0,
+"BGL": 0.028205,
+"gain": 3.3999998111616585,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D06_a40_shadow_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.489744,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.689744,
+"BGL": 0.558974,
+"gain": 3.160563230370281,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.684615,
+"BGL": 0.571795,
+"gain": 3.160563230370281,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D06_a40_shadow_sharp",
+"level": 0.3,
+"current": {
+"BG": 0.997436,
+"BGL": 0.687179,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.838462,
+"BGL": 0.079487,
+"gain": 3.160563230370281,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.838462,
+"BGL": 0.079487,
+"gain": 3.160563230370281,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D06_a40_uniform_blur",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.564103,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.576923,
+"gain": 3.5619047593773088,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.551282,
+"BGL": 0.553846,
+"gain": 3.5619047593773088,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D06_a40_uniform_sharp",
+"level": 0.3,
+"current": {
+"BG": 1.0,
+"BGL": 0.538462,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.012821,
+"BGL": 0.079487,
+"gain": 3.5062497926439513,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.012821,
+"BGL": 0.079487,
+"gain": 3.5062497926439513,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D01_a0_shadow_blur",
+"level": 0.15,
+"current": {
+"BG": 0.484725,
+"BGL": 1.906314,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.608961,
+"BGL": 1.92057,
+"gain": 6.4114282575189,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.456212,
+"BGL": 2.283096,
+"gain": 6.4114282575189,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D01_a0_shadow_sharp",
+"level": 0.15,
+"current": {
+"BG": 0.443992,
+"BGL": 1.386965,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.517312,
+"BGL": 2.452138,
+"gain": 6.599999655783194,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.517312,
+"BGL": 2.452138,
+"gain": 6.599999655783194,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D01_a0_uniform_blur",
+"level": 0.15,
+"current": {
+"BG": 0.578411,
+"BGL": 1.466395,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.949084,
+"BGL": 0.747454,
+"gain": 6.799999622323317,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.568228,
+"BGL": 1.625255,
+"gain": 6.799999622323317,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D01_a0_uniform_sharp",
+"level": 0.15,
+"current": {
+"BG": 0.627291,
+"BGL": 0.112016,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.083503,
+"BGL": 0.032587,
+"gain": 6.599999655783194,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.083503,
+"BGL": 0.032587,
+"gain": 6.599999655783194,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D01_a20_shadow_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.075356,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.403259,
+"BGL": 0.095723,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.645621,
+"BGL": 0.071283,
+"gain": 6.599999655783194,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D01_a20_shadow_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.250509,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.582485,
+"BGL": 0.207739,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.582485,
+"BGL": 0.207739,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D01_a20_uniform_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.162933,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.780041,
+"BGL": 0.293279,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.095723,
+"BGL": 0.101833,
+"gain": 6.599999655783194,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D01_a20_uniform_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.136456,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.002037,
+"BGL": 0.008147,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.002037,
+"BGL": 0.008147,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D01_a40_shadow_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.733198,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.718941,
+"BGL": 0.631365,
+"gain": 6.4114282575189,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.747454,
+"BGL": 0.743381,
+"gain": 6.4114282575189,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D01_a40_shadow_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.741344,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.653768,
+"BGL": 0.450102,
+"gain": 6.4114282575189,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.653768,
+"BGL": 0.450102,
+"gain": 6.4114282575189,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D01_a40_uniform_blur",
+"level": 0.15,
+"current": {
+"BG": 0.720978,
+"BGL": 0.835031,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.105906,
+"BGL": 0.327902,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.321792,
+"BGL": 0.788187,
+"gain": 6.799999622323317,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D01_a40_uniform_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.89002,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.026477,
+"BGL": 0.340122,
+"gain": 7.012499585287903,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.026477,
+"BGL": 0.340122,
+"gain": 7.012499585287903,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D02_a0_shadow_blur",
+"level": 0.15,
+"current": {
+"BG": 0.504329,
+"BGL": 1.038961,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.930736,
+"BGL": 1.28355,
+"gain": 6.599999655783194,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.506494,
+"BGL": 1.419913,
+"gain": 6.599999655783194,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D02_a0_shadow_sharp",
+"level": 0.15,
+"current": {
+"BG": 0.38961,
+"BGL": 2.625541,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.506494,
+"BGL": 0.238095,
+"gain": 6.599999655783194,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.506494,
+"BGL": 0.238095,
+"gain": 6.599999655783194,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D02_a0_uniform_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.333333,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.774892,
+"BGL": 0.891775,
+"gain": 6.799999622323317,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.147186,
+"BGL": 0.233766,
+"gain": 6.799999622323317,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D02_a0_uniform_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.333333,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.175325,
+"BGL": 0.155844,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.175325,
+"BGL": 0.155844,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D02_a20_shadow_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.093074,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.597403,
+"BGL": 0.145022,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.80303,
+"BGL": 0.08658,
+"gain": 6.599999655783194,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D02_a20_shadow_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.218615,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.497835,
+"BGL": 0.054113,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.497835,
+"BGL": 0.054113,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D02_a20_uniform_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.402597,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.893939,
+"BGL": 0.558442,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.272727,
+"BGL": 0.318182,
+"gain": 6.599999655783194,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D02_a20_uniform_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.138528,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.008658,
+"BGL": 0.058442,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.008658,
+"BGL": 0.058442,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D02_a40_shadow_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.74026,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.859307,
+"BGL": 0.746753,
+"gain": 6.4114282575189,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.833333,
+"BGL": 0.748918,
+"gain": 6.4114282575189,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D02_a40_shadow_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.729437,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.80303,
+"BGL": 0.142857,
+"gain": 6.4114282575189,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.80303,
+"BGL": 0.142857,
+"gain": 6.4114282575189,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D02_a40_uniform_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.448052,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.164502,
+"BGL": 0.335498,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.324675,
+"BGL": 0.554113,
+"gain": 6.799999622323317,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D02_a40_uniform_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.497835,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.030303,
+"BGL": 0.132035,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.030303,
+"BGL": 0.132035,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D09_a0_shadow_blur",
+"level": 0.15,
+"current": {
+"BG": 0.6975,
+"BGL": 0.865,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.9075,
+"BGL": 0.8475,
+"gain": 6.599999655783194,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.615,
+"BGL": 1.2675,
+"gain": 6.599999655783194,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D09_a0_shadow_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 5.06,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.7325,
+"BGL": 2.2,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.7325,
+"BGL": 2.2,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D09_a0_uniform_blur",
+"level": 0.15,
+"current": {
+"BG": 0.33,
+"BGL": 0.2775,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.7525,
+"BGL": 0.305,
+"gain": 6.799999622323317,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.325,
+"BGL": 1.145,
+"gain": 6.799999622323317,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D09_a0_uniform_sharp",
+"level": 0.15,
+"current": {
+"BG": 0.21,
+"BGL": 0.3,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.11,
+"BGL": 0.11,
+"gain": 6.4114282575189,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.11,
+"BGL": 0.11,
+"gain": 6.4114282575189,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D09_a20_shadow_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.1,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.865,
+"BGL": 0.0575,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.9325,
+"BGL": 0.115,
+"gain": 6.599999655783194,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D09_a20_shadow_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.64,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.7425,
+"BGL": 0.145,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.7425,
+"BGL": 0.145,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D09_a20_uniform_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.465,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.93,
+"BGL": 0.6275,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.57,
+"BGL": 0.42,
+"gain": 6.599999655783194,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D09_a20_uniform_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.16,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.0,
+"BGL": 0.03,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.0,
+"BGL": 0.03,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D09_a40_shadow_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.6375,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.7925,
+"BGL": 0.725,
+"gain": 6.4114282575189,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.77,
+"BGL": 0.7,
+"gain": 6.4114282575189,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D09_a40_shadow_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.6425,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.8825,
+"BGL": 0.175,
+"gain": 6.233333046941307,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.8825,
+"BGL": 0.175,
+"gain": 6.233333046941307,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D09_a40_uniform_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.7675,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.76,
+"gain": 7.012499585287903,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.65,
+"BGL": 0.76,
+"gain": 7.012499585287903,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D09_a40_uniform_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.76,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.045,
+"BGL": 0.38,
+"gain": 7.012499585287903,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.045,
+"BGL": 0.38,
+"gain": 7.012499585287903,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D10_a0_shadow_blur",
+"level": 0.15,
+"current": {
+"BG": 0.567164,
+"BGL": 1.559701,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 1.452736,
+"gain": 6.599999655783194,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.537313,
+"BGL": 1.039801,
+"gain": 6.599999655783194,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D10_a0_shadow_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 1.572139,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.567164,
+"BGL": 0.134328,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.567164,
+"BGL": 0.134328,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D10_a0_uniform_blur",
+"level": 0.15,
+"current": {
+"BG": 0.154229,
+"BGL": 0.191542,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.283582,
+"BGL": 0.248756,
+"gain": 6.799999622323317,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.181592,
+"BGL": 0.164179,
+"gain": 6.799999622323317,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D10_a0_uniform_sharp",
+"level": 0.15,
+"current": {
+"BG": 0.708955,
+"BGL": 0.31592,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.116915,
+"BGL": 0.164179,
+"gain": 6.4114282575189,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.116915,
+"BGL": 0.164179,
+"gain": 6.4114282575189,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D10_a20_shadow_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.771144,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.823383,
+"BGL": 0.885572,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.813433,
+"BGL": 0.656716,
+"gain": 6.599999655783194,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D10_a20_shadow_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.522388,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.80597,
+"BGL": 0.072139,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.80597,
+"BGL": 0.072139,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D10_a20_uniform_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.201493,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.626866,
+"BGL": 0.422886,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.121891,
+"BGL": 0.174129,
+"gain": 6.599999655783194,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D10_a20_uniform_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.199005,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.002488,
+"BGL": 0.029851,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.002488,
+"BGL": 0.029851,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D10_a40_shadow_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.681592,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.716418,
+"BGL": 0.49005,
+"gain": 6.4114282575189,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.666667,
+"BGL": 0.731343,
+"gain": 6.4114282575189,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D10_a40_shadow_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.716418,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.828358,
+"BGL": 0.291045,
+"gain": 6.4114282575189,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.828358,
+"BGL": 0.291045,
+"gain": 6.4114282575189,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D10_a40_uniform_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.616915,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.708955,
+"gain": 7.012499585287903,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.604478,
+"BGL": 0.606965,
+"gain": 7.012499585287903,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D10_a40_uniform_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.746269,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.0199,
+"BGL": 0.144279,
+"gain": 7.012499585287903,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.0199,
+"BGL": 0.144279,
+"gain": 7.012499585287903,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D05_a0_shadow_blur",
+"level": 0.15,
+"current": {
+"BG": 0.386957,
+"BGL": 0.297826,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.88913,
+"BGL": 0.765217,
+"gain": 6.599999655783194,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.526087,
+"BGL": 0.265217,
+"gain": 6.599999655783194,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D05_a0_shadow_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.367391,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.543478,
+"BGL": 0.176087,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.543478,
+"BGL": 0.176087,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D05_a0_uniform_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.134783,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.443478,
+"BGL": 0.478261,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.397826,
+"BGL": 0.128261,
+"gain": 6.799999622323317,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a0_uniform_sharp",
+"level": 0.15,
+"current": {
+"BG": 0.473913,
+"BGL": 0.634783,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.11087,
+"BGL": 0.197826,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.11087,
+"BGL": 0.197826,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D05_a20_shadow_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.543478,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.917391,
+"BGL": 0.773913,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.756522,
+"BGL": 0.519565,
+"gain": 6.599999655783194,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a20_shadow_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.363043,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.591304,
+"BGL": 0.171739,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.591304,
+"BGL": 0.171739,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D05_a20_uniform_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.456522,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.958696,
+"BGL": 0.569565,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.323913,
+"BGL": 0.363043,
+"gain": 6.599999655783194,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a20_uniform_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.11087,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.002174,
+"BGL": 0.028261,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.002174,
+"BGL": 0.028261,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D05_a40_shadow_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.619565,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.795652,
+"BGL": 0.56087,
+"gain": 6.4114282575189,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.626087,
+"BGL": 0.602174,
+"gain": 6.4114282575189,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a40_shadow_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.602174,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.969565,
+"BGL": 0.186957,
+"gain": 6.4114282575189,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.969565,
+"BGL": 0.186957,
+"gain": 6.4114282575189,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D05_a40_uniform_blur",
+"level": 0.15,
+"current": {
+"BG": 0.997826,
+"BGL": 0.495652,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.823913,
+"BGL": 0.530435,
+"gain": 7.012499585287903,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.336957,
+"BGL": 0.526087,
+"gain": 7.012499585287903,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a40_uniform_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.576087,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.023913,
+"BGL": 0.126087,
+"gain": 7.012499585287903,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.023913,
+"BGL": 0.126087,
+"gain": 7.012499585287903,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D06_a0_shadow_blur",
+"level": 0.15,
+"current": {
+"BG": 0.605128,
+"BGL": 1.171795,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.961538,
+"BGL": 0.982051,
+"gain": 6.599999655783194,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.620513,
+"BGL": 1.046154,
+"gain": 6.599999655783194,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D06_a0_shadow_sharp",
+"level": 0.15,
+"current": {
+"BG": 0.471795,
+"BGL": 3.384615,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.471795,
+"BGL": 0.405128,
+"gain": 6.599999655783194,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.379487,
+"BGL": 1.171795,
+"gain": 6.599999655783194,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D06_a0_uniform_blur",
+"level": 0.15,
+"current": {
+"BG": 0.330769,
+"BGL": 0.907692,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.748718,
+"BGL": 0.353846,
+"gain": 6.799999622323317,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.117949,
+"BGL": 0.833333,
+"gain": 6.799999622323317,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D06_a0_uniform_sharp",
+"level": 0.15,
+"current": {
+"BG": 0.633333,
+"BGL": 0.330769,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.107692,
+"BGL": 0.14359,
+"gain": 6.599999655783194,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.107692,
+"BGL": 0.14359,
+"gain": 6.599999655783194,
+"B": false,
+"G": false
+}
+},
+{
+"photo": "D06_a20_shadow_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.787179,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.774359,
+"BGL": 0.769231,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.9,
+"BGL": 0.682051,
+"gain": 6.599999655783194,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D06_a20_shadow_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.882051,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.471795,
+"BGL": 0.074359,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.471795,
+"BGL": 0.074359,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D06_a20_uniform_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.397436,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.866667,
+"BGL": 0.797436,
+"gain": 6.599999655783194,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.315385,
+"BGL": 0.374359,
+"gain": 6.599999655783194,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D06_a20_uniform_sharp",
+"level": 0.15,
+"current": {
+"BG": 0.146154,
+"BGL": 0.112821,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.0,
+"BGL": 0.087179,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.0,
+"BGL": 0.087179,
+"gain": 6.799999622323317,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D06_a40_shadow_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.712821,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.671795,
+"BGL": 0.382051,
+"gain": 6.233333046941307,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.561538,
+"BGL": 0.530769,
+"gain": 6.233333046941307,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D06_a40_shadow_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.612821,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.848718,
+"BGL": 0.246154,
+"gain": 6.233333046941307,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.848718,
+"BGL": 0.246154,
+"gain": 6.233333046941307,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D06_a40_uniform_blur",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.571795,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.633333,
+"gain": 7.012499585287903,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.566667,
+"BGL": 0.523077,
+"gain": 7.012499585287903,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D06_a40_uniform_sharp",
+"level": 0.15,
+"current": {
+"BG": 1.0,
+"BGL": 0.574359,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.017949,
+"BGL": 0.102564,
+"gain": 7.012499585287903,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.017949,
+"BGL": 0.102564,
+"gain": 7.012499585287903,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D01_a0_shadow_blur",
+"level": 0.07,
+"current": {
+"BG": 0.792261,
+"BGL": 3.696538,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.704684,
+"BGL": 2.600815,
+"gain": 8.0,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.855397,
+"BGL": 3.965377,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D01_a0_shadow_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 2.219959,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.429735,
+"BGL": 4.698574,
+"gain": 8.0,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.393075,
+"BGL": 6.468432,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D01_a0_uniform_blur",
+"level": 0.07,
+"current": {
+"BG": 1.063136,
+"BGL": 0.916497,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.751527,
+"BGL": 0.751527,
+"gain": 8.0,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.875764,
+"BGL": 0.971487,
+"gain": 8.0,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D01_a0_uniform_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.299389,
+"BGL": 0.625255,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 1.101833,
+"BGL": 0.651731,
+"gain": 8.0,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.767821,
+"BGL": 0.458248,
+"gain": 8.0,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D01_a20_shadow_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.608961,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.342159,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 1.0,
+"BGL": 0.820774,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D01_a20_shadow_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 1.655804,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.613035,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.792261,
+"BGL": 1.798371,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D01_a20_uniform_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.283096,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.606925,
+"BGL": 0.372709,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.959267,
+"BGL": 0.272912,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D01_a20_uniform_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.291242,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.081466,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.297352,
+"BGL": 0.358452,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D01_a40_shadow_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.763747,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 1.03055,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.818737,
+"BGL": 0.835031,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D01_a40_shadow_sharp",
+"level": 0.07,
+"current": {
+"BG": 0.796334,
+"BGL": 1.696538,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.778004,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.794297,
+"BGL": 1.040733,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D01_a40_uniform_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.753564,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.456212,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.643585,
+"BGL": 0.706721,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D01_a40_uniform_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.676171,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.649695,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.606925,
+"BGL": 0.812627,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D02_a0_shadow_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 3.354978,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.876623,
+"BGL": 2.274892,
+"gain": 8.0,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.67316,
+"BGL": 1.91342,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D02_a0_shadow_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 2.398268,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.493506,
+"BGL": 0.705628,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.807359,
+"BGL": 2.465368,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D02_a0_uniform_blur",
+"level": 0.07,
+"current": {
+"BG": 0.450216,
+"BGL": 1.37013,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.787879,
+"BGL": 1.398268,
+"gain": 8.0,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.805195,
+"BGL": 1.119048,
+"gain": 8.0,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D02_a0_uniform_sharp",
+"level": 0.07,
+"current": {
+"BG": 2.95671,
+"BGL": 3.160173,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.088745,
+"BGL": 2.642857,
+"gain": 8.0,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 2.28355,
+"BGL": 1.636364,
+"gain": 8.0,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D02_a20_shadow_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.331169,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.402597,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.991342,
+"BGL": 0.54329,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D02_a20_shadow_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 1.668831,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.374459,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.768398,
+"BGL": 3.352814,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D02_a20_uniform_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.512987,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.835498,
+"BGL": 0.71645,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.547619,
+"BGL": 0.448052,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D02_a20_uniform_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.227273,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.088745,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.194805,
+"BGL": 0.385281,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D02_a40_shadow_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.95671,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.813853,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.991342,
+"BGL": 0.848485,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D02_a40_shadow_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.883117,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 1.967532,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.900433,
+"BGL": 2.261905,
+"gain": 8.0,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D02_a40_uniform_blur",
+"level": 0.07,
+"current": {
+"BG": 0.997835,
+"BGL": 0.530303,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.253247,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.554113,
+"BGL": 0.625541,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D02_a40_uniform_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.545455,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.997835,
+"BGL": 0.285714,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.47619,
+"BGL": 0.692641,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D09_a0_shadow_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 1.785,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.835,
+"BGL": 1.1525,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 1.1925,
+"BGL": 1.2825,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D09_a0_shadow_sharp",
+"level": 0.07,
+"current": {
+"BG": 0.7275,
+"BGL": 3.1625,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.6,
+"BGL": 4.8125,
+"gain": 8.0,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.665,
+"BGL": 3.5925,
+"gain": 8.0,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D09_a0_uniform_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.185,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.535,
+"BGL": 1.0475,
+"gain": 8.0,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.65,
+"BGL": 0.8075,
+"gain": 8.0,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D09_a0_uniform_sharp",
+"level": 0.07,
+"current": {
+"BG": 0.255,
+"BGL": 1.2925,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.105,
+"BGL": 2.365,
+"gain": 8.0,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.2675,
+"BGL": 1.665,
+"gain": 8.0,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D09_a20_shadow_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.245,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.1225,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 1.0,
+"BGL": 0.3325,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D09_a20_shadow_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 4.43,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.56,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.93,
+"BGL": 1.5125,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D09_a20_uniform_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.5625,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.8475,
+"BGL": 0.725,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 1.0,
+"BGL": 0.555,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D09_a20_uniform_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.375,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.0925,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.23,
+"BGL": 0.365,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D09_a40_shadow_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.865,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.77,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 1.0,
+"BGL": 0.795,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D09_a40_shadow_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.8275,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.945,
+"BGL": 0.765,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.8325,
+"BGL": 0.8725,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D09_a40_uniform_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.7675,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.7825,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 1.0,
+"BGL": 0.745,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D09_a40_uniform_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.7475,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.4425,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 1.0,
+"BGL": 0.4425,
+"gain": 8.0,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D10_a0_shadow_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 2.873134,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.865672,
+"BGL": 2.504975,
+"gain": 8.0,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.768657,
+"BGL": 2.893035,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D10_a0_shadow_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 2.875622,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.542289,
+"BGL": 3.09204,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.758706,
+"BGL": 3.233831,
+"gain": 8.0,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D10_a0_uniform_blur",
+"level": 0.07,
+"current": {
+"BG": 0.218905,
+"BGL": 0.258706,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.512438,
+"BGL": 1.124378,
+"gain": 8.0,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.256219,
+"BGL": 0.330846,
+"gain": 8.0,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D10_a0_uniform_sharp",
+"level": 0.07,
+"current": {
+"BG": 0.358209,
+"BGL": 2.268657,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.256219,
+"BGL": 1.905473,
+"gain": 8.0,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.176617,
+"BGL": 0.910448,
+"gain": 8.0,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D10_a20_shadow_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.738806,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.78607,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 1.0,
+"BGL": 0.738806,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D10_a20_shadow_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 2.574627,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.61194,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.810945,
+"BGL": 2.052239,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D10_a20_uniform_blur",
+"level": 0.07,
+"current": {
+"BG": 0.50995,
+"BGL": 0.263682,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.472637,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 1.0,
+"BGL": 0.328358,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D10_a20_uniform_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.251244,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.074627,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.10199,
+"BGL": 0.355721,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D10_a40_shadow_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.793532,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.756219,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.758706,
+"BGL": 0.89801,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D10_a40_shadow_sharp",
+"level": 0.07,
+"current": {
+"BG": 0.791045,
+"BGL": 1.905473,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.893035,
+"BGL": 1.293532,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.825871,
+"BGL": 0.776119,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D10_a40_uniform_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.69403,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.736318,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 1.0,
+"BGL": 0.733831,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D10_a40_uniform_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.636816,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.201493,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.542289,
+"BGL": 0.711443,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a0_shadow_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 1.195652,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.554348,
+"BGL": 1.121739,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 1.408696,
+"BGL": 2.056522,
+"gain": 8.0,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D05_a0_shadow_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 2.391304,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.847826,
+"BGL": 0.697826,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.71087,
+"BGL": 8.741304,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a0_uniform_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.680435,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.373913,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 1.0,
+"BGL": 0.43913,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a0_uniform_sharp",
+"level": 0.07,
+"current": {
+"BG": 2.204348,
+"BGL": 1.145652,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.136957,
+"BGL": 0.371739,
+"gain": 8.0,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 1.645652,
+"BGL": 0.643478,
+"gain": 8.0,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D05_a20_shadow_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.593478,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.732609,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 1.0,
+"BGL": 0.571739,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a20_shadow_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 1.095652,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.652174,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.8,
+"BGL": 2.886957,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a20_uniform_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.543478,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.582609,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 1.0,
+"BGL": 0.480435,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a20_uniform_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.184783,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.078261,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 1.0,
+"BGL": 0.078261,
+"gain": 8.0,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D05_a40_shadow_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.76087,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.721739,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 1.0,
+"BGL": 1.05,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a40_shadow_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.002174,
+"BGL": 1.219565,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.947826,
+"BGL": 0.580435,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.797826,
+"BGL": 1.567391,
+"gain": 8.0,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D05_a40_uniform_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.623913,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.591304,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 1.0,
+"BGL": 0.6,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D05_a40_uniform_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.63913,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.997826,
+"BGL": 0.182609,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.997826,
+"BGL": 0.182609,
+"gain": 8.0,
+"B": false,
+"G": true
+}
+},
+{
+"photo": "D06_a0_shadow_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 2.197436,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.876923,
+"BGL": 2.235897,
+"gain": 8.0,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.74359,
+"BGL": 3.720513,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D06_a0_shadow_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 3.538462,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.441026,
+"BGL": 6.230769,
+"gain": 8.0,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.869231,
+"BGL": 3.264103,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D06_a0_uniform_blur",
+"level": 0.07,
+"current": {
+"BG": 1.228205,
+"BGL": 0.951282,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.764103,
+"BGL": 0.812821,
+"gain": 8.0,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 0.748718,
+"BGL": 0.838462,
+"gain": 8.0,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D06_a0_uniform_sharp",
+"level": 0.07,
+"current": {
+"BG": 2.861538,
+"BGL": 0.497436,
+"B": true,
+"G": false
+},
+"normalised": {
+"BG": 0.117949,
+"BGL": 0.371795,
+"gain": 8.0,
+"B": false,
+"G": false
+},
+"norm+noise gate": {
+"BG": 2.458974,
+"BGL": 0.769231,
+"gain": 8.0,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D06_a20_shadow_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.779487,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.84359,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 1.0,
+"BGL": 0.738462,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D06_a20_shadow_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 1.953846,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.858974,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.369231,
+"BGL": 3.653846,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D06_a20_uniform_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.530769,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.633333,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.989744,
+"BGL": 0.517949,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D06_a20_uniform_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.189744,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.105128,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.164103,
+"BGL": 0.384615,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D06_a40_shadow_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.915385,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.769231,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 1.0,
+"BGL": 0.784615,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D06_a40_shadow_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.787179,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 0.894872,
+"BGL": 0.853846,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.794872,
+"BGL": 1.666667,
+"gain": 8.0,
+"B": true,
+"G": false
+}
+},
+{
+"photo": "D06_a40_uniform_blur",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.638462,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.653846,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 1.0,
+"BGL": 0.648718,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+},
+{
+"photo": "D06_a40_uniform_sharp",
+"level": 0.07,
+"current": {
+"BG": 1.0,
+"BGL": 0.702564,
+"B": true,
+"G": true
+},
+"normalised": {
+"BG": 1.0,
+"BGL": 0.141026,
+"gain": 8.0,
+"B": false,
+"G": true
+},
+"norm+noise gate": {
+"BG": 0.461538,
+"BGL": 0.74359,
+"gain": 8.0,
+"B": true,
+"G": true
+}
+}
+]

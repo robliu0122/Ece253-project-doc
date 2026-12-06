@@ -60,6 +60,18 @@ Figures: `guide/figures/g_*.png`. Narrated explainer videos: `guide/videos/`.
 - B v2 (blur strength per strip) was tried on dev, no real gain, **not adopted** (`results/deblur_v2/`).
 - Scripts: `experiments/eval_geometry.py`, `experiments/public_smartdoc_geometry.py`, `experiments/eval_deblur_v2.py`.
 
+**Dark photos** (Dec 6, exploratory, frozen in `configs/brightness_frozen.yaml`): photos darkened to ×0.3 broke
+the pipeline. G fills the warped border with white, so OCR read the dark page as ink, and B's sharpness gate scales
+with brightness². Two relative fixes:
+- `modules/brightness.py`, the new first step (brightness → B → G → L): clip to [0, 1], then brighten only if the
+  brightest paper (99.5th percentile) is below 0.80. None of our 144 photos is that dark, so none is changed.
+- Noise-aware B gate (`gate.noise_aware` in `configs/deblur_frozen.yaml`): subtracts only the camera noise above our
+  photos' normal level, so a brightened noisy photo isn't mistaken for a sharp one. Changes 0 of 144 decisions.
+
+Test B+G+L 16 pt stays **20.3%**. Dev at ×0.3: G alone 100% → 14.9%, B+G+L 16 pt 50.3% → 24.1%
+(`results/geometry_lines/sizes_pipeline_dev.json`, `experiments/eval_sizes_pipeline.py`).
+Limits: ×0.07 is not recoverable; B runs on every enlarged (2–4×) crop and hurts there; L's 85 px window is fixed.
+
 ## Public data check (SmartDoc)
 
 The course also requires an existing dataset, so we test on **SmartDoc 2015** (ICDAR, phone video

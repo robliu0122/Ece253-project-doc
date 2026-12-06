@@ -64,3 +64,4 @@ gate:
   sharp_skip_rate_dev: 1.0
   defocus_trigger_rate_dev: 1.0
   source: results/gate/gate_threshold.yaml
+  noise_aware: true   # Dec 6 (exploratory, after test): see configs/brightness_frozen.yaml; changes 0 of 144 real-photo decisions

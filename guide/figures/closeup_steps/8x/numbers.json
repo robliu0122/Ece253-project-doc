@@ -1,0 +1,64 @@
+{
+ "zoom": 8,
+ "pipeline_failed": false,
+ "pipeline_path": "closeup",
+ "ink_test_125": [
+  {
+   "pixel": [
+    471,
+    446
+   ],
+   "value": 155,
+   "mean": 190.2,
+   "std": 34.6,
+   "threshold": 162.5,
+   "ink": true
+  },
+  {
+   "pixel": [
+    467,
+    406
+   ],
+   "value": 205,
+   "mean": 190.8,
+   "std": 35.3,
+   "threshold": 163.2,
+   "ink": false
+  }
+ ],
+ "blobs": {
+  "kept": 19,
+  "dropped_big": 1,
+  "min_h": 15.0,
+  "max_h": 250.0,
+  "median_h": 83.0
+ },
+ "working_copy": {
+  "scale": 0.1446,
+  "size": [
+   208,
+   289
+  ],
+  "letter_px": 24.0,
+  "window": 73
+ },
+ "rotation": {
+  "best": 16.5,
+  "coarse_best": 17.0,
+  "trials": 112
+ },
+ "slant": {
+  "best": 0.3,
+  "stroke_min_px": 17
+ },
+ "width": {
+  "letter_aspect": null,
+  "stretch": 1.0
+ },
+ "self_check": {
+  "remeasured": 0.3,
+  "passed": true,
+  "closeup_failed": false
+ },
+ "same_as_pipeline_output": true
+}

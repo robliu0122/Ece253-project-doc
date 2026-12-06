@@ -161,18 +161,41 @@ def sharpness_score(image: np.ndarray, crop_fraction: float = DEFAULT_GATE_CROP_
     return float(np.var(lap, dtype=np.float64))
 
 
+# Noise-aware gate (frozen Dec 6, exploratory: added after the first test run). A brightened dark photo carries
+# amplified camera noise, which the Laplacian variance reads as sharpness. We estimate the noise (Immerkaer 1996)
+# on the same crop and remove only the part ABOVE our photos' normal noise (median of all 144 photos, 0.8135
+# grey levels); a 4-neighbour Laplacian of white noise of std s has variance 20 s^2. Changes 0 of 144 real-photo
+# decisions. See configs/brightness_frozen.yaml.
+GATE_REF_NOISE = 0.8135 / 255
+_NOISE_KERNEL = np.array([[1, -2, 1], [-2, 4, -2], [1, -2, 1]], np.float64)
+
+
+def noise_sigma(image: np.ndarray, crop_fraction: float = DEFAULT_GATE_CROP_FRACTION) -> float:
+    """Immerkaer fast noise std estimate on the central crop (same crop as the gate)."""
+    from scipy.signal import convolve2d
+    h, w = image.shape
+    ch, cw = max(3, round(h * crop_fraction)), max(3, round(w * crop_fraction))
+    c = image[(h - ch) // 2:(h - ch) // 2 + ch, (w - cw) // 2:(w - cw) // 2 + cw].astype(np.float64)
+    return float(np.sqrt(np.pi / 2) / (6 * (ch - 2) * (cw - 2)) * np.abs(convolve2d(c, _NOISE_KERNEL, mode="valid")).sum())
+
+
 def evaluate_gate(
     image: np.ndarray,
     threshold: float = DEFAULT_GATE_THRESHOLD,
     crop_fraction: float = DEFAULT_GATE_CROP_FRACTION,
+    noise_aware: bool = False,
 ) -> tuple[bool, float]:
     """Evaluate sharpness gate and return (should_deblur, score).
 
     If score > threshold, the image is considered sharp and B should be skipped
     (should_deblur = False). Logs both the score and decision.
+    noise_aware: subtract the excess-noise part of the score (see above).
     """
     thresh = _positive_float(threshold, "gate_threshold")
     score = sharpness_score(image, crop_fraction=crop_fraction)
+    if noise_aware:
+        n = noise_sigma(image, crop_fraction)
+        score -= 20.0 * max(0.0, n * n - GATE_REF_NOISE ** 2)
     should_deblur = score <= thresh
     decision = "deblur" if should_deblur else "skip"
     logger.info(
@@ -189,11 +212,12 @@ def gate(
     img: np.ndarray,
     threshold: float = DEFAULT_GATE_THRESHOLD,
     crop_fraction: float = DEFAULT_GATE_CROP_FRACTION,
+    noise_aware: bool = False,
 ) -> bool:
     """Return True if deblurring should run (defocused: score <= threshold),
     or False if the image is sharp (score > threshold) and B should be skipped.
     """
-    should_deblur, _ = evaluate_gate(img, threshold=threshold, crop_fraction=crop_fraction)
+    should_deblur, _ = evaluate_gate(img, threshold=threshold, crop_fraction=crop_fraction, noise_aware=noise_aware)
     return should_deblur
 
 
@@ -252,10 +276,12 @@ def apply(image: np.ndarray, params: dict | None = None) -> tuple[np.ndarray, di
         gate_threshold = options.pop("gate_threshold", None)
         has_crop = "gate_crop_fraction" in options
         gate_crop_fraction = options.pop("gate_crop_fraction", DEFAULT_GATE_CROP_FRACTION)
+        gate_noise_aware = bool(options.pop("gate_noise_aware", False))
         if gate_threshold is not None:
             thresh = _positive_float(gate_threshold, "gate_threshold")
             crop = float(gate_crop_fraction)
-            should_deblur, score = evaluate_gate(image, threshold=thresh, crop_fraction=crop)
+            should_deblur, score = evaluate_gate(image, threshold=thresh, crop_fraction=crop, noise_aware=gate_noise_aware)
+            settings["gate_noise_aware"] = gate_noise_aware
             settings["gate_threshold"] = thresh
             settings["gate_crop_fraction"] = crop
             settings["gate_score"] = score

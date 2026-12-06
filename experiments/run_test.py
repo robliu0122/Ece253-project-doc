@@ -49,12 +49,13 @@ from experiments._common import (  # noqa: E402
     ocr_and_cer,
     resolve_photo_path,
 )
-from modules import deblur, geometry, illumination  # noqa: E402
+from modules import brightness, deblur, geometry, illumination  # noqa: E402
 
 
 DEFAULT_DEBLUR_CFG = REPO_ROOT / "configs" / "deblur_frozen.yaml"
 DEFAULT_GEOM_CFG = REPO_ROOT / "configs" / "geometry_frozen.yaml"
 DEFAULT_ILLUM_CFG = REPO_ROOT / "configs" / "illumination_frozen.yaml"
+DEFAULT_BRIGHT_CFG = REPO_ROOT / "configs" / "brightness_frozen.yaml"
 DEFAULT_OUT_DIR = REPO_ROOT / "results" / "test"
 
 
@@ -123,6 +124,7 @@ def build_b_configs(deblur_cfg: dict) -> dict[str, dict]:
         gated = dict(params)
         gated["gate_threshold"] = gate_thresh
         gated["gate_crop_fraction"] = gate_crop
+        gated["gate_noise_aware"] = bool(g.get("noise_aware", False))
         out[f"{name}_gated"] = gated
     return out
 
@@ -230,6 +232,7 @@ def run_test_evaluation(
     geom_cfg: dict,
     illum_cfg: dict,
     out_dir: Path,
+    bright_cfg: dict | None = None,
 ) -> tuple[Path, Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     crops_dir = out_dir / "crops"
@@ -284,6 +287,11 @@ def run_test_evaluation(
                     "notes": "",
                 }
             )
+
+        # Pipeline input step (frozen Dec 6): clip to [0, 1] and brighten dark photos (no-op on all 144 of ours).
+        # The raw baseline above stays the untouched photo.
+        if bright_cfg is not None:
+            img = brightness.apply(img, bright_cfg.get("params"))[0]
 
         # Suite 1: B methods comparison (ungated and gated)
         cached_primary_b_out = None
@@ -481,6 +489,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--deblur-cfg", type=Path, default=DEFAULT_DEBLUR_CFG, help="Path to configs/deblur_frozen.yaml")
     parser.add_argument("--geom-cfg", type=Path, default=DEFAULT_GEOM_CFG, help="Optional configs/geometry_frozen.yaml")
     parser.add_argument("--illum-cfg", type=Path, default=DEFAULT_ILLUM_CFG, help="Optional configs/illumination_frozen.yaml")
+    parser.add_argument("--bright-cfg", type=Path, default=DEFAULT_BRIGHT_CFG, help="configs/brightness_frozen.yaml")
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR, help="Output directory")
     parser.add_argument("--owner", type=str, default=None, help="Optional owner filter (e.g. ian)")
     return parser.parse_args()
@@ -531,6 +540,7 @@ def main() -> None:
     deblur_cfg = load_optional_yaml(args.deblur_cfg)
     geom_cfg = load_optional_yaml(args.geom_cfg)
     illum_cfg = load_optional_yaml(args.illum_cfg)
+    bright_cfg = load_optional_yaml(args.bright_cfg) or None
 
     run_test_evaluation(
         items=items,
@@ -538,6 +548,7 @@ def main() -> None:
         geom_cfg=geom_cfg,
         illum_cfg=illum_cfg,
         out_dir=args.out_dir,
+        bright_cfg=bright_cfg,
     )
 
 

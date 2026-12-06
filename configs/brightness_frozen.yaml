@@ -1,0 +1,33 @@
+frozen_date: '2026-12-06'
+frozen: true
+approved_by: "Ian (2026-12-06, after the dark-photo and 1-4x dev retests)"
+status: exploratory   # added AFTER the first test-set evaluation; report it as exploratory
+stage: "pipeline input, before B (order: brightness -> B -> G -> L -> OCR)"
+module: modules/brightness.py
+params:
+  target_paper: 0.80   # brighten until the brightest paper (99.5th percentile) reaches 0.80
+  percentile: 99.5
+  min_gain: 1.0        # brighten only, never darken
+  max_gain: 8.0
+  # also clips the input to [0, 1]: B refuses values outside and silently returns its input
+b_gate: configs/deblur_frozen.yaml gate.noise_aware = true (modules/deblur.py evaluate_gate)
+why: >
+  Darkened photos (x0.3) broke the pipeline: G and close-up G fill the warped border with white, so OCR read
+  the dark page as ink (G alone 100% error), and B's sharpness gate scales with brightness^2. Brightening fixes
+  the first; once brightened, amplified camera noise fooled the gate into "sharp", so the gate now subtracts the
+  noise above our photos' normal level (0.8135 grey levels, median of all 144 photos).
+effect_on_real_photos: none. All 144 photos have 99.5th percentile >= 0.875 (gain 1.0), and the noise-aware gate
+  changes 0 of 144 decisions; dev B+G+L 16 pt CER 15.1% unchanged.
+dev_retest:   # results/geometry_lines/sizes_pipeline_dev.json; 72 dev photos; visible-text error (16 pt CER)
+  normal_light: {G_alone: "1x 13.0->13.0, 2x 9.9->9.9, 3x 21.9->15.7, 4x 33.1->28.5",
+                 pipeline: "1x 24.6->24.6 (15.1->15.1), 2x 25.7->25.7, 3x 31.4->31.9, 4x 40.2->40.1"}
+  dark_x0.3:    {G_alone: "1x 100->14.9, 2x 100->14.2, 3x 100->27.1, 4x 96.1->43.9",
+                 pipeline: "1x 44.6->36.0 (50.3->24.1), 2x 25.4->30.0, 3x 34.0->36.6, 4x 45.1->46.7"}
+rejected:
+  v1: "90th percentile -> 0.88, could also darken: pushed shadowed paper and B's ringing past white (4-8% pixels
+       clipped), broke G and L on enlarged shadow photos"
+  paper_grey_border_fill: "G option border_fill: paper; not needed once photos are brightened"
+limits:
+  - "x0.07 (paper ~16/255) is not recoverable"
+  - "B runs on every enlarged (2-4x) crop and makes the pipeline worse than G alone (not fixed; B is frozen)"
+  - "L uses a fixed 85 px window, not adapted to text size (Rob)"

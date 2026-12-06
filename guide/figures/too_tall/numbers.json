@@ -1,0 +1,83 @@
+{
+ "1x": [
+  {
+   "copy": [
+    720,
+    1000
+   ],
+   "kept": 703,
+   "too_tall": 11,
+   "share": 0.016,
+   "median": 11.0,
+   "stop": true
+  },
+  {
+   "letter_height": 11.0
+  }
+ ],
+ "3x": [
+  {
+   "copy": [
+    720,
+    1000
+   ],
+   "kept": 184,
+   "too_tall": 50,
+   "share": 0.272,
+   "median": 29.0,
+   "stop": false
+  },
+  {
+   "copy": [
+    360,
+    500
+   ],
+   "kept": 181,
+   "too_tall": 1,
+   "share": 0.006,
+   "median": 16.0,
+   "stop": true
+  },
+  {
+   "letter_height": 32.0
+  }
+ ],
+ "6x": [
+  {
+   "copy": [
+    720,
+    1000
+   ],
+   "kept": 56,
+   "too_tall": 45,
+   "share": 0.804,
+   "median": 4.5,
+   "stop": false
+  },
+  {
+   "copy": [
+    360,
+    500
+   ],
+   "kept": 45,
+   "too_tall": 13,
+   "share": 0.289,
+   "median": 28.0,
+   "stop": false
+  },
+  {
+   "copy": [
+    180,
+    250
+   ],
+   "kept": 38,
+   "too_tall": 1,
+   "share": 0.026,
+   "median": 20.0,
+   "stop": true
+  },
+  {
+   "letter_height": 80.0
+  }
+ ]
+}
