@@ -41,10 +41,19 @@ Test pages, 16 pt error, all 72 photos (frozen B, then G, then Tianyu's Sauvola 
 | All 72 photos | 68.6% | 69.4% | 41.9% | **20.0%** |
 | 40° even light, sharp | 71.6% | 71.6% | **0.3%** | 3.4% |
 
-**Adaptive G** (Dec 5): it measures the median letter height and rescales its working copy so letters are 8 px,
-then warps only the area around the text. It works from about 0.3× to 2× our text size (otherwise the photo
-passes through unchanged). The order stays B → G → L: on dev, G → B was worse (46.4% vs 41.7%).
-How it works, with figures: `guide/figures/g_how_it_works.png`, `g_zoom_pixels.png`, `g_letter_height.png`, `g_adaptive.png`.
+**Adaptive G** (Dec 5, exploratory: changed after the first test runs):
+- measures letter height (re-checking on smaller copies when many blobs are "too tall"), then keeps the
+  1000 px copy and **enlarges the window** to fit the letters (31×31 at our size, ~209×209 at 6×);
+- warps only the area around the text; self-check (lines within 1°) with retries, else the photo is unchanged;
+- **close-up fallback** (`modules/geometry_closeup.py`): when only a small patch of page is visible,
+  rotation and slant are found by profile search (no line meeting point needed).
+
+Range on 12 tilted dev photos (photos straightened): 0.2×–4× 12/12, 6× 12/12, 8× 10/12.
+OCR error on visible text, no G → G: 3× 14.5 → 4.8%, 4× 13.8 → 5.1%, 6× 24.3 → 20.9%, 8× 64.5 → 52.2%.
+Test pages, B+G+L, 16 pt: **20.3%**. The order stays B → G → L (G → B was worse on dev, 46.4% vs 41.7%).
+Tried and not adopted: variance-triggered window (no sweet spot, `results/geometry_lines/tune_variance_trigger.json`),
+distribution-driven window search, ratio-free G from upright strokes, B v2.
+Figures: `guide/figures/g_*.png`. Narrated explainer videos: `guide/videos/`.
 
 - Corners first with text lines as fallback was worse on dev, so corners are kept only as the proposal baseline.
 - SmartDoc: corner G improves page angle 6.1° → 4.5°; text-line G finds too little text there (48/60 frames).

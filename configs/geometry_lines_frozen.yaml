@@ -18,9 +18,24 @@ lines:
   target_letter_aspect: 0.83   # median letter width/height on flat (0°) dev photos
   max_width_stretch: 1.6
   letter_height_px: 8          # font-size adaptation (Dec 5, Ian: 'make it adaptive'); median letter height on flat dev photos
-  max_rescale: 3.0
+  max_rescale: 8.0
+  big_letter_check: true       # many 'too tall' blobs -> measure letter height on smaller copies
+  size_limits: letters         # 'not a letter' limits in letter units (5x / 7.5x letter height)
+  min_work_long_edge: 1000     # big letters: keep the 1000 px copy and enlarge window/smear/limits instead of shrinking
+  closeup_fallback: true       # close-ups: rotation + slant by profile search (modules/geometry_closeup.py)
+  parallel_fallback: true      # close-ups: lines agree on a direction but not a meeting point -> level them
+  parallel_min_lines: 3
+  too_tall_min: 10
   warp_region: text            # warp only the box around the text (+15%), wherever the page sits
   text_margin: 0.15
+  self_check: true             # re-detect lines on G's output; reject unless median tilt <= 1.0 deg
+  check_max_tilt_deg: 1.0
+  retry:                       # if the first try fails or fails the check
+    - {work_scale_mult: 0.5}
+    - {work_scale_mult: 2.0}
+    - {min_lines: 5}
+    - {min_lines: 5, work_scale_mult: 0.5}
+    - {min_lines: 4}
   output_long_edge: 2000
 dev_selection:   # 16 pt CER after B, all 72 dev photos (B alone 63.8)
   skip_if_straight_deg: {0: 42.9, 1.5: 41.9, 3: 41.7}
@@ -36,4 +51,19 @@ text_box_warp:   # added Dec 5 with a sign fix (vanishing point inside the frame
   adaptive: 41.5
   adaptive + text box: 39.4     # <- chosen
   tilted pages shrunk to 30%: {fixed: 1/12, adaptive: 6/12, adaptive + text box: 12/12}
+self_check_and_retry:   # added Dec 5; dev 16 pt identical (39.4 -> 39.4)
+  size_sweep_12_tilted_dev: {3x: {before: "4 straightened, 2 of them not flat", after: "3 straightened, all flat"}, 4x: {before: "2, both not flat", after: "0 (unchanged, safe)"}, 0.15x: {before: 0, after: 2}}
+scale_free:   # added Dec 5 (Ian: fit the window to the font when nothing is found); EXPLORATORY (after test runs)
+  dev_16pt_all72: {before: 39.4, after: 38.8}
+  size_sweep_12_tilted_dev: {before: "0.2x-2x", after: "0.2x-4x (3x 12/12, 4x 11/12, 6x 3/12)"}
+  big_text_ocr_visible_error: {3x: "14.5 -> 5.2", 4x: "13.8 -> 6.0", 6x: "24.3 -> 22.6"}
+bigger_window_close_ups:   # added Dec 5 (Ian: enlarge the window when big text fails); EXPLORATORY
+  fixes: ["letter-height re-measure kept a shrinking too-tall limit (6x measured 32 px, true ~60)", "tiny pages: page edges triggered the re-measure (needs >= 10 too-tall blobs)"]
+  size_sweep_12_tilted_dev: "0.15x 5, 0.2x-3x 12, 4x 11, 6x 7, 8x 3 (was 6x 3, 8x 0)"
+  big_text_ocr_visible_error: {3x: "14.5 -> 4.8", 4x: "13.8 -> 6.0", 6x: "24.3 -> 21.4", 8x: "64.5 -> 67.8"}
+  dev_16pt_all72: 38.8
+closeup_fallback:   # added Dec 5 (Ian: start fresh on 6x/8x); EXPLORATORY
+  straightened_12_tilted_dev: {6x: "6 -> 12", 8x: "1 -> 10", 4x: "11 -> 12"}
+  visible_ocr_error: {4x: "6.0 -> 5.1", 6x: "21.4 -> 20.9 (no G 24.3)", 8x: "67.8 -> 52.2 (no G 64.5)"}
+  dev_16pt_all72: "38.8 -> 38.8 (never triggers on our photos)"
 baseline_for_report: method "corners" = proposal G1 + closing (Tianyu), modules/geometry_corners.py

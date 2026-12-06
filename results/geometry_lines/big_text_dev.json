@@ -1,0 +1,650 @@
+[
+{
+"photo": "D01_a20_uniform_sharp",
+"zoom": 1.0,
+"no G": 0.1374949944939433,
+"bigger window+parallel": 0.005825242718446644,
+"bigger window+parallel_ok": true,
+"with close-up": 0.005825242718446644,
+"with close-up_ok": true
+},
+{
+"photo": "D01_a40_uniform_sharp",
+"zoom": 1.0,
+"no G": 0.34082397003745324,
+"bigger window+parallel": 0.05431164901664143,
+"bigger window+parallel_ok": true,
+"with close-up": 0.05431164901664143,
+"with close-up_ok": true
+},
+{
+"photo": "D02_a20_uniform_sharp",
+"zoom": 1.0,
+"no G": 0.16044531761624103,
+"bigger window+parallel": 0.00651351952467194,
+"bigger window+parallel_ok": true,
+"with close-up": 0.00651351952467194,
+"with close-up_ok": true
+},
+{
+"photo": "D02_a40_uniform_sharp",
+"zoom": 1.0,
+"no G": 0.3059744734163339,
+"bigger window+parallel": 0.020715978699171966,
+"bigger window+parallel_ok": true,
+"with close-up": 0.020715978699171966,
+"with close-up_ok": true
+},
+{
+"photo": "D09_a20_uniform_sharp",
+"zoom": 1.0,
+"no G": 0.14901856763925736,
+"bigger window+parallel": 0.012032932235592098,
+"bigger window+parallel_ok": true,
+"with close-up": 0.012032932235592098,
+"with close-up_ok": true
+},
+{
+"photo": "D09_a40_uniform_sharp",
+"zoom": 1.0,
+"no G": 0.3018080667593881,
+"bigger window+parallel": 0.03130587432138099,
+"bigger window+parallel_ok": true,
+"with close-up": 0.03130587432138099,
+"with close-up_ok": true
+},
+{
+"photo": "D10_a20_uniform_sharp",
+"zoom": 1.0,
+"no G": 0.16986701466567244,
+"bigger window+parallel": 0.006635700066357053,
+"bigger window+parallel_ok": true,
+"with close-up": 0.006635700066357053,
+"with close-up_ok": true
+},
+{
+"photo": "D10_a40_uniform_sharp",
+"zoom": 1.0,
+"no G": 0.2787164083629643,
+"bigger window+parallel": 0.023820470717022424,
+"bigger window+parallel_ok": true,
+"with close-up": 0.023820470717022424,
+"with close-up_ok": true
+},
+{
+"photo": "D05_a20_uniform_sharp",
+"zoom": 1.0,
+"no G": 0.1760378634212305,
+"bigger window+parallel": 0.009339975093399788,
+"bigger window+parallel_ok": true,
+"with close-up": 0.009339975093399788,
+"with close-up_ok": true
+},
+{
+"photo": "D05_a40_uniform_sharp",
+"zoom": 1.0,
+"no G": 0.31770833333333337,
+"bigger window+parallel": 0.0199764982373678,
+"bigger window+parallel_ok": true,
+"with close-up": 0.0199764982373678,
+"with close-up_ok": true
+},
+{
+"photo": "D06_a20_uniform_sharp",
+"zoom": 1.0,
+"no G": 0.1295723853683669,
+"bigger window+parallel": 0.02800294767870304,
+"bigger window+parallel_ok": true,
+"with close-up": 0.02800294767870304,
+"with close-up_ok": true
+},
+{
+"photo": "D06_a40_uniform_sharp",
+"zoom": 1.0,
+"no G": 0.2780968006562756,
+"bigger window+parallel": 0.02017677914997318,
+"bigger window+parallel_ok": true,
+"with close-up": 0.02017677914997318,
+"with close-up_ok": true
+},
+{
+"photo": "D01_a20_uniform_sharp",
+"zoom": 2.0,
+"no G": 0.026275115919629055,
+"bigger window+parallel": 0.006006006006005982,
+"bigger window+parallel_ok": true,
+"with close-up": 0.006006006006005982,
+"with close-up_ok": true
+},
+{
+"photo": "D01_a40_uniform_sharp",
+"zoom": 2.0,
+"no G": 0.2649456521739131,
+"bigger window+parallel": 0.01564380264741272,
+"bigger window+parallel_ok": true,
+"with close-up": 0.01564380264741272,
+"with close-up_ok": true
+},
+{
+"photo": "D02_a20_uniform_sharp",
+"zoom": 2.0,
+"no G": 0.017985611510791366,
+"bigger window+parallel": 0.005494505494505475,
+"bigger window+parallel_ok": true,
+"with close-up": 0.005494505494505475,
+"with close-up_ok": true
+},
+{
+"photo": "D02_a40_uniform_sharp",
+"zoom": 2.0,
+"no G": 0.18577075098814233,
+"bigger window+parallel": 0.0024721878862793423,
+"bigger window+parallel_ok": true,
+"with close-up": 0.0024721878862793423,
+"with close-up_ok": true
+},
+{
+"photo": "D09_a20_uniform_sharp",
+"zoom": 2.0,
+"no G": 0.057665260196905765,
+"bigger window+parallel": 0.04832866479925302,
+"bigger window+parallel_ok": true,
+"with close-up": 0.04832866479925302,
+"with close-up_ok": true
+},
+{
+"photo": "D09_a40_uniform_sharp",
+"zoom": 2.0,
+"no G": 0.21443167305236266,
+"bigger window+parallel": 0.01534526854219953,
+"bigger window+parallel_ok": true,
+"with close-up": 0.01534526854219953,
+"with close-up_ok": true
+},
+{
+"photo": "D10_a20_uniform_sharp",
+"zoom": 2.0,
+"no G": 0.05603473566860295,
+"bigger window+parallel": 0.045248677248677205,
+"bigger window+parallel_ok": true,
+"with close-up": 0.045248677248677205,
+"with close-up_ok": true
+},
+{
+"photo": "D10_a40_uniform_sharp",
+"zoom": 2.0,
+"no G": 0.2256637168141593,
+"bigger window+parallel": 0.07187894073139978,
+"bigger window+parallel_ok": true,
+"with close-up": 0.07187894073139978,
+"with close-up_ok": true
+},
+{
+"photo": "D05_a20_uniform_sharp",
+"zoom": 2.0,
+"no G": 0.017621145374449365,
+"bigger window+parallel": 0.00793281893960518,
+"bigger window+parallel_ok": true,
+"with close-up": 0.00793281893960518,
+"with close-up_ok": true
+},
+{
+"photo": "D05_a40_uniform_sharp",
+"zoom": 2.0,
+"no G": 0.19372900335946253,
+"bigger window+parallel": 0.011049723756906049,
+"bigger window+parallel_ok": true,
+"with close-up": 0.011049723756906049,
+"with close-up_ok": true
+},
+{
+"photo": "D06_a20_uniform_sharp",
+"zoom": 2.0,
+"no G": 0.020376175548589393,
+"bigger window+parallel": 0.010954616588419452,
+"bigger window+parallel_ok": true,
+"with close-up": 0.010954616588419452,
+"with close-up_ok": true
+},
+{
+"photo": "D06_a40_uniform_sharp",
+"zoom": 2.0,
+"no G": 0.21413173652694606,
+"bigger window+parallel": 0.053217821782178265,
+"bigger window+parallel_ok": true,
+"with close-up": 0.053217821782178265,
+"with close-up_ok": true
+},
+{
+"photo": "D01_a20_uniform_sharp",
+"zoom": 3.0,
+"no G": 0.10588235294117643,
+"bigger window+parallel": 0.04366812227074235,
+"bigger window+parallel_ok": true,
+"with close-up": 0.04366812227074235,
+"with close-up_ok": true
+},
+{
+"photo": "D01_a40_uniform_sharp",
+"zoom": 3.0,
+"no G": 0.2730923694779116,
+"bigger window+parallel": 0.014880952380952328,
+"bigger window+parallel_ok": true,
+"with close-up": 0.014880952380952328,
+"with close-up_ok": true
+},
+{
+"photo": "D02_a20_uniform_sharp",
+"zoom": 3.0,
+"no G": 0.13551401869158874,
+"bigger window+parallel": 0.09090909090909094,
+"bigger window+parallel_ok": true,
+"with close-up": 0.09090909090909094,
+"with close-up_ok": true
+},
+{
+"photo": "D02_a40_uniform_sharp",
+"zoom": 3.0,
+"no G": 0.15413533834586468,
+"bigger window+parallel": 0.021276595744680882,
+"bigger window+parallel_ok": true,
+"with close-up": 0.021276595744680882,
+"with close-up_ok": true
+},
+{
+"photo": "D09_a20_uniform_sharp",
+"zoom": 3.0,
+"no G": 0.007843137254901933,
+"bigger window+parallel": 0.0117647058823529,
+"bigger window+parallel_ok": true,
+"with close-up": 0.0117647058823529,
+"with close-up_ok": true
+},
+{
+"photo": "D09_a40_uniform_sharp",
+"zoom": 3.0,
+"no G": 0.1877394636015326,
+"bigger window+parallel": 0.07738095238095233,
+"bigger window+parallel_ok": true,
+"with close-up": 0.07738095238095233,
+"with close-up_ok": true
+},
+{
+"photo": "D10_a20_uniform_sharp",
+"zoom": 3.0,
+"no G": 0.015789473684210575,
+"bigger window+parallel": 0.010582010582010581,
+"bigger window+parallel_ok": true,
+"with close-up": 0.010582010582010581,
+"with close-up_ok": true
+},
+{
+"photo": "D10_a40_uniform_sharp",
+"zoom": 3.0,
+"no G": 0.16078066914498146,
+"bigger window+parallel": 0.02564102564102566,
+"bigger window+parallel_ok": true,
+"with close-up": 0.02564102564102566,
+"with close-up_ok": true
+},
+{
+"photo": "D05_a20_uniform_sharp",
+"zoom": 3.0,
+"no G": 0.07169811320754715,
+"bigger window+parallel": 0.09712230215827333,
+"bigger window+parallel_ok": true,
+"with close-up": 0.09712230215827333,
+"with close-up_ok": true
+},
+{
+"photo": "D05_a40_uniform_sharp",
+"zoom": 3.0,
+"no G": 0.2532981530343008,
+"bigger window+parallel": 0.016867469879518038,
+"bigger window+parallel_ok": true,
+"with close-up": 0.016867469879518038,
+"with close-up_ok": true
+},
+{
+"photo": "D06_a20_uniform_sharp",
+"zoom": 3.0,
+"no G": 0.14163090128755362,
+"bigger window+parallel": 0.09012875536480691,
+"bigger window+parallel_ok": true,
+"with close-up": 0.09012875536480691,
+"with close-up_ok": true
+},
+{
+"photo": "D06_a40_uniform_sharp",
+"zoom": 3.0,
+"no G": 0.2341137123745819,
+"bigger window+parallel": 0.07407407407407407,
+"bigger window+parallel_ok": true,
+"with close-up": 0.07407407407407407,
+"with close-up_ok": true
+},
+{
+"photo": "D01_a20_uniform_sharp",
+"zoom": 4.0,
+"no G": 0.03125,
+"bigger window+parallel": 0.03100775193798455,
+"bigger window+parallel_ok": true,
+"with close-up": 0.03100775193798455,
+"with close-up_ok": true
+},
+{
+"photo": "D01_a40_uniform_sharp",
+"zoom": 4.0,
+"no G": 0.2962962962962963,
+"bigger window+parallel": 0.08743169398907102,
+"bigger window+parallel_ok": true,
+"with close-up": 0.08743169398907102,
+"with close-up_ok": true
+},
+{
+"photo": "D02_a20_uniform_sharp",
+"zoom": 4.0,
+"no G": 0.04672897196261683,
+"bigger window+parallel": 0.028301886792452824,
+"bigger window+parallel_ok": true,
+"with close-up": 0.028301886792452824,
+"with close-up_ok": true
+},
+{
+"photo": "D02_a40_uniform_sharp",
+"zoom": 4.0,
+"no G": 0.17123287671232879,
+"bigger window+parallel": 0.041884816753926746,
+"bigger window+parallel_ok": true,
+"with close-up": 0.041884816753926746,
+"with close-up_ok": true
+},
+{
+"photo": "D09_a20_uniform_sharp",
+"zoom": 4.0,
+"no G": 0.016393442622950838,
+"bigger window+parallel": 0.024390243902439046,
+"bigger window+parallel_ok": true,
+"with close-up": 0.024390243902439046,
+"with close-up_ok": true
+},
+{
+"photo": "D09_a40_uniform_sharp",
+"zoom": 4.0,
+"no G": 0.29032258064516125,
+"bigger window+parallel": 0.29032258064516125,
+"bigger window+parallel_ok": false,
+"with close-up": 0.17910447761194026,
+"with close-up_ok": true
+},
+{
+"photo": "D10_a20_uniform_sharp",
+"zoom": 4.0,
+"no G": 0.01538461538461533,
+"bigger window+parallel": 0.01538461538461533,
+"bigger window+parallel_ok": true,
+"with close-up": 0.01538461538461533,
+"with close-up_ok": true
+},
+{
+"photo": "D10_a40_uniform_sharp",
+"zoom": 4.0,
+"no G": 0.16129032258064513,
+"bigger window+parallel": 0.051948051948051965,
+"bigger window+parallel_ok": true,
+"with close-up": 0.051948051948051965,
+"with close-up_ok": true
+},
+{
+"photo": "D05_a20_uniform_sharp",
+"zoom": 4.0,
+"no G": 0.04166666666666663,
+"bigger window+parallel": 0.02083333333333337,
+"bigger window+parallel_ok": true,
+"with close-up": 0.02083333333333337,
+"with close-up_ok": true
+},
+{
+"photo": "D05_a40_uniform_sharp",
+"zoom": 4.0,
+"no G": 0.27179487179487183,
+"bigger window+parallel": 0.08333333333333337,
+"bigger window+parallel_ok": true,
+"with close-up": 0.08333333333333337,
+"with close-up_ok": true
+},
+{
+"photo": "D06_a20_uniform_sharp",
+"zoom": 4.0,
+"no G": 0.12676056338028174,
+"bigger window+parallel": 0.0423728813559322,
+"bigger window+parallel_ok": true,
+"with close-up": 0.0423728813559322,
+"with close-up_ok": true
+},
+{
+"photo": "D06_a40_uniform_sharp",
+"zoom": 4.0,
+"no G": 0.1823899371069182,
+"bigger window+parallel": 0.00588235294117645,
+"bigger window+parallel_ok": true,
+"with close-up": 0.00588235294117645,
+"with close-up_ok": true
+},
+{
+"photo": "D01_a20_uniform_sharp",
+"zoom": 6.0,
+"no G": 0.04347826086956519,
+"bigger window+parallel": 0.0,
+"bigger window+parallel_ok": true,
+"with close-up": 0.0,
+"with close-up_ok": true
+},
+{
+"photo": "D01_a40_uniform_sharp",
+"zoom": 6.0,
+"no G": 0.3666666666666667,
+"bigger window+parallel": 0.0,
+"bigger window+parallel_ok": true,
+"with close-up": 0.0,
+"with close-up_ok": true
+},
+{
+"photo": "D02_a20_uniform_sharp",
+"zoom": 6.0,
+"no G": 0.05405405405405406,
+"bigger window+parallel": 0.02631578947368418,
+"bigger window+parallel_ok": true,
+"with close-up": 0.02631578947368418,
+"with close-up_ok": true
+},
+{
+"photo": "D02_a40_uniform_sharp",
+"zoom": 6.0,
+"no G": 0.14864864864864868,
+"bigger window+parallel": 0.14864864864864868,
+"bigger window+parallel_ok": false,
+"with close-up": 0.14457831325301207,
+"with close-up_ok": true
+},
+{
+"photo": "D09_a20_uniform_sharp",
+"zoom": 6.0,
+"no G": 0.22807017543859653,
+"bigger window+parallel": 0.2222222222222222,
+"bigger window+parallel_ok": true,
+"with close-up": 0.2222222222222222,
+"with close-up_ok": true
+},
+{
+"photo": "D09_a40_uniform_sharp",
+"zoom": 6.0,
+"no G": 1.0,
+"bigger window+parallel": 1.0,
+"bigger window+parallel_ok": false,
+"with close-up": 1.0,
+"with close-up_ok": true
+},
+{
+"photo": "D10_a20_uniform_sharp",
+"zoom": 6.0,
+"no G": 0.06976744186046513,
+"bigger window+parallel": 0.023255813953488413,
+"bigger window+parallel_ok": true,
+"with close-up": 0.023255813953488413,
+"with close-up_ok": true
+},
+{
+"photo": "D10_a40_uniform_sharp",
+"zoom": 6.0,
+"no G": 0.10869565217391308,
+"bigger window+parallel": 0.10869565217391308,
+"bigger window+parallel_ok": false,
+"with close-up": 0.14035087719298245,
+"with close-up_ok": true
+},
+{
+"photo": "D05_a20_uniform_sharp",
+"zoom": 6.0,
+"no G": 0.05660377358490565,
+"bigger window+parallel": 0.19999999999999996,
+"bigger window+parallel_ok": true,
+"with close-up": 0.19999999999999996,
+"with close-up_ok": true
+},
+{
+"photo": "D05_a40_uniform_sharp",
+"zoom": 6.0,
+"no G": 0.3076923076923077,
+"bigger window+parallel": 0.3076923076923077,
+"bigger window+parallel_ok": false,
+"with close-up": 0.25274725274725274,
+"with close-up_ok": true
+},
+{
+"photo": "D06_a20_uniform_sharp",
+"zoom": 6.0,
+"no G": 0.24,
+"bigger window+parallel": 0.24,
+"bigger window+parallel_ok": false,
+"with close-up": 0.24,
+"with close-up_ok": true
+},
+{
+"photo": "D06_a40_uniform_sharp",
+"zoom": 6.0,
+"no G": 0.2931034482758621,
+"bigger window+parallel": 0.2931034482758621,
+"bigger window+parallel_ok": false,
+"with close-up": 0.2542372881355932,
+"with close-up_ok": true
+},
+{
+"photo": "D01_a20_uniform_sharp",
+"zoom": 8.0,
+"no G": 0.6666666666666666,
+"bigger window+parallel": 0.6666666666666666,
+"bigger window+parallel_ok": false,
+"with close-up": 1.0,
+"with close-up_ok": true
+},
+{
+"photo": "D01_a40_uniform_sharp",
+"zoom": 8.0,
+"no G": 0.5,
+"bigger window+parallel": 0.5,
+"bigger window+parallel_ok": false,
+"with close-up": 0.5,
+"with close-up_ok": false
+},
+{
+"photo": "D02_a20_uniform_sharp",
+"zoom": 8.0,
+"no G": 0.125,
+"bigger window+parallel": 0.125,
+"bigger window+parallel_ok": false,
+"with close-up": 0.125,
+"with close-up_ok": true
+},
+{
+"photo": "D02_a40_uniform_sharp",
+"zoom": 8.0,
+"no G": 0.21052631578947367,
+"bigger window+parallel": 0.21052631578947367,
+"bigger window+parallel_ok": false,
+"with close-up": 0.47619047619047616,
+"with close-up_ok": true
+},
+{
+"photo": "D09_a20_uniform_sharp",
+"zoom": 8.0,
+"no G": 0.6,
+"bigger window+parallel": 1.0,
+"bigger window+parallel_ok": true,
+"with close-up": 1.0,
+"with close-up_ok": true
+},
+{
+"photo": "D09_a40_uniform_sharp",
+"zoom": 8.0,
+"no G": 1.0,
+"bigger window+parallel": 1.0,
+"bigger window+parallel_ok": false,
+"with close-up": 1.0,
+"with close-up_ok": false
+},
+{
+"photo": "D10_a20_uniform_sharp",
+"zoom": 8.0,
+"no G": 1.0,
+"bigger window+parallel": 1.0,
+"bigger window+parallel_ok": false,
+"with close-up": 0.2222222222222221,
+"with close-up_ok": true
+},
+{
+"photo": "D10_a40_uniform_sharp",
+"zoom": 8.0,
+"no G": 1.0,
+"bigger window+parallel": 1.0,
+"bigger window+parallel_ok": false,
+"with close-up": 0.125,
+"with close-up_ok": true
+},
+{
+"photo": "D05_a20_uniform_sharp",
+"zoom": 8.0,
+"no G": 1.0,
+"bigger window+parallel": 1.0,
+"bigger window+parallel_ok": false,
+"with close-up": 0.1428571428571429,
+"with close-up_ok": true
+},
+{
+"photo": "D05_a40_uniform_sharp",
+"zoom": 8.0,
+"no G": 0.34285714285714286,
+"bigger window+parallel": 0.34285714285714286,
+"bigger window+parallel_ok": false,
+"with close-up": 0.23076923076923073,
+"with close-up_ok": true
+},
+{
+"photo": "D06_a20_uniform_sharp",
+"zoom": 8.0,
+"no G": 1.0,
+"bigger window+parallel": 1.0,
+"bigger window+parallel_ok": false,
+"with close-up": 1.0,
+"with close-up_ok": true
+},
+{
+"photo": "D06_a40_uniform_sharp",
+"zoom": 8.0,
+"no G": 0.2941176470588235,
+"bigger window+parallel": 0.2941176470588235,
+"bigger window+parallel_ok": false,
+"with close-up": 0.44582043343653244,
+"with close-up_ok": true
+}
+]

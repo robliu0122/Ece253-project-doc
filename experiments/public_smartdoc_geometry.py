@@ -13,12 +13,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
 import numpy as np, yaml
 from experiments._common import load_gray_float32
-from modules import geometry
+from modules import geometry, geometry_ratiofree
 
 A4 = 210 / 297
 cfg = yaml.safe_load(open(ROOT / "configs/geometry_lines_frozen.yaml"))
 METHODS = {"corners (proposal G1+closing)": {"method": "corners"},
            "lines (pipeline G)": {"method": "lines", "lines": cfg["lines"]}}
+if "--ratiofree" in sys.argv:
+    METHODS["ratio-free (strokes + focal)"] = {"method": "ratiofree", "lines": {}}
 if "--extra" in sys.argv:  # e.g. --extra '{"letter_height_px": 8}' adds a variant of the lines G
     extra = json.loads(sys.argv[sys.argv.index("--extra") + 1])
     METHODS["lines + " + ",".join(extra)] = {"method": "lines", "lines": {**cfg["lines"], **extra}}
@@ -43,7 +45,7 @@ for r in csv.DictReader(open(ROOT / "data/public_smartdoc/selection.csv")):
     out = {"frame": r["frame_id"]}
     out["no G"] = quad_scores(gt) + (True,)
     for name, gp in METHODS.items():
-        _, u, fail = geometry.apply(img, gp)
+        _, u, fail = geometry_ratiofree.apply(img, gp["lines"]) if gp.get("method") == "ratiofree" else geometry.apply(img, gp)
         H = np.array(u["homography"]) if (u.get("homography") and not fail) else np.eye(3)
         q = (H @ np.c_[gt, np.ones(4)].T); q = (q[:2] / q[2]).T
         out[name] = quad_scores(q) + (bool(fail or u.get("skipped")),)

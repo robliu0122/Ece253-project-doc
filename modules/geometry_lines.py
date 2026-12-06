@@ -41,6 +41,25 @@ DEFAULTS = {
     "max_rescale": 3.0,
     "warp_region": "frame",      # "frame": warp the whole photo; "text": only the box around the text
     "text_margin": 0.15,         # extra box margin, as a fraction of the text box size
+    "letter_max_h_frac": 0.04,   # blobs taller than this fraction of the copy are "not letters"
+    "letter_max_w_frac": 0.06,   # ... wider than this fraction are "not letters"
+    "closeup_fallback": False,   # last resort for close-ups: rotation + slant by profile search (geometry_closeup)
+    "closeup_min_letter_h": 20.0,  # only re-check "already straight" photos when letters look big (1000 px copy)
+    "fixed_window": None,        # test mode: force one Sauvola window (31, 63, 127 ...) with matching smear/limits
+    "variance_trigger": None,    # e.g. 0.6: double the window while blob-height std/mean is above this
+    "window_search": False,      # unknown text size: pick the Sauvola window by the blob-height distribution
+    "search_windows": [31, 63, 125, 249],
+    "parallel_fallback": False,  # close-ups: if lines agree on a direction but not a meeting point, level them
+    "parallel_min_lines": 3,
+    "min_work_long_edge": None,  # big letters: keep the copy >= this many px and enlarge the window instead
+    "size_limits": "copy",       # "letters": "not a letter" limits = 5x / 7.5x letter height (scale-free)
+    "min_margin_lines": 4,       # text lines whose left ends must line up to give the margin
+    "big_letter_check": False,   # re-measure letter height on smaller copies when many blobs are "too tall"
+    "too_tall_ratio": 0.15,      # ... i.e. when too-tall blobs > 15% of the letter-sized ones
+    "too_tall_min": 10,          # ... and there are at least this many (a few page edges don't count)
+    "self_check": False,         # re-detect lines on the output; reject if they are not flat
+    "check_max_tilt_deg": 1.0,   # median |line angle| allowed after G (median ignores stray background lines)
+    "retry": [],                 # extra attempts if the first fails, e.g. [{"work_scale_mult": 0.5}, {"min_lines": 5}]
 }
 
 
@@ -51,7 +70,11 @@ def _text_mask(g8: np.ndarray, p: dict) -> np.ndarray:
     h, w = ink.shape
     keep = np.zeros(n, bool)
     hh, ww, area = st[:, cv2.CC_STAT_HEIGHT], st[:, cv2.CC_STAT_WIDTH], st[:, cv2.CC_STAT_AREA]
-    keep[(hh >= 3) & (hh <= 0.04 * h) & (ww <= 0.06 * w) & (area >= 4)] = True
+    if p.get("size_limits") == "letters" and p.get("letter_height_px"):   # limits in letter units: the copy is already scaled to letter_height_px
+        hmax, wmax = 5.0 * p["letter_height_px"], 7.5 * p["letter_height_px"]
+    else:                                   # limits as a fraction of the copy (original behaviour)
+        hmax, wmax = p.get("letter_max_h_frac", 0.04) * h, p.get("letter_max_w_frac", 0.06) * w
+    keep[(hh >= 3) & (hh <= hmax) & (ww <= wmax) & (area >= 4)] = True
     keep[0] = False
     return keep[lab].astype(np.uint8)
 
@@ -66,7 +89,7 @@ def _line_pieces(mask: np.ndarray, p: dict):
     out = []
     for i in range(1, n):
         x, y, bw, bh, a = st[i]
-        if bw < p["min_line_len_frac"] * w or bh > 0.25 * bw + 25:
+        if bw < p["min_line_len_frac"] * w or bh > 0.25 * bw + p.get("line_tall_px", 25):
             continue
         ys, xs = np.nonzero(lab[y:y + bh, x:x + bw] == i)
         xs = xs + x; ys = ys + y
@@ -127,7 +150,7 @@ def _vp_ransac(pieces, p, rng):
 def _fit_margin(pieces, inl, rng, tol_px):
     """RANSAC line through the left ends of the text lines (the left margin)."""
     pts = np.array([[q[0], q[1]] for q, k in zip(pieces, inl) if k])
-    if len(pts) < 4:
+    if len(pts) < 3:
         return None, 0
     best, bc = None, 0
     for _ in range(300):
@@ -149,6 +172,55 @@ def _fit_margin(pieces, inl, rng, tol_px):
     return l, len(q)
 
 
+def _window_search(g8: np.ndarray, p: dict):
+    """Unknown text size: try Sauvola windows 31, 63, 125, 249 on the same copy (no shrinking); the
+    'not a letter' limits grow with the window. Pick the smallest window whose blob-height
+    distribution looks like one population of letters:
+      too-tall blobs <= 10% of kept, >= 10 blobs kept, spread (IQR / median) <= 0.9.
+    A too-small window splits the distribution (noise peak + real letters marked too tall); a
+    too-large one keeps almost nothing. Returns (median letter height in g8 px, window, table)."""
+    table, choice = [], None
+    for W in p["search_windows"]:
+        k = W / 31.0
+        t = threshold_sauvola(g8, window_size=W, k=float(p["sauvola_k"]))
+        n, _, st, _ = cv2.connectedComponentsWithStats((g8 < t).astype(np.uint8), 8)
+        H, Wd, A = st[1:, 3], st[1:, 2], st[1:, 4]
+        keep = (H >= 3 * k) & (H <= 40 * k) & (Wd <= 60 * k) & (A >= 4 * k * k)
+        hk = H[keep].astype(float)
+        med = float(np.median(hk)) if len(hk) else 0.0
+        spread = float(np.subtract(*np.percentile(hk, [75, 25])) / med) if med else 9.9
+        tall = int((H > 40 * k).sum()) / max(1, int(keep.sum()))
+        row = dict(window=W, kept=int(keep.sum()), tall_frac=round(tall, 3), median=med, spread=round(spread, 3))
+        table.append(row)
+        if choice is None and tall <= 0.10 and keep.sum() >= 10 and spread <= 0.9:
+            choice = row
+    if choice is None:   # nothing clean: least "too tall" among windows that kept something
+        cands = [r for r in table if r["kept"] >= 5] or table
+        choice = min(cands, key=lambda r: r["tall_frac"])
+    return choice["median"], choice["window"], table
+
+
+def _letter_height(g8: np.ndarray, p: dict) -> float:
+    """Median letter height in g8's pixels; re-measures on smaller copies when letters are too big."""
+    if p.get("window_search"):
+        return _window_search(g8, p)[0]
+    d, img = 1, g8
+    while True:
+        t = threshold_sauvola(img, window_size=int(p["sauvola_window"]) | 1, k=float(p["sauvola_k"]))
+        n, _, st, _ = cv2.connectedComponentsWithStats((img < t).astype(np.uint8), 8)
+        H, W, A = st[1:, 3], st[1:, 2], st[1:, 4]
+        # limits stay those of the original copy (40 px / 50 px on a 1000 px copy): shrinking the copy
+        # shrinks the letters, not the limits, so big letters fit under them after 1-3 halvings
+        hmax, wmax = 0.04 * g8.shape[0], 0.06 * g8.shape[1]
+        keep = (H >= 3) & (H <= hmax) & (W <= wmax) & (A >= 4)
+        too_tall = int((H > hmax).sum())
+        if (not p.get("big_letter_check") or too_tall < p["too_tall_min"]
+                or too_tall <= p["too_tall_ratio"] * max(1, keep.sum()) or d >= 8):
+            return float(np.median(H[keep])) * d if keep.any() else 0.0
+        d *= 2
+        img = cv2.resize(g8, (max(8, round(g8.shape[1] / d)), max(8, round(g8.shape[0] / d))), interpolation=cv2.INTER_AREA)
+
+
 def detect(image: np.ndarray, params: dict | None = None):
     p = {**DEFAULTS, **(params or {})}
     a = np.asarray(image, np.float32)
@@ -157,36 +229,91 @@ def detect(image: np.ndarray, params: dict | None = None):
     g8 = cv2.resize(np.uint8(np.rint(a * 255)), (round(W * s), round(H * s)), interpolation=cv2.INTER_AREA)
     mask = _text_mask(g8, p)
     info = {}
-    if p.get("letter_height_px"):
+    if p.get("fixed_window"):
+        # Test mode: one fixed Sauvola window on the 1000 px copy; smear and size limits scale with it.
+        W = int(p["fixed_window"]) | 1; k = W / 31.0
+        p = {**p, "sauvola_window": W, "smear_px": max(1, int(round(9 * k))), "letter_height_px": 8 * k,
+             "size_limits": "letters", "line_tall_px": 25 * k}
+        info["window_px"] = W
+        mask = _text_mask(g8, p)
+    elif p.get("variance_trigger"):
+        # Ian's rule: start with the 31x31 window; if the blob heights are too spread out
+        # (std / mean > variance_trigger), double the window and measure again, up to 249.
+        # The copy is never shrunk; smear and size limits grow with the window.
+        W = 31
+        while True:
+            t = threshold_sauvola(g8, window_size=W, k=float(p["sauvola_k"]))
+            n, _, st, _ = cv2.connectedComponentsWithStats((g8 < t).astype(np.uint8), 8)
+            Hh, Ww, Aa = st[1:, 3].astype(float), st[1:, 2], st[1:, 4]
+            m = (Hh >= 3) & (Aa >= 4) & (Hh <= 0.25 * g8.shape[0]) & (Ww <= 0.25 * g8.shape[1])
+            cv = float(Hh[m].std() / Hh[m].mean()) if m.sum() > 5 else 9.9
+            info.setdefault("window_trace", []).append((W, round(cv, 2)))
+            if cv <= p["variance_trigger"] or W >= 249:
+                break
+            W = 2 * W + 1
+        k = W / 31.0
+        p = {**p, "sauvola_window": W, "smear_px": max(1, int(round(9 * k))), "letter_height_px": 8 * k,
+             "size_limits": "letters", "line_tall_px": 25 * k}
+        info["window_px"] = W
+        mask = _text_mask(g8, p)
+    elif p.get("letter_height_px"):
         # Font-size adaptation: measure the median letter height on this copy, then rescale the
         # copy so letters are letter_height_px tall. All pixel settings (31x31 window, 19 px smear)
         # were chosen for that letter height, so they now fit any font size / resolution.
-        # (Very large letters, > 4% of this copy's height, are rejected as "not letters"; then the
-        #  page also shows too few, too short text lines for G anyway, so G falls back unchanged.)
-        n, _, st, _ = cv2.connectedComponentsWithStats(mask, 8)
-        h = float(np.median(st[1:, cv2.CC_STAT_HEIGHT])) if n > 1 else 0.0
+        # Very large letters are taller than 4% of this copy and get rejected as "not letters", so the
+        # median would come from dots and noise. If many blobs are rejected as too tall, measure again
+        # on a half-size copy (= doubling the 31x31 window and the height limit), up to 8x smaller.
+        h = _letter_height(g8, p)
         info["letter_height_measured"] = h
         if h > 0:
             f = float(np.clip(p["letter_height_px"] / h, 1 / p["max_rescale"], p["max_rescale"]))
             if abs(np.log(f)) > np.log(1.25):
-                s = s * f
-                interp = cv2.INTER_AREA if f < 1 else cv2.INTER_CUBIC
+                s_old, s = s, s * f
+                floor = p.get("min_work_long_edge")
+                if floor and max(H, W) * s < floor:
+                    # Big letters: shrinking the photo until letters are 8 px would leave a tiny copy
+                    # (e.g. 148 x 124 px at 6x) where line angles can't be measured finely. Keep the copy
+                    # at floor px and enlarge the window, smear and size limits instead (31 -> 31k ...).
+                    s = floor / max(H, W)
+                    k = (h * s / s_old) / p["letter_height_px"]
+                    p = {**p, "sauvola_window": int(round(31 * k)) | 1, "smear_px": max(1, int(round(9 * k))),
+                         "letter_height_px": p["letter_height_px"] * k, "line_tall_px": 25 * k}
+                    info["window_px"] = p["sauvola_window"]
+                interp = cv2.INTER_AREA if s < s_old else cv2.INTER_CUBIC
                 g8 = cv2.resize(np.uint8(np.rint(a * 255)), (round(W * s), round(H * s)), interpolation=interp)
                 mask = _text_mask(g8, p)
+    if p.get("work_scale_mult", 1.0) != 1.0:      # retry ladder: look at a coarser / finer copy
+        s = s * float(p["work_scale_mult"])
+        g8 = cv2.resize(np.uint8(np.rint(a * 255)), (max(8, round(W * s)), max(8, round(H * s))),
+                        interpolation=cv2.INTER_AREA if p["work_scale_mult"] < 1 else cv2.INTER_CUBIC)
+        mask = _text_mask(g8, p)
     pieces = _line_pieces(mask, p)
     info.update({"n_pieces": len(pieces), "scale": s})
-    if len(pieces) < p["min_lines"]:
-        info["failure_reason"] = "too_few_text_lines"
-        return None, info, pieces
     rng = np.random.default_rng(0)
-    vh, inl = _vp_ransac(pieces, p, rng)
-    info["n_inliers"] = int(inl.sum())
-    if vh is None or inl.sum() < p["min_lines"]:
-        info["failure_reason"] = "no_text_vanishing_point"
+    vh, inl, min_margin = None, np.zeros(len(pieces), bool), p["min_margin_lines"]
+    if len(pieces) >= p["min_lines"]:
+        vh, inl = _vp_ransac(pieces, p, rng)
+        info["n_inliers"] = int(inl.sum())
+        if vh is not None and inl.sum() < p["min_lines"]:
+            vh = None
+    if vh is None and p.get("parallel_fallback") and len(pieces) >= p["parallel_min_lines"]:
+        # Close-ups: over a small patch of page the lines look parallel, so where they meet can't be
+        # pinned down. If they agree on one direction, use that direction (meeting point at infinity):
+        # G then levels the lines and straightens the margin (rotation + shear), which is what a
+        # small patch needs.
+        ang = np.array([np.arctan2(q[3] - q[1], q[2] - q[0]) for q in pieces])
+        med = float(np.median(ang))
+        inl = np.abs(ang - med) < np.deg2rad(2 * p["inlier_deg"])
+        if inl.sum() >= p["parallel_min_lines"]:
+            vh = np.array([np.cos(med), np.sin(med), 0.0])
+            min_margin = min(min_margin, p["parallel_min_lines"])
+            info.update(n_inliers=int(inl.sum()), model="parallel")
+    if vh is None:
+        info["failure_reason"] = "too_few_text_lines" if len(pieces) < p["min_lines"] else "no_text_vanishing_point"
         return None, info, pieces
     margin, nm = _fit_margin(pieces, inl, rng, tol_px=0.012 * g8.shape[1])
     info["n_margin"] = int(nm)
-    if margin is None or nm < 4:
+    if margin is None or nm < min_margin:
         info["failure_reason"] = "no_left_margin"
         return None, info, pieces
     return (vh, margin), info, pieces
@@ -219,7 +346,7 @@ def _rectifier(vh, margin, ref_pt=None):
 
 def letter_aspect(gray: np.ndarray, p: dict | None = None) -> float | None:
     """Median width/height of letter-sized ink blobs (scale-free shape measure of the text)."""
-    p = {**DEFAULTS, **(p or {})}
+    p = {**DEFAULTS, **(p or {}), "size_limits": "copy"}   # this copy is not letter-normalised
     a = np.asarray(gray, np.float32)
     s = min(1.0, p["work_long_edge"] / max(a.shape))
     g8 = cv2.resize(np.uint8(np.rint(a * 255)), (round(a.shape[1] * s), round(a.shape[0] * s)),
@@ -236,7 +363,7 @@ def letter_aspect(gray: np.ndarray, p: dict | None = None) -> float | None:
     return float(np.median(ww[sel] / hh[sel]))
 
 
-def apply(image: np.ndarray, params: dict | None = None):
+def _apply_once(image: np.ndarray, params: dict | None = None):
     p = {**DEFAULTS, **(params or {})}
     a = np.asarray(image, np.float32)
     used = dict(p)
@@ -255,6 +382,14 @@ def apply(image: np.ndarray, params: dict | None = None):
     cen = np.mean([[(q[0] + q[2]) / 2, (q[1] + q[3]) / 2] for q in pieces], axis=0)
     Hw = _rectifier(vh, margin, cen)
     Hf = np.linalg.inv(S) @ Hw @ S  # full-resolution homography
+    used.update({"vp_text": vh.tolist(), "margin_line": margin.tolist()})
+    return _finish(a, Hf, pieces, s, used, letter_fix=True)
+
+
+def _finish(a, Hf, pieces, s, used, letter_fix=True):
+    """Shared last part: keep orientation, choose the warp area, check the warp, rescale, optional
+    letter-shape width fix, and warp the full-resolution image. Hf maps input pixels -> output."""
+    p = used
     # Keep the page the right way round: text must still run left-to-right and lines must keep
     # their top-to-bottom order after the warp (no mirror image).
     def _map(x, y):
@@ -298,7 +433,7 @@ def apply(image: np.ndarray, params: dict | None = None):
 
     Hf, ow, oh = _place(Hf)
     used["width_stretch"] = 1.0
-    if p["target_letter_aspect"]:
+    if letter_fix and p["target_letter_aspect"]:
         r = min(1.0, 2000 / max(ow, oh))
         Hs, sw, sh = _place(np.diag([r, r, 1]) @ Hf)
         tmp = cv2.warpPerspective(a, Hs, (sw, sh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=1.0)
@@ -312,6 +447,66 @@ def apply(image: np.ndarray, params: dict | None = None):
         r = lim / max(ow, oh); Hf = np.diag([r, r, 1]) @ Hf; ow, oh = round(ow * r), round(oh * r)
     out = cv2.warpPerspective(a, Hf, (ow, oh), flags=cv2.INTER_LINEAR,
                               borderMode=cv2.BORDER_CONSTANT, borderValue=1.0)
-    used.update({"homography": Hf.tolist(), "vp_text": vh.tolist(), "margin_line": margin.tolist(),
-                 "output_size_wh": [ow, oh], "failure_reason": None})
+    used.update({"homography": Hf.tolist(), "output_size_wh": [ow, oh], "failure_reason": None})
     return np.clip(out, 0, 1).astype(np.float32), used, False
+
+
+def _output_tilt(out: np.ndarray, p: dict) -> float | None:
+    """Self-check: how tilted are the text lines in G's own output (median |angle|, degrees)."""
+    q = {**p, "work_scale_mult": 1.0, "min_lines": 3}
+    _, _, pieces = detect(out, q)
+    if len(pieces) < 3:
+        return None
+    return float(np.median([abs(np.degrees(np.arctan2(c[3] - c[1], c[2] - c[0]))) for c in pieces]))
+
+
+def apply(image: np.ndarray, params: dict | None = None):
+    """G with an optional self-check and retry ladder.
+
+    Without self_check/retry this is exactly _apply_once. With them, each attempt's output is
+    re-measured; an attempt only counts if its text lines come out flat (<= check_max_tilt_deg).
+    If no attempt passes, the input is returned unchanged and failed=True.
+    """
+    p = {**DEFAULTS, **(params or {})}
+    if not p["self_check"] and not p["retry"]:
+        return _apply_once(image, p)
+    attempts = [{}] + list(p["retry"])
+    log = []
+    first = None
+
+    def closeup(reason):
+        # close-ups (big text, few short lines): rotation + slant found by profile search
+        if not p.get("closeup_fallback"):
+            return None
+        from modules import geometry_closeup
+        o, u, f = geometry_closeup.apply(image, p.get("closeup", {}))
+        if f:
+            log.append({"attempt": "closeup", "result": u.get("failure_reason")}); return None
+        if reason == "already_straight" and abs(u["measured"]["rotation"]) < p["skip_if_straight_deg"]:
+            return None
+        u["attempts"] = log + [{"attempt": "closeup", "result": "ok", "after": reason}]
+        u["g_path"] = "closeup"
+        return o, u, False
+
+    for k, extra in enumerate(attempts):
+        q = {**p, **extra}
+        out, used, failed = _apply_once(image, q)
+        if first is None:
+            first = (out, used, failed)
+        if used.get("skipped"):
+            r = closeup("already_straight") if used.get("letter_height_measured", 0) > p["closeup_min_letter_h"] else None
+            if r: return r
+            used["attempts"] = log + [{"attempt": k, "result": "already_straight"}]
+            return out, used, failed
+        if failed:
+            log.append({"attempt": k, "result": used.get("failure_reason")}); continue
+        tilt = _output_tilt(out, p) if p["self_check"] else 0.0
+        if tilt is not None and tilt <= p["check_max_tilt_deg"]:
+            used["attempts"] = log + [{"attempt": k, "result": "ok", "tilt_after": tilt}]
+            return out, used, False
+        log.append({"attempt": k, "result": "self_check_failed", "tilt_after": tilt})
+    r = closeup("no_attempt_passed")
+    if r: return r
+    out, used, _ = first
+    used.update({"attempts": log, "failure_reason": "no_attempt_passed"})
+    return np.asarray(image, np.float32).copy(), used, True
