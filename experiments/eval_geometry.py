@@ -1,5 +1,5 @@
 """Evaluate G variants after B (gated), optionally followed by L.
-usage: .venv/bin/python experiments/eval_geometry.py dev|test '<variants json>' [--with-L]
+usage: .venv/bin/python experiments/eval_geometry.py dev|test '<variants json>' [--with-L [--L-rob]] [--brightness]
 variants json: {"name": {geometry params}, ...}. Prints 16 pt / page CER by condition
 (median per document, mean over documents) and saves per-photo rows to results/geometry_lines/.
 L = Tianyu's Sauvola (local copy) until L lands in the repo: set ECE253_L_DIR to its folder.
@@ -17,7 +17,11 @@ from modules import geometry, deblur, brightness
 split, VARS = sys.argv[1], json.loads(sys.argv[2])
 WITH_L = "--with-L" in sys.argv
 BRIGHT = "--brightness" in sys.argv   # frozen Dec 6: brightness step + noise-aware B gate
-if WITH_L:
+ROB_L = "--L-rob" in sys.argv   # Rob's L (modules/illumination.py, default normalized Sauvola), merged Dec 8
+if WITH_L and ROB_L:
+    from modules import illumination as L   # optional params, e.g. ECE253_ROB_L_PARAMS='{"method":"sauvola","window_size":85}'
+    LP = json.loads(os.environ.get("ECE253_ROB_L_PARAMS", "null"))
+elif WITH_L:
     sys.path.insert(0, os.environ["ECE253_L_DIR"]); import illumination_local as L
     LP = json.load(open(os.path.join(os.environ["ECE253_L_DIR"], "illumination_params.json")))["baseline_sauvola"]
 docs = {"dev": ["D01", "D02", "D05", "D06", "D09", "D10"], "test": ["D03", "D04", "D07", "D08", "D11", "D12"]}[split]
@@ -42,7 +46,7 @@ def job(f):
 
 if __name__ == "__main__":
     with Pool(8) as p: R = p.map(job, fs)
-    tag = "_".join(VARS) + ("_L" if WITH_L else "") + ("_bright" if BRIGHT else "")
+    tag = "_".join(VARS) + (("_Lrob" + ("_" + LP["method"] + str(LP.get("window_size", "")) if ROB_L and LP else "") if ROB_L else "_L") if WITH_L else "") + ("_bright" if BRIGHT else "")
     os.makedirs("results/geometry_lines", exist_ok=True)
     json.dump(R, open(f"results/geometry_lines/{split}_{tag}.json", "w"), indent=0)
     cols = ["B"] + (["BL"] if WITH_L else []) + [c for n in VARS for c in ([n] + ([n + "+L"] if WITH_L else []))]
