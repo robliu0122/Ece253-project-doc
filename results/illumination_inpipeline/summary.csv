@@ -1,0 +1,16 @@
+breakdown,l_variant,light,focus,n_docs,n_images,mean_doc_median_cer,mean_doc_median_cer_title,mean_doc_median_cer_pt10,mean_doc_median_cer_pt12,mean_doc_median_cer_pt16,total_failures
+overall,none,all,all,6,72,0.515917,0.629894,0.500099,0.481709,0.456387,0
+overall,normalized_sauvola,all,all,6,72,0.48659,0.414087,0.508418,0.435254,0.264696,0
+overall,sauvola,all,all,6,72,0.488683,0.29537,0.513811,0.431536,0.30914,0
+by_light,none,shadow,all,6,36,0.601474,0.64795,0.569589,0.590713,0.71984,0
+by_light,none,uniform,all,6,36,0.35739,0.483796,0.406307,0.343261,0.114986,0
+by_light,normalized_sauvola,shadow,all,6,36,0.544242,0.50787,0.535626,0.474024,0.408351,0
+by_light,normalized_sauvola,uniform,all,6,36,0.375451,0.342064,0.38517,0.366522,0.207543,0
+by_light,sauvola,shadow,all,6,36,0.54185,0.307937,0.535854,0.461922,0.460595,0
+by_light,sauvola,uniform,all,6,36,0.372399,0.375132,0.382991,0.370281,0.218011,0
+by_focus,none,all,defocus,6,36,0.70515,0.774735,0.758241,0.726603,0.533071,0
+by_focus,none,all,sharp,6,36,0.242626,0.21131,0.15139,0.167455,0.317215,0
+by_focus,normalized_sauvola,all,defocus,6,36,0.720736,0.837897,0.733833,0.726818,0.640726,0
+by_focus,normalized_sauvola,all,sharp,6,36,0.126042,0.008333,0.088475,0.064525,0.090294,0
+by_focus,sauvola,all,defocus,6,36,0.716557,0.821693,0.728166,0.728401,0.654541,0
+by_focus,sauvola,all,sharp,6,36,0.128429,0.0,0.074406,0.063966,0.088383,0

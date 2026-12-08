@@ -23,12 +23,18 @@ LONG_EDGE_PX = 2000
 
 
 def _configure_tesseract_cmd() -> None:
-    """Prefer PATH tesseract, falling back to repo-local .venv/bin/tesseract."""
+    """Prefer PATH tesseract, then repo-local .venv, then the default Windows install dir."""
     if shutil.which("tesseract"):
         return
-    local_bin = REPO_ROOT / ".venv" / "bin" / "tesseract"
-    if local_bin.exists():
-        pytesseract.pytesseract.tesseract_cmd = str(local_bin)
+    candidates = [
+        REPO_ROOT / ".venv" / "bin" / "tesseract",
+        Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe"),
+        Path(r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe"),
+    ]
+    for cand in candidates:
+        if cand.exists():
+            pytesseract.pytesseract.tesseract_cmd = str(cand)
+            return
 
 
 def load_ocr_settings(config_path: Path = OCR_CONFIG_PATH) -> dict:
