@@ -1,0 +1,359 @@
+{
+  "dataset": {
+    "name": "SmartDoc 2015 Challenge 1",
+    "n_frames": 60,
+    "n_documents": 6,
+    "n_backgrounds": 5,
+    "frames_per_document": {
+      "datasheet001": 10,
+      "letter001": 10,
+      "magazine001": 10,
+      "paper001": 10,
+      "patent001": 10,
+      "tax001": 10
+    },
+    "selection_sha256": "47e40d3288ab37989a0acc8241cdb863e1a53d20eeb0c512819eb4f97dccfd2d"
+  },
+  "geometry_module_sha256": "90d68108e4b3dd5f1b2ae0625ce725c0331f6ee7d351baf11cc709b403daf823",
+  "methods": {
+    "canny_baseline": {
+      "method": "canny",
+      "closing_kernel": 0
+    },
+    "otsu_baseline": {
+      "method": "otsu",
+      "closing_kernel": 0
+    },
+    "canny_closing3": {
+      "method": "canny",
+      "closing_kernel": 3
+    }
+  },
+  "input_long_edge_px": 2000,
+  "input_preprocessing": "Full uncropped real frame, grayscale float32; aspect-preserving resize; clip to [0,1]. No annotation crop or oracle orientation.",
+  "scoring": {
+    "iou": "Continuous convex polygon intersection/union; failed detection or unusable warp = 0.",
+    "corner_error": "Mean Euclidean error of four corners / resized full-image diagonal. Clockwise candidate cyclically aligned to annotation TL/TR/BR/BL only during scoring. No reflection. Strict unaligned score also retained.",
+    "corner_population": "Returned usable candidates only, including incorrect quadrilaterals; missing-candidate cases omitted from distance and counted explicitly as failures.",
+    "failure_rate": "No returned usable candidate / all frames; distinct from incorrect returned candidates.",
+    "parameter_selection": "Fixed before this public evaluation. No public-frame tuning."
+  },
+  "summary": {
+    "canny_baseline": {
+      "n_frames": 60,
+      "n_returned_candidates": 18,
+      "n_failures": 42,
+      "failure_rate": 0.7,
+      "mean_iou_all_frames_failures_zero": 0.2955043415343535,
+      "median_iou_all_frames_failures_zero": 0.0,
+      "mean_corner_error_px_on_returned_candidates": 3.3810646997557745,
+      "mean_corner_error_diagonal_fraction_on_returned_candidates": 0.0014734266408712462,
+      "mean_strict_corner_error_diagonal_fraction_on_returned_candidates": 0.0014734266408712462,
+      "failure_reasons": {
+        "no_admissible_four_corner_contour": 42
+      },
+      "mean_iou_document_macro": 0.2955043415343535
+    },
+    "otsu_baseline": {
+      "n_frames": 60,
+      "n_returned_candidates": 0,
+      "n_failures": 60,
+      "failure_rate": 1.0,
+      "mean_iou_all_frames_failures_zero": 0.0,
+      "median_iou_all_frames_failures_zero": 0.0,
+      "mean_corner_error_px_on_returned_candidates": null,
+      "mean_corner_error_diagonal_fraction_on_returned_candidates": null,
+      "mean_strict_corner_error_diagonal_fraction_on_returned_candidates": null,
+      "failure_reasons": {
+        "no_admissible_four_corner_contour": 60
+      },
+      "mean_iou_document_macro": 0.0
+    },
+    "canny_closing3": {
+      "n_frames": 60,
+      "n_returned_candidates": 18,
+      "n_failures": 42,
+      "failure_rate": 0.7,
+      "mean_iou_all_frames_failures_zero": 0.2938872437812381,
+      "median_iou_all_frames_failures_zero": 0.0,
+      "mean_corner_error_px_on_returned_candidates": 4.604001005490621,
+      "mean_corner_error_diagonal_fraction_on_returned_candidates": 0.0020063673246412264,
+      "mean_strict_corner_error_diagonal_fraction_on_returned_candidates": 0.0020063673246412264,
+      "failure_reasons": {
+        "no_admissible_four_corner_contour": 42
+      },
+      "mean_iou_document_macro": 0.2938872437812381
+    }
+  },
+  "by_document": {
+    "canny_baseline": {
+      "datasheet001": {
+        "n_frames": 10,
+        "n_returned_candidates": 2,
+        "n_failures": 8,
+        "failure_rate": 0.8,
+        "mean_iou_all_frames_failures_zero": 0.1962911420882075,
+        "median_iou_all_frames_failures_zero": 0.0,
+        "mean_corner_error_px_on_returned_candidates": 4.173192381858826,
+        "mean_corner_error_diagonal_fraction_on_returned_candidates": 0.001818626195871342,
+        "mean_strict_corner_error_diagonal_fraction_on_returned_candidates": 0.001818626195871342,
+        "failure_reasons": {
+          "no_admissible_four_corner_contour": 8
+        }
+      },
+      "letter001": {
+        "n_frames": 10,
+        "n_returned_candidates": 4,
+        "n_failures": 6,
+        "failure_rate": 0.6,
+        "mean_iou_all_frames_failures_zero": 0.39520712137334696,
+        "median_iou_all_frames_failures_zero": 0.0,
+        "mean_corner_error_px_on_returned_candidates": 2.904554307460785,
+        "mean_corner_error_diagonal_fraction_on_returned_candidates": 0.0012657692403162785,
+        "mean_strict_corner_error_diagonal_fraction_on_returned_candidates": 0.0012657692403162785,
+        "failure_reasons": {
+          "no_admissible_four_corner_contour": 6
+        }
+      },
+      "magazine001": {
+        "n_frames": 10,
+        "n_returned_candidates": 4,
+        "n_failures": 6,
+        "failure_rate": 0.6,
+        "mean_iou_all_frames_failures_zero": 0.3934245476771336,
+        "median_iou_all_frames_failures_zero": 0.0,
+        "mean_corner_error_px_on_returned_candidates": 3.4296205639839172,
+        "mean_corner_error_diagonal_fraction_on_returned_candidates": 0.0014945866925938412,
+        "mean_strict_corner_error_diagonal_fraction_on_returned_candidates": 0.0014945866925938412,
+        "failure_reasons": {
+          "no_admissible_four_corner_contour": 6
+        }
+      },
+      "paper001": {
+        "n_frames": 10,
+        "n_returned_candidates": 1,
+        "n_failures": 9,
+        "failure_rate": 0.9,
+        "mean_iou_all_frames_failures_zero": 0.09817665456826785,
+        "median_iou_all_frames_failures_zero": 0.0,
+        "mean_corner_error_px_on_returned_candidates": 3.812462329864502,
+        "mean_corner_error_diagonal_fraction_on_returned_candidates": 0.0016614244514593821,
+        "mean_strict_corner_error_diagonal_fraction_on_returned_candidates": 0.0016614244514593821,
+        "failure_reasons": {
+          "no_admissible_four_corner_contour": 9
+        }
+      },
+      "patent001": {
+        "n_frames": 10,
+        "n_returned_candidates": 4,
+        "n_failures": 6,
+        "failure_rate": 0.6,
+        "mean_iou_all_frames_failures_zero": 0.39484769801093916,
+        "median_iou_all_frames_failures_zero": 0.0,
+        "mean_corner_error_px_on_returned_candidates": 2.9383971989154816,
+        "mean_corner_error_diagonal_fraction_on_returned_candidates": 0.001280517558465016,
+        "mean_strict_corner_error_diagonal_fraction_on_returned_candidates": 0.001280517558465016,
+        "failure_reasons": {
+          "no_admissible_four_corner_contour": 6
+        }
+      },
+      "tax001": {
+        "n_frames": 10,
+        "n_returned_candidates": 3,
+        "n_failures": 7,
+        "failure_rate": 0.7,
+        "mean_iou_all_frames_failures_zero": 0.295078885488226,
+        "median_iou_all_frames_failures_zero": 0.0,
+        "mean_corner_error_px_on_returned_candidates": 3.870009740193685,
+        "mean_corner_error_diagonal_fraction_on_returned_candidates": 0.0016865029089932742,
+        "mean_strict_corner_error_diagonal_fraction_on_returned_candidates": 0.0016865029089932742,
+        "failure_reasons": {
+          "no_admissible_four_corner_contour": 7
+        }
+      }
+    },
+    "otsu_baseline": {
+      "datasheet001": {
+        "n_frames": 10,
+        "n_returned_candidates": 0,
+        "n_failures": 10,
+        "failure_rate": 1.0,
+        "mean_iou_all_frames_failures_zero": 0.0,
+        "median_iou_all_frames_failures_zero": 0.0,
+        "mean_corner_error_px_on_returned_candidates": null,
+        "mean_corner_error_diagonal_fraction_on_returned_candidates": null,
+        "mean_strict_corner_error_diagonal_fraction_on_returned_candidates": null,
+        "failure_reasons": {
+          "no_admissible_four_corner_contour": 10
+        }
+      },
+      "letter001": {
+        "n_frames": 10,
+        "n_returned_candidates": 0,
+        "n_failures": 10,
+        "failure_rate": 1.0,
+        "mean_iou_all_frames_failures_zero": 0.0,
+        "median_iou_all_frames_failures_zero": 0.0,
+        "mean_corner_error_px_on_returned_candidates": null,
+        "mean_corner_error_diagonal_fraction_on_returned_candidates": null,
+        "mean_strict_corner_error_diagonal_fraction_on_returned_candidates": null,
+        "failure_reasons": {
+          "no_admissible_four_corner_contour": 10
+        }
+      },
+      "magazine001": {
+        "n_frames": 10,
+        "n_returned_candidates": 0,
+        "n_failures": 10,
+        "failure_rate": 1.0,
+        "mean_iou_all_frames_failures_zero": 0.0,
+        "median_iou_all_frames_failures_zero": 0.0,
+        "mean_corner_error_px_on_returned_candidates": null,
+        "mean_corner_error_diagonal_fraction_on_returned_candidates": null,
+        "mean_strict_corner_error_diagonal_fraction_on_returned_candidates": null,
+        "failure_reasons": {
+          "no_admissible_four_corner_contour": 10
+        }
+      },
+      "paper001": {
+        "n_frames": 10,
+        "n_returned_candidates": 0,
+        "n_failures": 10,
+        "failure_rate": 1.0,
+        "mean_iou_all_frames_failures_zero": 0.0,
+        "median_iou_all_frames_failures_zero": 0.0,
+        "mean_corner_error_px_on_returned_candidates": null,
+        "mean_corner_error_diagonal_fraction_on_returned_candidates": null,
+        "mean_strict_corner_error_diagonal_fraction_on_returned_candidates": null,
+        "failure_reasons": {
+          "no_admissible_four_corner_contour": 10
+        }
+      },
+      "patent001": {
+        "n_frames": 10,
+        "n_returned_candidates": 0,
+        "n_failures": 10,
+        "failure_rate": 1.0,
+        "mean_iou_all_frames_failures_zero": 0.0,
+        "median_iou_all_frames_failures_zero": 0.0,
+        "mean_corner_error_px_on_returned_candidates": null,
+        "mean_corner_error_diagonal_fraction_on_returned_candidates": null,
+        "mean_strict_corner_error_diagonal_fraction_on_returned_candidates": null,
+        "failure_reasons": {
+          "no_admissible_four_corner_contour": 10
+        }
+      },
+      "tax001": {
+        "n_frames": 10,
+        "n_returned_candidates": 0,
+        "n_failures": 10,
+        "failure_rate": 1.0,
+        "mean_iou_all_frames_failures_zero": 0.0,
+        "median_iou_all_frames_failures_zero": 0.0,
+        "mean_corner_error_px_on_returned_candidates": null,
+        "mean_corner_error_diagonal_fraction_on_returned_candidates": null,
+        "mean_strict_corner_error_diagonal_fraction_on_returned_candidates": null,
+        "failure_reasons": {
+          "no_admissible_four_corner_contour": 10
+        }
+      }
+    },
+    "canny_closing3": {
+      "datasheet001": {
+        "n_frames": 10,
+        "n_returned_candidates": 2,
+        "n_failures": 8,
+        "failure_rate": 0.8,
+        "mean_iou_all_frames_failures_zero": 0.19391097132992074,
+        "median_iou_all_frames_failures_zero": 0.0,
+        "mean_corner_error_px_on_returned_candidates": 6.540312767028809,
+        "mean_corner_error_diagonal_fraction_on_returned_candidates": 0.0028501883064428407,
+        "mean_strict_corner_error_diagonal_fraction_on_returned_candidates": 0.0028501883064428407,
+        "failure_reasons": {
+          "no_admissible_four_corner_contour": 8
+        }
+      },
+      "letter001": {
+        "n_frames": 10,
+        "n_returned_candidates": 4,
+        "n_failures": 6,
+        "failure_rate": 0.6,
+        "mean_iou_all_frames_failures_zero": 0.3922133982269849,
+        "median_iou_all_frames_failures_zero": 0.0,
+        "mean_corner_error_px_on_returned_candidates": 4.522611737251282,
+        "mean_corner_error_diagonal_fraction_on_returned_candidates": 0.0019708988770502887,
+        "mean_strict_corner_error_diagonal_fraction_on_returned_candidates": 0.0019708988770502887,
+        "failure_reasons": {
+          "no_admissible_four_corner_contour": 6
+        }
+      },
+      "magazine001": {
+        "n_frames": 10,
+        "n_returned_candidates": 4,
+        "n_failures": 6,
+        "failure_rate": 0.6,
+        "mean_iou_all_frames_failures_zero": 0.39290315739964815,
+        "median_iou_all_frames_failures_zero": 0.0,
+        "mean_corner_error_px_on_returned_candidates": 3.810624420642853,
+        "mean_corner_error_diagonal_fraction_on_returned_candidates": 0.0016606235131008595,
+        "mean_strict_corner_error_diagonal_fraction_on_returned_candidates": 0.0016606235131008595,
+        "failure_reasons": {
+          "no_admissible_four_corner_contour": 6
+        }
+      },
+      "paper001": {
+        "n_frames": 10,
+        "n_returned_candidates": 1,
+        "n_failures": 9,
+        "failure_rate": 0.9,
+        "mean_iou_all_frames_failures_zero": 0.09739390214036175,
+        "median_iou_all_frames_failures_zero": 0.0,
+        "mean_corner_error_px_on_returned_candidates": 6.121213912963867,
+        "mean_corner_error_diagonal_fraction_on_returned_candidates": 0.0026675501520228738,
+        "mean_strict_corner_error_diagonal_fraction_on_returned_candidates": 0.0026675501520228738,
+        "failure_reasons": {
+          "no_admissible_four_corner_contour": 9
+        }
+      },
+      "patent001": {
+        "n_frames": 10,
+        "n_returned_candidates": 4,
+        "n_failures": 6,
+        "failure_rate": 0.6,
+        "mean_iou_all_frames_failures_zero": 0.3933701162171922,
+        "median_iou_all_frames_failures_zero": 0.0,
+        "mean_corner_error_px_on_returned_candidates": 3.8013683557510376,
+        "mean_corner_error_diagonal_fraction_on_returned_candidates": 0.0016565898332359878,
+        "mean_strict_corner_error_diagonal_fraction_on_returned_candidates": 0.0016565898332359878,
+        "failure_reasons": {
+          "no_admissible_four_corner_contour": 6
+        }
+      },
+      "tax001": {
+        "n_frames": 10,
+        "n_returned_candidates": 3,
+        "n_failures": 7,
+        "failure_rate": 0.7,
+        "mean_iou_all_frames_failures_zero": 0.2935319173733209,
+        "median_iou_all_frames_failures_zero": 0.0,
+        "mean_corner_error_px_on_returned_candidates": 5.043920199076335,
+        "mean_corner_error_diagonal_fraction_on_returned_candidates": 0.00219807872836166,
+        "mean_strict_corner_error_diagonal_fraction_on_returned_candidates": 0.00219807872836166,
+        "failure_reasons": {
+          "no_admissible_four_corner_contour": 7
+        }
+      }
+    }
+  },
+  "notes": [
+    "No public OCR was run: clean-scan OCR references are unverified.",
+    "Annotations never enter the detector. Returned candidates are not necessarily correct detections.",
+    "Geometry is scored on full video frames; page orientation/US-Letter warp prior is not evaluated as OCR.",
+    "The two overlay examples are fixed selection rows 0 and 30, not chosen by result."
+  ],
+  "versions": {
+    "python": "3.12.1",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0"
+  }
+}

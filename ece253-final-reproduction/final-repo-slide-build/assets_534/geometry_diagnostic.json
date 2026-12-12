@@ -1,0 +1,38 @@
+{
+  "photo_id": "D07_a40_uniform_sharp",
+  "source": "data/photos/tianyu/D07_a40_uniform_sharp.jpg",
+  "input_file": "evaluation_534/test_comparisons/D07_a40_uniform_sharp/raw.png",
+  "display_file": "assets_534/G_detector_edges.png",
+  "stage": "Actual Canny edge mask after 3x3 closing, before contour acceptance",
+  "not_a_rectified_image": true,
+  "not_a_new_ocr_test": true,
+  "parameters": {
+    "method": "canny",
+    "detection_long_edge": 1000,
+    "gaussian_sigma": 1.4,
+    "canny_low": 13,
+    "canny_high": 33,
+    "closing_kernel": 3,
+    "polygon_epsilon": 0.02,
+    "minimum_area_fraction": 0.1,
+    "minimum_side_fraction": 0.05,
+    "reject_frame_contact": true,
+    "frame_margin_pixels": 1,
+    "output_long_edge": 2000,
+    "paper_width_height_ratio": 0.7727272727272727
+  },
+  "detector_size_wh": [
+    840,
+    1000
+  ],
+  "candidate_count": 0,
+  "rejected_counts": {
+    "not_convex_quad": 1105,
+    "small_area": 12,
+    "short_side": 0,
+    "frame_contact": 0
+  },
+  "reproduced_recorded_candidate_decisions": true,
+  "mask_sha256": "01c897720facadf9a2d36158c1963cf311ec9d355ff883c8b5e0c758e8afdfbd",
+  "note": "White pixels are detector edges. Visible edges do not establish a valid paper quadrilateral; no corners were added by hand."
+}

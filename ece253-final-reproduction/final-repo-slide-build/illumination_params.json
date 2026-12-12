@@ -1,0 +1,8 @@
+{
+  "status": "local fixed candidate; repository/team frozen config unchanged",
+  "selection_basis": "Prior independent 1200px single-photo pilot parameters scaled to 2000px long edge before inspecting any new TEST outputs. Dev-only visual sanity check; no parameter search.",
+  "baseline_otsu": {"method": "otsu"},
+  "baseline_sauvola": {"method": "sauvola", "window_size": 85, "k": 0.2, "r": 0.5, "reference_long_edge_px": 2000, "scale_to_image_long_edge": false},
+  "adapted": {"method": "normalized_sauvola", "window_size": 85, "k": 0.2, "r": 0.5, "closing_size": 103, "gaussian_sigma": 25.0, "division_floor": 0.01, "reference_long_edge_px": 2000, "scale_to_image_long_edge": false},
+  "disclosure": "Window is fixed, NOT estimated from text height. This realizes background normalization adaptation only; text-height-adaptive window selection remains unimplemented. All outputs same dimensions, float32 [0,1]. Full-page OCR with repository block_cers, no manual text cropping, no manually supplied corners."
+}

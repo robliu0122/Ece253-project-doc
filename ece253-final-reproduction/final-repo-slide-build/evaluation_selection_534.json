@@ -1,0 +1,28 @@
+{
+  "status": "Fixed before local 5.3.4 TEST evaluation; user-specified shared OCR configuration.",
+  "repository_sha": "7730d5280db0046fe9294310a0a707872cec5d94",
+  "selection_rule": "G: predeclared Canny + 3x3 closing retained; all candidates tied by OCR on 12 tilted DEV images, visual DEV validation found more candidates on complete views. L: minimum 16pt CER on six 0-degree shadow sharp DEV photos.",
+  "G": {
+    "method": "canny",
+    "closing_kernel": 3
+  },
+  "L": {
+    "method": "sauvola",
+    "window_size": 85,
+    "k": 0.2,
+    "r": 0.5,
+    "reference_long_edge_px": 2000,
+    "scale_to_image_long_edge": false
+  },
+  "L_dev_scores": {
+    "Normalized_Sauvola": 0.10152461527399245,
+    "Otsu": 0.5949241510205111,
+    "Sauvola": 0.07484200859680618
+  },
+  "limitations": [
+    "Fresh local integration run with Tesseract 5.3.4 and the frozen standard tessdata_fast English model. No 5.5.4 scores in final tables.",
+    "Cropped photographs may omit page edges. Geometry failures retain input and count in results.",
+    "Some TEST images have already been evaluated by Ian. Newly integrated G/L settings do not use those TEST outcomes for selection."
+  ],
+  "ocr_engine": "5.3.4"
+}
